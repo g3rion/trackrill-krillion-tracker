@@ -59,8 +59,8 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.5.4';
-const CHANGELOG=[['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; small fixes: skill web names no longer cut off on narrow phones, unusable buttons look faded, wide tables fade at the edge while there’s more to scroll to, the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; or send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
+const APP_VERSION='1.6.0';
+const CHANGELOG=[['1.6.0','20 Dec 2026','Badges: 25 badges that grow through 8 pixel creatures, from Krill to Leviathan, plus 8 secret badges; your whole log counts, so earlier dives earn theirs straight away; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets (a month’s average or deep-cut rate, a dive of a set score, a run of Rare-or-deeper dives), off until you add one; depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; small fixes: skill web names no longer cut off on narrow phones, unusable buttons look faded, wide tables fade at the edge while there’s more to scroll to, the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; or send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
  ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
  ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
  ['1.0.0','6 Dec 2026','First version: paste the day’s results (or just the score), dashboard with score trend, skill web, tiers, categories and fun stats, history with search, backup and CSV export']];
@@ -228,7 +228,13 @@ function renderDash(){
     if(others.length>=2) chips.push(`${sign(d.total-mean(others))} vs your average`);
     if(others.length){const rank=1+others.filter(x=>x>d.total).length, ties=others.some(x=>x===d.total);
       if(rank===1) chips.push(`<span class="pill">${ties?'Ties your best':'New personal best'}</span>`);
+      else if(rank<=3) chips.push(`<span class="pill">Your ${ordinal(rank)} best dive</span>`);
       else if(N>=5) chips.push(`${ordinal(rank)} best of ${N}`);}
+    if(N>=5){// top 3 of the other records this dive made
+      const top3chip=(vals,mine,first,tie,nth)=>{if(!vals.length)return;const p=1+vals.filter(v=>v>mine).length;if(p>3)return;chips.push(`<span class="pill">${p===1?(vals.includes(mine)?tie:first):nth(ordinal(p))}</span>`)};
+      const dc=rs.filter(r=>r.p>=85).length;
+      if(dc>0) top3chip(full.filter(x=>x.day!==d.day).map(x=>x.rounds.filter(r=>r.p>=85).length),dc,'Most deep cuts in a dive yet','Ties your most deep cuts in a dive',o=>`${o} most deep cuts in a dive`);
+      if(d.pct!=null) top3chip(days.filter(x=>x.day!==d.day&&x.pct!=null).map(x=>x.pct),d.pct,'Your best “better than” yet','Ties your best “better than”',o=>`Your ${o}-best “better than”`);}
     const pcts2=days.filter(x=>x.pct!=null&&x.day!==d.day).map(x=>x.pct);
     const pctTxt=d.pct!=null?` · better than ${d.pct}%${pcts2.length>=3?` (usually ${r0(mean(pcts2))}%)`:''}`:'';
     let catLine='';
@@ -264,7 +270,7 @@ function renderDash(){
       scales:{x:{ticks:{color:sub,maxTicksLimit:14},grid:{display:false}},y:{min:0,max:700,ticks:{color:sub,stepSize:100},grid:{color:grid}}}}});
   } else kill('cTrend');
 
-  renderRecap(days); renderRecords(days,full,best,bestDays,pcts);
+  renderRecap(days); renderRecords(days,full); renderBadges(days); renderGoals(days); renderDepth(days);
 
   // categories
   const byCat=CATS.map(c=>stat(c,R.filter(r=>r.cat===c)));
@@ -515,7 +521,7 @@ function roundRow(r,di,ri,prefix){
 }
 const roundCols='<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>';
 const roundHead=roundCols+`<tr><th class="n">#</th><th>Question</th><th>Answer</th><th class="n">Pts</th><th>Category</th><th>PL</th></tr>`;
-$('btnParse').onclick=()=>{
+$('btnParse').onclick=()=>{showGains([]);
   pasteLen=$('paste').value.length;
   const {days,problems}=parseText($('paste').value);
   pending=days;
@@ -539,10 +545,11 @@ $('btnParse').onclick=()=>{
   $('preview').scrollIntoView({block:'start',behavior:'smooth'});
   $('btnSave').onclick=()=>{
     if(sampleMode){pending=[];$('preview').innerHTML='';$('paste').value='';pasteLen=0;sampleMode=false;alertMsg('parseMsg','That was the practice dive, so it wasn’t saved. Your log is unchanged.',false);if(tourStep)setTour('done',{sample:true});return}
-    const n=pending.length,list=pending,first=!store.days.length;
+    const n=pending.length,list=pending,first=!store.days.length,pre=badgeEval(sorted());
     commit(`Saved ${n} day${n>1?'s':''}.`,()=>{for(const d of list){d.rounds.forEach(r=>delete r.plq);const old=store.days.find(x=>x.day===d.day);if(old&&old.note&&!d.note)d.note=old.note;store.days=store.days.filter(x=>x.day!==d.day);store.days.push(d)}});
     if(IS_SITE)askPersist();alertMsg('parseMsg',`Saved ${n} day${n>1?'s':''}.`,false);
     pending=[];$('preview').innerHTML='';$('paste').value='';prefillQuick();
+    showGains(badgeGains(pre,badgeEval(sorted())));
     afterFirstSave(first);
   };
 };
@@ -551,7 +558,7 @@ $('paste').addEventListener('paste',()=>setTimeout(()=>{if($('paste').value.trim
 let pasteLen=0;$('paste').addEventListener('input',e=>{const v=$('paste').value,grew=v.length-pasteLen;pasteLen=v.length;
   if(e.inputType==='insertFromPaste')return;
   if(grew>=40&&/KRILLION/i.test(v)&&/(Day|Dive)\s*#\d+/i.test(v))setTimeout(()=>$('btnParse').click(),0)});
-$('btnClear').onclick=()=>{$('paste').value='';pasteLen=0;$('preview').innerHTML='';$('parseMsg').textContent='';$('pasteHelp').innerHTML='';pending=[];sampleMode=false};
+$('btnClear').onclick=()=>{showGains([]);$('paste').value='';pasteLen=0;$('preview').innerHTML='';$('parseMsg').textContent='';$('pasteHelp').innerHTML='';pending=[];sampleMode=false};
 document.addEventListener('change',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.k)return;
   const list=t.dataset.k==='p'?pending:null;
@@ -632,7 +639,7 @@ function commit(msg,fn,after){if(DEMO){showToast('This is the example dashboard,
 function showToast(msg,snap,after){undoSnap=snap?{snap,after}:null;$('toastTxt').textContent=msg;$('toastUndo').classList.toggle('hidden',!snap);const el=$('toast');el.classList.remove('hidden','fading');replay(el,'viewin');
   clearTimeout(toastT);toastT=setTimeout(hideToast,snap?10000:2500)}
 function hideToast(){clearTimeout(toastT);undoSnap=null;fadeHide($('toast'))}
-$('toastUndo').onclick=()=>{if(!undoSnap)return;const u=undoSnap;undoSnap=null;store.days=JSON.parse(u.snap).map(normDay).filter(Boolean);save();if(u.after)u.after();renderAll();prefillQuick();showToast('Undone.',null)};
+$('toastUndo').onclick=()=>{if(!undoSnap)return;if(undoSnap.fn){const f=undoSnap.fn;undoSnap=null;f();showToast('Undone.',null);return}const u=undoSnap;undoSnap=null;store.days=JSON.parse(u.snap).map(normDay).filter(Boolean);save();if(u.after)u.after();renderAll();prefillQuick();showToast('Undone.',null)};
 // delete asks first: the first tap turns the button into “Tap again to delete” for 4 seconds
 function armDel(b){if(b.dataset.armed==='1')return true;const was=b.textContent;b.dataset.armed='1';b.textContent=`${Tap} again to delete`;b.classList.add('b');
   setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent=was;b.classList.remove('b')}},4000);return false}
@@ -655,20 +662,190 @@ function renderRecap(days){
     const by=CATS.map(c=>{const a=rr.filter(r=>r.cat===c);return {c,n:a.length,avg:mean(a.map(r=>r.p))}}).filter(x=>x.n>=2).sort((a,b)=>b.avg-a.avg);
     if(by.length>=2) li.push(`Strongest: <b>${esc(by[0].c)}</b> (${r0(by[0].avg)} avg) · Toughest: <b>${esc(by.at(-1).c)}</b> (${r0(by.at(-1).avg)} avg)`)}
   $('recap').innerHTML=`<ul class="tight" style="margin:0">${li.map(x=>`<li>${x}</li>`).join('')}</ul>`}
-function renderRecords(days,full,best,bestDays,pcts){
+/* ---------- badges ---------- */
+// pixel creatures, 16×16, one per badge level (own drawings)
+const SPR={"Krill":[["#ff4b5c","M2 1h1v1h-1zM3 2h1v1h-1zM8 2h2v1h-2zM4 3h1v1h-1zM7 3h4v1h-4zM5 4h3v1h-3zM9 4h3v1h-3zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h2v1h-2zM3 6h8v1h-8zM12 6h1v1h-1zM2 7h2v1h-2zM6 7h4v1h-4zM11 7h1v1h-1zM13 7h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM10 9h2v1h-2zM9 10h2v1h-2zM12 10h1v1h-1zM7 11h3v1h-3zM11 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM3 14h1v1h-1z"],["#b8283a","M8 4h1v1h-1zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1z"],["#10141c","M5 5h1v1h-1z"],["#ff9aa5","M5 7h1v1h-1zM5 8h1v1h-1z"]],"Fish":[["#45c8f0","M6 3h4v1h-4zM4 4h8v1h-8zM3 5h1v1h-1zM5 5h8v1h-8zM2 6h1v1h-1zM5 6h8v1h-8zM2 7h1v1h-1zM5 7h8v1h-8zM2 8h1v1h-1zM6 8h6v1h-6zM3 9h1v1h-1zM7 9h5v1h-5zM4 10h7v1h-7z"],["#1f7fb8","M14 4h1v1h-1zM13 5h2v1h-2zM13 6h2v1h-2zM13 7h2v1h-2zM12 8h3v1h-3zM13 9h2v1h-2zM14 10h1v1h-1zM6 11h3v1h-3z"],["#bff0ff","M4 5h1v1h-1zM4 6h1v1h-1zM3 7h2v1h-2zM3 8h3v1h-3zM4 9h3v1h-3z"],["#10141c","M3 6h1v1h-1z"]],"Squid":[["#ef3b4f","M7 0h1v1h-1zM6 1h3v1h-3zM5 2h5v1h-5zM4 3h2v1h-2zM7 3h4v1h-4zM4 4h4v1h-4zM9 4h2v1h-2zM4 5h7v1h-7zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM4 7h7v1h-7zM5 8h5v1h-5zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM4 14h1v1h-1zM9 14h1v1h-1z"],["#8f1d2c","M6 3h1v1h-1zM8 4h1v1h-1z"],["#10141c","M5 6h1v1h-1zM9 6h1v1h-1z"]],"Angler":[["#ffe066","M5 1h1v1h-1zM4 2h1v1h-1z"],["#6f86b3","M6 2h1v1h-1zM7 3h1v1h-1zM5 4h6v1h-6zM3 5h10v1h-10zM2 6h3v1h-3zM6 6h7v1h-7zM1 7h11v1h-11zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h4v1h-4zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h5v1h-5zM3 10h10v1h-10zM4 11h8v1h-8z"],["#10141c","M5 6h1v1h-1z"],["#41537d","M13 6h1v1h-1zM12 7h3v1h-3zM12 8h3v1h-3zM12 9h2v1h-2zM14 10h1v1h-1zM6 12h3v1h-3z"],["#e9eef5","M1 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1z"]],"Mantis":[["#3fd08a","M1 1h1v1h-1zM2 2h1v1h-1zM8 2h2v1h-2zM3 3h1v1h-1zM6 3h2v1h-2zM9 3h2v1h-2zM4 4h6v1h-6zM11 4h1v1h-1zM3 5h1v1h-1zM5 5h2v1h-2zM10 5h2v1h-2zM3 6h9v1h-9zM2 7h2v1h-2zM5 7h2v1h-2zM11 7h2v1h-2zM2 8h1v1h-1zM5 8h1v1h-1zM9 8h3v1h-3zM13 8h1v1h-1zM9 9h3v1h-3zM8 10h3v1h-3zM6 11h3v1h-3zM10 11h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1z"],["#1d8a55","M8 3h1v1h-1zM10 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM9 11h1v1h-1zM6 12h1v1h-1z"],["#10141c","M4 5h1v1h-1z"],["#ffb347","M7 5h3v1h-3zM8 7h3v1h-3z"]],"Ammonite":[["#8c6a43","M5 2h5v1h-5zM3 3h2v1h-2zM9 3h3v1h-3zM2 4h1v1h-1zM6 4h3v1h-3zM12 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h5v1h-5zM12 9h1v1h-1zM2 10h1v1h-1zM11 10h1v1h-1zM3 11h2v1h-2zM9 11h2v1h-2zM5 12h4v1h-4z"],["#d9b98c","M5 3h4v1h-4zM3 4h2v1h-2zM10 4h2v1h-2zM3 5h1v1h-1zM6 5h3v1h-3zM12 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h2v1h-2zM10 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM11 9h1v1h-1zM3 10h8v1h-8zM5 11h4v1h-4z"]],"Crystal":[["#c58cff","M2 1h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM8 5h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM5 8h1v1h-1zM11 9h1v1h-1zM11 11h1v1h-1z"],["#f2f5ff","M8 2h2v1h-2zM7 3h2v1h-2zM10 3h1v1h-1zM5 4h5v1h-5zM11 4h1v1h-1zM4 5h1v1h-1zM6 5h2v1h-2zM9 5h2v1h-2zM12 5h1v1h-1zM3 6h8v1h-8zM12 6h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM10 9h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM7 11h3v1h-3zM5 12h2v1h-2zM8 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM3 14h1v1h-1z"],["#b9c3e0","M9 3h1v1h-1zM10 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1z"],["#ff5050","M5 5h1v1h-1z"]],"Leviathan":[["#173d52","M9 1h2v1h-2zM12 2h1v1h-1zM13 3h1v1h-1zM14 4h1v1h-1zM4 11h1v1h-1zM11 11h2v1h-2zM7 12h4v1h-4zM13 12h1v1h-1zM13 13h1v1h-1z"],["#2b6f8f","M6 2h6v1h-6zM4 3h9v1h-9zM3 4h2v1h-2zM6 4h8v1h-8zM2 5h8v1h-8zM11 5h4v1h-4zM1 6h3v1h-3zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h4v1h-4zM1 7h2v1h-2zM13 7h2v1h-2zM1 8h3v1h-3zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h4v1h-4zM2 9h8v1h-8zM11 9h4v1h-4zM3 10h11v1h-11zM5 11h6v1h-6z"],["#10141c","M5 4h1v1h-1z"],["#7fe0c8","M10 5h1v1h-1zM10 9h1v1h-1z"],["#e9eef5","M5 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1z"]]};
+const CRE=['Krill','Fish','Squid','Angler','Mantis','Ammonite','Crystal','Leviathan'];
+const sprSvg=(name,px,dark)=>`<svg class="spr" width="${px}" height="${px}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${SPR[name].map(([c,d])=>`<path fill="${dark?'#2c3d58':c}" d="${d}"/>`).join('')}</svg>`;
+const LV=[1,3,5,10,20,35,50,75];
+const pl=(n,w,ws)=>`${n.toLocaleString('en')} ${n===1?w:(ws||w+'s')}`;
+// v: the badge's value from the running totals s; f: how one level reads; vt: the current value, short
+const BADGES=[
+  {id:'logbook',n:'Logbook',d:'Dives logged (not calendar days)',L:[10,25,50,100,200,365,500,730],v:s=>s.dives,f:t=>pl(t,'dive')},
+  {id:'deep',n:'Deep cutter',d:'Answers worth 85 or 100, all time',L:[10,25,50,100,200,350,500,750],v:s=>s.deep,f:t=>pl(t,'deep cut')},
+  {id:'rare',n:'Rare finder',d:'Answers worth 60 or more, all time',L:[50,100,200,400,700,1000,1500,2500],v:s=>s.rare,f:t=>pl(t,'answer')+' of 60+'},
+  {id:'krill',n:'Krill hunter',d:'One in a krillion answers (100 points)',L:[1,2,3,4,5,7,10,15],v:s=>s.krill,f:t=>pl(t,'One in a krillion answer')},
+  {id:'trench',n:'Trench dweller',d:'Dives of 450 or more',L:LV,v:s=>s.trench,f:t=>pl(t,'dive')+' of 450+'},
+  {id:'haul',n:'Haul',d:'Dives with 3 or more deep cuts',L:LV,v:s=>s.haul,f:t=>pl(t,'dive')+' with 3+ deep cuts'},
+  {id:'clean',n:'Clean sheet',d:'Dives where every round scored 60+',L:LV,v:s=>s.clean,f:t=>pl(t,'clean sheet')},
+  {id:'fry',n:'No small fry',d:'Dives where every round scored 30+',L:LV,v:s=>s.fry,f:t=>pl(t,'dive')+' with every round 30+'},
+  {id:'hands',n:'Steady hands',d:'Dives with no miss',L:[5,10,20,35,50,100,200,365],v:s=>s.nomiss,f:t=>pl(t,'dive')+' with no miss'},
+  {id:'top10',n:'Top 10%',d:'Dives better than 90% of players',L:LV,v:s=>s.top10,f:t=>pl(t,'dive')+' better than 90%'},
+  {id:'most',n:'Better than most',d:'Dives better than 75% of players',L:LV,v:s=>s.most,f:t=>pl(t,'dive')+' better than 75%'},
+  {id:'current',n:'Steady current',d:'Longest run of logged dives scoring 251+ (Rare bearing or deeper)',L:[3,5,7,10,14,21,30,45],v:s=>s.bestRun,f:t=>`${t} in a row`,vt:v=>`best run ${v}`},
+  {id:'bounce',n:'Bounce back',d:'Dives 100+ above your previous logged dive',L:LV,v:s=>s.bounce,f:t=>pl(t,'bounce')},
+  {id:'record',n:'Record breaker',d:'Dives that beat each of your previous 20 dives (counts from your 21st dive)',L:[1,2,3,5,8,12,16,22],v:s=>s.rec,f:t=>pl(t,'20-dive high')},
+  {id:'home',n:'Home ground',d:'Polish answers worth 85 or 100',L:[5,10,25,50,75,100,150,200],v:s=>s.home,f:t=>pl(t,'Polish deep cut')},
+  {id:'depth',n:'Depth',d:'Total depth of all your dives',L:[100,245.6,408,805,1047,1609,2850,3860],v:s=>s.m/1000,
+    f:t=>`${t.toLocaleString('en')} km, ${({100:'the edge of space',245.6:'the Paris Métro',408:'the ISS orbit',805:'the Proclaimers’ 500 miles',1047:'the Vistula',1609:'the Proclaimers’ 500 more',2850:'the Danube',3860:'the Mediterranean'})[t]}`,
+    vt:v=>`${v.toLocaleString('en',{maximumFractionDigits:1})} km`},
+  {id:'allround',n:'All-rounder',d:'Deep cuts in your weakest category',L:LV,v:s=>Math.min(...CATS.map(c=>s.cat[c]||0)),f:t=>`${pl(t,'deep cut')} in every category`}
+].concat(CATS.map(c=>({id:'c:'+c,n:c,cat:1,d:`Deep cuts in ${c}`,L:LV,v:s=>s.cat[c]||0,f:t=>pl(t,'deep cut')})));
+const SECRETS=[
+  {id:'hattrick',n:'Hat-trick',d:'3 deep cuts in a row in one dive',t:(d,P)=>!!P&&P.map(p=>p>=85?1:0).join('').includes('111')},
+  {id:'top1',n:'Top 1%',d:'A dive better than 99% of players',t:d=>d.pct!=null&&d.pct>=99},
+  {id:'twins',n:'Twins',d:'The same score as your previous logged dive',t:(d,P,s)=>s.prev!=null&&d.total===s.prev},
+  {id:'fullhouse',n:'Full house',d:'All six tiers in one dive',t:(d,P)=>P&&new Set(P).size===6},
+  {id:'comeback',n:'Comeback',d:'A miss in rounds 1–3 and still 300+',t:(d,P)=>P&&P.slice(0,3).includes(0)&&d.total>=300},
+  {id:'escape',n:'Great escape',d:'A miss in rounds 1–3 and still 400+',t:(d,P)=>P&&P.slice(0,3).includes(0)&&d.total>=400},
+  {id:'strong',n:'Strong finish',d:'Rounds 6 and 7 both 85+',t:(d,P)=>P&&P[5]>=85&&P[6]>=85},
+  {id:'flying',n:'Flying start',d:'Rounds 1–3 all 85+',t:(d,P)=>P&&P[0]>=85&&P[1]>=85&&P[2]>=85}
+];
+const BADGE_TOTAL=BADGES.length*8+SECRETS.length;
+// walks the log in day order; for each level, the first dive that reached it
+function badgeEval(days){
+  const s={dives:0,deep:0,rare:0,krill:0,trench:0,haul:0,clean:0,fry:0,nomiss:0,top10:0,most:0,run:0,bestRun:0,bounce:0,rec:0,home:0,m:0,cat:{},prev:null,tot:[]};
+  const at={},val={},sec={};BADGES.forEach(b=>at[b.id]=[]);
+  for(const d of days){
+    const full=d.rounds&&d.rounds.length===7, P=full?d.rounds.map(r=>r.p):null;
+    SECRETS.forEach(x=>{if(!sec[x.id]&&x.t(d,P,s))sec[x.id]=d.day});
+    s.dives++;s.m+=d.total*10;
+    if(d.total>=450)s.trench++;
+    if(d.pct!=null){if(d.pct>=90)s.top10++;if(d.pct>=75)s.most++}
+    s.run=d.total>=251?s.run+1:0;s.bestRun=Math.max(s.bestRun,s.run);
+    if(s.prev!=null&&d.total-s.prev>=100)s.bounce++;
+    if(s.tot.length>=20&&d.total>Math.max(...s.tot.slice(-20)))s.rec++;
+    if(full){const dc=P.filter(p=>p>=85).length;s.deep+=dc;s.rare+=P.filter(p=>p>=60).length;s.krill+=P.filter(p=>p===100).length;
+      if(dc>=3)s.haul++;if(Math.min(...P)>=60)s.clean++;if(Math.min(...P)>=30)s.fry++;if(!P.includes(0))s.nomiss++;
+      d.rounds.forEach(r=>{if(r.p>=85){s.cat[r.cat]=(s.cat[r.cat]||0)+1;if(r.pl)s.home++}})}
+    s.prev=d.total;s.tot.push(d.total);
+    BADGES.forEach(b=>{const v=b.v(s),a=at[b.id];while(a.length<8&&v>=b.L[a.length])a.push(d.day)});
+  }
+  BADGES.forEach(b=>val[b.id]=b.v(s));
+  const list=BADGES.map(b=>({b,lvl:at[b.id].length,at:at[b.id],val:val[b.id]}));
+  const got=list.reduce((a,x)=>a+x.lvl,0)+Object.keys(sec).length;
+  return {list,sec,got};
+}
+const bdgVal=(x,v)=>x.b.vt?x.b.vt(v):Number(v).toLocaleString('en',{maximumFractionDigits:1});
+const nxVal=x=>{const n=v=>Number(v).toLocaleString('en',{maximumFractionDigits:1});return `${n(x.val)} / ${n(x.b.L[x.lvl])}${x.b.id==='depth'?' km':''}`};
+function bdgProg(x){if(x.lvl>=8)return 100;const lo=x.lvl?x.b.L[x.lvl-1]:0,hi=x.b.L[x.lvl];return Math.max(0,Math.min(100,(x.val-lo)/(hi-lo)*100))}
+function bdgTile(x){return `<button class="btile${x.lvl?' got':''}" data-b="${esc(x.b.id)}">${sprSvg(CRE[Math.max(0,x.lvl-1)],x.b.cat?36:48,!x.lvl)}<b>${esc(x.b.n).replace('Entertainment','Enter&shy;tainment')}</b><small>${x.lvl?CRE[x.lvl-1]:'Not yet'} · ${x.lvl}/8</small>${x.lvl<8?`<span class="pb"><i style="width:${r0(bdgProg(x))}%"></i></span>`:''}</button>`}
+let BDG=null;
+function renderBadges(days){
+  const E=badgeEval(days);BDG=E;
+  $('bdgCount').textContent=`${E.got} of ${BADGE_TOTAL} levels`;
+  const main=E.list.filter(x=>!x.b.cat), cats=E.list.filter(x=>x.b.cat).sort((a,b)=>b.val-a.val);
+  const next=E.list.filter(x=>x.lvl<8&&x.val>0).map(x=>({x,f:x.val/x.b.L[x.lvl]})).sort((a,b)=>b.f-a.f).slice(0,3);
+  $('badges').innerHTML=`<p class="muted" style="margin:0 0 10px;font-size:13px">Every badge grows through 8 creatures, from Krill to Leviathan. Dark ones are still to come. Your whole log counts.</p>
+    <div class="ladder" aria-label="Badge levels">${CRE.map(c=>`<span>${sprSvg(c,32)}${c}</span>`).join('')}</div>
+    <h3 class="bh">How you play</h3><div class="bgrid">${main.map(bdgTile).join('')}</div>
+    <h3 class="bh">Deep cuts by category</h3><div class="bgrid sm">${cats.map(bdgTile).join('')}</div>
+    <h3 class="bh">Secret</h3><div class="bgrid xs">${SECRETS.map(s=>E.sec[s.id]?`<button class="btile got" data-s="${s.id}"><span class="sq">✓</span><small style="color:#e8eef8">${esc(s.n)}</small></button>`:`<button class="btile" data-s="${s.id}"><span class="sq" style="color:#4a5d7a">?</span><small>???</small></button>`).join('')}</div>
+    ${next.length?`<h3 class="bh">Next up</h3>${next.map(({x})=>`<div class="nx"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span><b>${esc(x.b.n)}</b> · ${CRE[x.lvl]}: ${esc(x.b.f(x.b.L[x.lvl]))}</span><span class="muted" style="white-space:nowrap">${esc(nxVal(x))}</span></div><div class="bar" style="max-width:none;margin:4px 0 0"><i style="width:${Math.min(100,r0(x.val/x.b.L[x.lvl]*100))}%"></i></div></div>`).join('')}`:''}`;
+}
+$('badges').addEventListener('click',e=>{const t=e.target.closest('.btile');if(!t||!BDG)return;if(t.dataset.b)openBadge(t.dataset.b);else openSecret(t.dataset.s)});
+let bdgShareFn=null;
+function openBadge(id){const x=BDG.list.find(y=>y.b.id===id);if(!x)return;const b=x.b;
+  $('bdgBody').innerHTML=`<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center"><span class="bsq">${sprSvg(CRE[Math.max(0,x.lvl-1)],48,!x.lvl)}</span><div><h2 id="bdgTitle" style="margin:0;font-size:18px">${esc(b.n)}</h2><div class="muted">${x.lvl?`${CRE[x.lvl-1]} · level ${x.lvl} of 8`:'No level yet'}</div><div class="muted">${esc(b.d)}</div></div></div>
+    <div style="margin-top:12px">${b.L.map((t,i)=>`<div class="blv"><span class="bsq sm">${sprSvg(CRE[i],24,i>=x.lvl)}</span><span><b>${CRE[i]}</b> · ${esc(b.f(t))}</span><span class="muted" style="white-space:nowrap">${i<x.lvl?`<button class="lnk" data-day="${x.at[i]}">dive #${x.at[i]}</button>`:i===x.lvl?esc(bdgVal(x,x.val))+' now':''}</span></div>`).join('')}</div>
+    ${x.lvl<8?`<div class="bar" style="max-width:none;margin:8px 0 4px"><i style="width:${r0(bdgProg(x))}%"></i></div>`:''}`;
+  bdgShareFn=x.lvl?()=>openBadgeShare({n:b.n,c:CRE[x.lvl-1],l:x.lvl,txt:b.f(b.L[x.lvl-1]),day:x.at[x.lvl-1]}):null;
+  $('bdgShare').classList.toggle('hidden',!x.lvl);showModal('bdgModal')}
+function openSecret(id){const s=SECRETS.find(y=>y.id===id),day=BDG.sec[id];
+  $('bdgBody').innerHTML=day?`<div class="row" style="gap:14px;flex-wrap:nowrap"><span class="bsq"><span class="sq">✓</span></span><div><h2 id="bdgTitle" style="margin:0;font-size:18px">${esc(s.n)}</h2><div class="muted">Secret badge · ${esc(s.d)}</div><div>First on <button class="lnk" data-day="${day}">dive #${day}</button></div></div></div>`
+    :`<h2 id="bdgTitle" style="margin:0 0 6px;font-size:18px">Secret badge</h2><p class="muted" style="margin:0">This one stays hidden until you earn it. Keep diving.</p>`;
+  bdgShareFn=day?()=>openBadgeShare({n:s.n,c:null,l:0,txt:s.d,day}):null;
+  $('bdgShare').classList.toggle('hidden',!day);showModal('bdgModal')}
+$('bdgBody').addEventListener('click',e=>{const t=e.target.closest('[data-day]');if(!t)return;hideModal('bdgModal');openDay(+t.dataset.day)});
+$('bdgClose').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('click',e=>{if(e.target.id==='bdgModal')hideModal('bdgModal')});
+$('bdgShare').onclick=()=>{const f=bdgShareFn;hideModal('bdgModal');if(f)f()};
+// levels and secrets that a save added, for the line under Save
+function badgeGains(pre,post){const out=[];post.list.forEach((x,i)=>{const p=pre.list[i].lvl;if(x.lvl>p)out.push({n:x.b.n,c:CRE[x.lvl-1],txt:`is now ${CRE[x.lvl-1]} (level ${x.lvl}) · ${x.b.f(x.b.L[x.lvl-1])}`})});
+  SECRETS.forEach(s=>{if(post.sec[s.id]&&!pre.sec[s.id])out.push({n:s.n,c:null,txt:`secret · ${s.d.charAt(0).toLowerCase()+s.d.slice(1)}`})});return out}
+function showGains(g){const el=$('newBadges');if(!g.length){el.innerHTML='';el.classList.add('hidden');return}
+  el.classList.remove('hidden');el.innerHTML=`<b style="font-size:13px">New badge${g.length>1?'s':''}</b>${g.slice(0,6).map(x=>`<div class="row" style="gap:10px;flex-wrap:nowrap;margin-top:6px"><span class="bsq sm">${x.c?sprSvg(x.c,24):'<span class="sq" style="font-size:16px;line-height:24px">✓</span>'}</span><span style="font-size:14px"><b>${esc(x.n)}</b> ${esc(x.txt)}</span></div>`).join('')}${g.length>6?`<p class="muted" style="margin:6px 0 0">and ${g.length-6} more</p>`:''}<button class="lnk" id="nbSee" style="margin-top:8px">See all badges</button>`;
+  $('nbSee').onclick=()=>{showView('dash');setTimeout(()=>$('gBadge').scrollIntoView({block:'start'}),60)}}
+
+/* ---------- goals (off until one is added; kept on this device) ---------- */
+const GOAL_KEY=KEY+'-goals';
+const GOAL_T={avg:'Average for a month',rate:'Deep-cut rate for a month',dive:'A dive of a set score',run:'A run of Rare-or-deeper dives'};
+function goalsGet(){try{const g=JSON.parse(localStorage.getItem(GOAL_KEY));return Array.isArray(g)?g.filter(x=>x&&GOAL_T[x.t]&&Number.isFinite(+x.v)&&Number.isFinite(+x.s)):[]}catch(_){return []}}
+function goalsSet(g){if(DEMO)return;try{localStorage.setItem(GOAL_KEY,JSON.stringify(g))}catch(_){}}
+const monthName=n=>dateOf(n).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+function goalState(g,days){const now=todayNum()??days.at(-1)?.day??g.s;
+  if(g.t==='avg'||g.t==='rate'){const ym=ymOf(g.s),md=days.filter(d=>ymOf(d.day)===ym),over=ymOf(now)>ym;
+    const title=g.t==='avg'?`Average ${g.v}+`:`Deep-cut rate ${g.v}%+`, when=ymOf(now)===ym?'this month':`in ${monthName(g.s)}`;
+    if(g.t==='avg'){if(!md.length)return {title,when,cur:'–',pct:0,ok:false,note:'No dives logged this month yet.',over};const c=mean(md.map(d=>d.total));
+      return {title,when,cur:r0(c),pct:Math.min(100,c/g.v*100),ok:c>=g.v,over,note:c>=g.v?`${r0(c-g.v)} above your target ${over?'at the end':'so far'}.`:`${r0(g.v-c)} to go on your average${over?' when the month ended':''}.`}}
+    const R=md.filter(d=>d.rounds&&d.rounds.length===7).flatMap(d=>d.rounds);if(!R.length)return {title,when,cur:'–',pct:0,ok:false,note:'No answers logged this month yet.',over};
+    const dc=R.filter(r=>r.p>=85).length,c=dc/R.length*100;
+    return {title,when,cur:r0(c)+'%',pct:Math.min(100,c/g.v*100),ok:c>=g.v,over,note:`${dc} of ${R.length} answers scored 85+.`}}
+  const ds=days.filter(d=>d.day>=g.s);
+  if(g.t==='dive'){const hit=ds.find(d=>d.total>=g.v),b=ds.length?Math.max(...ds.map(d=>d.total)):0;
+    return {title:`A ${g.v}+ dive`,when:`since ${fmtShort(g.s)}`,cur:hit?`#${hit.day} ✓`:ds.length?`best ${b}`:'–',pct:hit?100:Math.min(100,b/g.v*100),ok:!!hit,note:hit?`Done with ${hit.total} on dive #${hit.day}.`:ds.length?`${g.v-b} points to go on your best since then.`:'Counts dives from the day you set it.'}}
+  let run=0,best=0,hitDay=null;ds.forEach(d=>{run=d.total>=251?run+1:0;if(run>best)best=run;if(!hitDay&&run>=g.v)hitDay=d.day});
+  return {title:`${g.v} Rare-or-deeper dives in a row`,when:`since ${fmtShort(g.s)}`,cur:hitDay?`#${hitDay} ✓`:`run ${run}`,pct:hitDay?100:Math.min(100,run/g.v*100),ok:!!hitDay,note:hitDay?`Done on dive #${hitDay}.`:`Logged dives scoring 251+; your current run is ${run}${best>run?`, best since then ${best}`:''}.`}}
+function renderGoals(days){const G=goalsGet();
+  $('goals').innerHTML=G.length?G.map((g,i)=>{const s=goalState(g,days);return `<div class="goal"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span><b>${esc(s.title)}</b> ${esc(s.when)}</span><span style="white-space:nowrap;font-weight:600;color:${s.ok?'var(--good)':'var(--sub)'}">${esc(s.cur)}${s.ok&&!/✓/.test(s.cur)?' ✓':''}</span></div>
+    <div class="bar" style="max-width:none;margin:6px 0 4px;height:8px"><i style="width:${r0(s.pct)}%;${s.ok?'background:var(--good)':''}"></i></div>
+    <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span class="muted" style="font-size:12px">${esc(s.note)}</span><button class="lnk" data-gdel="${i}" style="font-size:12px;flex:none">Remove</button></div></div>`}).join('')
+    :`<p class="muted" style="margin:0">No goals yet. Add one to track a target of your own. Goals look at averages, rates and single dives, never at how many days you played.</p>`;
+  $('goalAdd').classList.toggle('hidden',G.length>=4||!$('goalForm').classList.contains('hidden'));}
+function goalHint(t,days){const tot=days.map(d=>d.total),best=tot.length?Math.max(...tot):0,avg=tot.length?mean(tot):300;
+  return {avg:{v:Math.min(700,Math.ceil((avg+20)/10)*10),min:5,max:700,step:5,lab:'Target average',suf:''},rate:{v:25,min:1,max:100,step:1,lab:'Target share of answers at 85+',suf:'%'},
+    dive:{v:Math.min(700,Math.ceil((best+5)/10)*10),min:5,max:700,step:5,lab:'Score to reach',suf:''},run:{v:5,min:2,max:60,step:1,lab:'Dives in a row',suf:''}}[t]}
+function openGoalForm(){const days=sorted(),f=$('goalForm');f.classList.remove('hidden');$('goalAdd').classList.add('hidden');
+  f.innerHTML=`<div class="gform"><label class="muted" style="font-size:13px">Goal<br><select id="gType">${Object.entries(GOAL_T).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+    <label class="muted" style="font-size:13px"><span id="gLab"></span><br><input type="number" id="gVal" inputmode="numeric" style="width:110px"> <span id="gSuf"></span></label>
+    <p class="muted" id="gHelp" style="margin:0;font-size:12px"></p><div class="row"><button class="b" id="gOk">Add goal</button><button class="o" id="gCancel">Cancel</button></div><div id="gMsg" class="msg" style="margin:0"></div></div>`;
+  const upd=()=>{const t=$('gType').value,h=goalHint(t,days);$('gLab').textContent=h.lab;$('gSuf').textContent=h.suf;Object.assign($('gVal'),{value:h.v,min:h.min,max:h.max,step:h.step});
+    $('gHelp').textContent={avg:`For ${monthName(todayNum()??days.at(-1)?.day??BASE_DAY)}.`,rate:`For ${monthName(todayNum()??days.at(-1)?.day??BASE_DAY)}.`,dive:'Counts dives from today on.',run:'Logged dives scoring 251 or more, from today on.'}[t];$('gMsg').textContent=''};
+  $('gType').onchange=upd;upd();
+  $('gCancel').onclick=()=>{f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
+  $('gOk').onclick=()=>{const t=$('gType').value,h=goalHint(t,days),v=Number($('gVal').value);
+    if(!Number.isFinite(v)||v<h.min||v>h.max||(h.step>1&&v%h.step)){alertMsg('gMsg',`Pick a whole number from ${h.min} to ${h.max}${h.step>1?` in steps of ${h.step}`:''}.`,true);return}
+    if(DEMO){alertMsg('gMsg','This is the example dashboard, so nothing can be changed here.',true);return}
+    const G=goalsGet();G.push({t,v,s:todayNum()??days.at(-1)?.day??BASE_DAY});goalsSet(G);f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
+  setTimeout(()=>$('gType').focus(),30)}
+$('goalAdd').onclick=openGoalForm;
+$('goals').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if(!b||DEMO)return;const i=+b.dataset.gdel,G=goalsGet(),gone=G.splice(i,1);goalsSet(G);renderGoals(sorted());
+  showToast('Goal removed.','goal');undoSnap={fn:()=>{const H=goalsGet();H.splice(i,0,...gone);goalsSet(H);renderGoals(sorted())}}});
+
+/* ---------- depth journey ---------- */
+function renderDepth(days){let m=0;const passedAt=[];days.forEach(d=>{const b=m;m+=d.total*10;LANDMARKS.forEach((l,i)=>{if(l.m>b&&l.m<=m)passedAt[i]=d.day})});
+  const idx=LANDMARKS.findIndex(l=>l.m>m), n=idx<0?LANDMARKS.length:idx, per=days.length?m/days.length:0;
+  const km=v=>v>=1000?`${(v/1000).toLocaleString('en',{maximumFractionDigits:v>=1e5?0:1})} km`:`${v} m`;
+  const row=(l,i,cls,sub)=>`<div class="lmr ${cls}"><i></i><span><span class="lmn">${esc(l.n.charAt(0).toUpperCase()+l.n.slice(1))}</span>${sub?`<br><span class="muted" style="font-size:12px">${sub}</span>`:''}</span><span class="muted" style="font-size:13px;white-space:nowrap">${km(l.m)}</span></div>`;
+  const all=LANDMARKS.map((l,i)=>i<n?row(l,i,'done',`${esc(l.d)}${l.d?' · ':''}passed on <button class="lnk" data-day="${passedAt[i]}">dive #${passedAt[i]}</button>`):row(l,i,'todo',esc(l.d)));
+  const here=`<div class="lmr here"><i></i><span><span class="lmn">You are here</span><br><span class="muted" style="font-size:12px">after ${days.length} dive${days.length===1?'':'s'}</span></span><span class="muted" style="font-size:13px;white-space:nowrap">${km(m)}</span></div>`;
+  const nextSub=n<LANDMARKS.length&&per>0?`Next: about ${Math.max(1,Math.ceil((LANDMARKS[n].m-m)/per)).toLocaleString('en')} more dive${Math.ceil((LANDMARKS[n].m-m)/per)<=1?'':'s'} at your average`:'';
+  const win=[...all.slice(Math.max(0,n-3),n),here,...(n<LANDMARKS.length?[row(LANDMARKS[n],n,'todo nextlm',nextSub)]:[]),...all.slice(n+1,n+3)];
+  $('depth').innerHTML=`<p class="muted" style="margin:-4px 0 12px;font-size:13px">Total depth so far: <b style="color:var(--ink)">${km(m)}</b>. ${n} of ${LANDMARKS.length} landmarks passed.</p><div class="lms">${win.join('')}</div>
+    <details class="lmall"><summary class="lnk">Show all ${LANDMARKS.length} landmarks</summary><div class="lms" style="margin-top:8px">${[...all.slice(0,n),here,...all.slice(n)].join('')}</div></details>`}
+$('depth').addEventListener('click',e=>{const t=e.target.closest('[data-day]');if(t)openDay(+t.dataset.day)});
+
+/* ---------- personal records, top 3 each ---------- */
+// competition places: equal values share a place (1st, 1st, 3rd); earlier dive first
+function top3(items){items=items.slice().sort((a,b)=>b.v-a.v||a.o-b.o);return items.slice(0,3).map(x=>({...x,place:1+items.filter(y=>y.v>x.v).length}))}
+function recTop(days,full){const out=[];
+  out.push(['Best dive',top3(days.map(d=>({v:d.total,o:d.day,day:d.day,t:String(d.total)})))]);
+  const cnt=t=>top3(full.map(d=>({v:d.rounds.filter(r=>r.p>=t).length,o:d.day,day:d.day})).filter(x=>x.v>0).map(x=>({...x,t:String(x.v)})));
+  const a=cnt(85);if(a.length)out.push(['Most Deep cuts or better in one dive',a]);
+  const b=cnt(60);if(b.length)out.push(['Most Rare or better in one dive',b]);
+  const runs=[];let run=0;days.forEach((d,i)=>{run=d.total>=300?run+1:0;const nx=days[i+1];if(run>=2&&!(nx&&nx.total>=300))runs.push({v:run,o:d.day,day:d.day,t:`${run} dives`,pre:'to '})});
+  if(runs.length)out.push(['Longest run of 300+ scores',top3(runs)]);
+  const wk=new Map();days.forEach(d=>{const m=weekStart(d.day);if(!wk.has(m))wk.set(m,[]);wk.get(m).push(d.total)});
+  const wks=[...wk].filter(([,v])=>v.length>=3).map(([m,v])=>({v:mean(v),o:m,t:String(r0(mean(v))),lab:`week of ${fmtShort(m)}`}));
+  if(wks.length)out.push(['Best week (average)',top3(wks)]);
+  const pc=days.filter(d=>d.pct!=null).map(d=>({v:d.pct,o:d.day,day:d.day,t:d.pct+'%'}));if(pc.length)out.push(['Best “better than”',top3(pc)]);
+  return out}
+function renderRecords(days,full){
   if(!gate('gRec',days.length,5,'Personal records'))return;
-  const refs=a=>a.slice(-3).join(', ');
-  const rec=[['Best dive',best,refs(bestDays)]];
-  const most=t=>{const c=full.map(d=>({d,c:d.rounds.filter(r=>r.p>=t).length}));const m=c.length?Math.max(...c.map(x=>x.c)):0;return {m,ds:c.filter(x=>x.c===m).map(x=>'#'+x.d.day)}};
-  const a=most(85); if(a.m>0) rec.push(['Most Deep cuts or better in one dive',a.m,refs(a.ds)]);
-  const b=most(60); if(b.m>0) rec.push(['Most Rare or better in one dive',b.m,refs(b.ds)]);
-  let run=0,bestRun=0,end=null; days.forEach(d=>{run=d.total>=300?run+1:0;if(run>bestRun){bestRun=run;end=d.day}});
-  if(bestRun>=2) rec.push(['Longest run of 300+ scores',`${bestRun} dives`,`up to #${end}`]);
-  const wk=new Map(); days.forEach(d=>{const m=weekStart(d.day);if(!wk.has(m))wk.set(m,[]);wk.get(m).push(d.total)});
-  const wks=[...wk].filter(([,v])=>v.length>=3).map(([m,v])=>({m,avg:mean(v)})).sort((x,y)=>y.avg-x.avg);
-  if(wks.length) rec.push(['Best week (average)',r0(wks[0].avg),`week of ${fmtShort(wks[0].m)}`]);
-  if(pcts.length){const m=Math.max(...pcts);rec.push(['Best “better than”',m+'%',refs(days.filter(d=>d.pct===m).map(d=>'#'+d.day))])}
-  $('records').innerHTML=`<table><tr><th>Record</th><th class="n">Value</th><th>When</th></tr>${rec.map(([l,v,w])=>`<tr><td>${esc(l)}</td><td class="n"><b>${esc(v)}</b></td><td class="muted">${esc(w)}</td></tr>`).join('')}</table>`}
+  $('records').innerHTML=recTop(days,full).map(([n,t])=>`<div class="rec"><div class="muted" style="font-size:13px;margin-bottom:4px">${esc(n)}</div><div class="r3">${t.map(x=>{const inner=`<small>${ordinal(x.place)}</small><b>${esc(x.t)}</b> ${x.day!=null?`<span class="rd">${x.pre||''}#${x.day}</span>`:`<span class="rd">${esc(x.lab)}</span>`}`;
+    return x.day!=null?`<button class="rc${x.place===1?' p1':''}" data-day="${x.day}">${inner}</button>`:`<span class="rc${x.place===1?' p1':''}">${inner}</span>`}).join('')}</div></div>`).join('')+`<p class="muted" style="margin:8px 0 0;font-size:12px"><span class="tw">Tap</span> an entry to open that dive.</p>`}
+$('records').addEventListener('click',e=>{const t=e.target.closest('[data-day]');if(t)openDay(+t.dataset.day)});
+// place of one dive in a record's top 3, or 0
+function recPlace(items,day){const t=top3(items),x=t.find(y=>y.day===day);return x?x.place:0}
 
 /* ---------- share card ---------- */
 let shareFile=null;
@@ -689,11 +866,28 @@ function drawShare(d){
   else{x.fillStyle='#8fa6bd';x.font=F(400,34);x.fillText('Score only',W/2,850)}
   x.fillStyle='#8fa6bd';x.font=F(400,30);x.fillText('Krillion daily dive · tracked with Trackrill',W/2,1010);
 }
-function openShare(d){drawShare(d);$('shareModal').classList.remove('hidden');$('shareMsg').textContent='';shareFile=null;$('shareGo').classList.add('hidden');
-  $('shareCanvas').toBlob(bl=>{if(!bl)return;shareFile=new File([bl],`trackrill-day-${d.day}.png`,{type:'image/png'});
+function openShareWith(draw,name,text){draw();$('shareModal').classList.remove('hidden');$('shareMsg').textContent='';shareFile=null;$('shareGo').classList.add('hidden');
+  $('shareCanvas').toBlob(bl=>{if(!bl)return;shareFile=new File([bl],name,{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[shareFile]}))$('shareGo').classList.remove('hidden')}catch(_){}},'image/png');
-  $('shareGo').onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile],text:`Krillion Day #${d.day}: ${d.total} (${bearing(d.total).n})`})}catch(e){if(!e||e.name!=='AbortError')alertMsg('shareMsg','Sharing didn’t work here. Use Download image instead.',true)}};
+  $('shareGo').onclick=async()=>{if(!shareFile)return;try{await navigator.share({files:[shareFile],text})}catch(e){if(!e||e.name!=='AbortError')alertMsg('shareMsg','Sharing didn’t work here. Use Download image instead.',true)}};
   $('shareDl').onclick=()=>{if(!shareFile)return;const a=document.createElement('a');a.href=URL.createObjectURL(shareFile);a.download=shareFile.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};}
+function openShare(d){openShareWith(()=>drawShare(d),`trackrill-day-${d.day}.png`,`Krillion Day #${d.day}: ${d.total} (${bearing(d.total).n})`)}
+function drawBadgeShare(o){
+  const c=$('shareCanvas'),x=c.getContext('2d'),W=1080,H=1080;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#103a62');g.addColorStop(1,'#04101f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const F=(w,s)=>`${w} ${s}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(700,40);x.fillText('TRACKRILL',80,120);
+  x.textAlign='right';x.font=F(600,40);x.fillText(o.c?'Badge':'Secret badge',W-80,120);
+  x.fillStyle='#0e1622';x.beginPath();if(x.roundRect)x.roundRect(W/2-230,190,460,460,40);else x.rect(W/2-230,190,460,460);x.fill();
+  if(o.c){const s=24;x.save();x.translate(W/2-8*s,228);x.scale(s,s);SPR[o.c].forEach(([col,d])=>{x.fillStyle=col;x.fill(new Path2D(d))});x.restore()}
+  else{x.textAlign='center';x.fillStyle='#45c8f0';x.font=F(800,260);x.fillText('✓',W/2,510)}
+  x.textAlign='center';x.fillStyle='#ffffff';x.font=F(800,76);x.fillText(o.n,W/2,760);
+  x.fillStyle='#45c8f0';x.font=F(600,44);x.fillText(o.c?`${o.c} · level ${o.l} of 8`:'Secret badge',W/2,830);
+  x.fillStyle='#b8c7d6';x.font=F(400,38);x.fillText(o.txt,W/2,890);
+  x.fillStyle='#8fa6bd';x.font=F(400,34);x.fillText(`Earned on dive #${o.day}`,W/2,945);
+  x.font=F(400,30);x.fillText('Krillion daily dive · tracked with Trackrill',W/2,1030);
+}
+function openBadgeShare(o){openShareWith(()=>drawBadgeShare(o),`trackrill-badge-${o.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`,`Trackrill badge: ${o.n}${o.c?` · ${o.c}, level ${o.l} of 8`:''}`)}
 $('shareClose').onclick=()=>fadeHide($('shareModal'),'closing');
 $('shareModal').addEventListener('click',e=>{if(e.target.id==='shareModal')fadeHide($('shareModal'),'closing')});
 $('latestShare').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.length===7);if(f.length)openShare(f.at(-1))};
