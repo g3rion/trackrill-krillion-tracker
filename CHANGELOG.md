@@ -9,11 +9,19 @@ Look back: ways to browse everything you've logged.
 - **Explore tab: Stat builder.** Pick what to measure (average points, deep-cut rate or miss rate), how to split it, and which answers to count. You get a chart and a table. Rows with under 10 answers are faded.
 - **Explore tab: Reused answers.** Every answer you've given more than once, with the questions each one answered.
 - **Category pages.** Tap a category in the skill web or the table.
-- **Month recap.** Switch the Recap card from last week to a month. It can be shared as an image without questions or answers.
+- **Month recap.** Switch the Recap card from last week to a month. It can be shared as an image: a side without questions or answers, and one with the month's 7 best catches.
 - **Month vs month** compares any two months.
 - **Daily score chart.** Drag across it to zoom in. Pick the lines under Options, including a new 30-dive average.
 - **Tutorial.** Four practice dives instead of one.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
+
+## 1.6.2 (21 December 2026)
+
+- **Two-sided share cards.** The day card and the badge card have a spoiler-free front and a side with the questions, answers and points. Tap the card or use the switch to flip it, and share or download either side. A badge's answers side shows the dive that earned it.
+- **Answers link.** When you share the spoiler-free side, Trackrill can add a link under the image. It opens a spoiler-free card first and shows the answers only when tapped. It holds just that one dive (no note) and never changes the opener's own dives. Copy answers link does the same on a computer.
+- **Landmarks say what is being compared.** For example "Your total depth just passed the height of Mount Everest (8,849 m)", and in the depth journey "your total passed it on dive #N".
+- **Landmark figures checked again.** Corrected: the Challenger Deep (10,935 m), the ISS (about 400 km), the Po (652 km), the Loire (1,006 km), the Fraser (1,375 km), the Limpopo (1,750 km), the Orinoco (2,140 km), the Amu Darya (2,400 km), the Zambezi (2,574 km), the Paraguay River (2,621 km) and the Mediterranean (about 4,000 km). Replaced, because no single clear figure exists: the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris. New: the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon. The Depth badge's levels follow the ISS (400 km) and the Mediterranean (4,000 km).
+- Hovering a dive number in the calendar now shows its date.
 
 ## 1.6.1 (21 December 2026)
 

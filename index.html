@@ -62,6 +62,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 @media (max-width:600px){main{padding:12px 10px 40px}header{padding:10px 12px;gap:8px}.sw{grid-template-columns:1fr}.card{padding:12px}.cal{gap:3px}.cal .c{min-height:48px;padding:3px;font-size:10px}.cal .c b{font-size:12px}.cal .c .dn{display:none}.kpi .v{font-size:22px}#search{width:100%!important}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
 .seg button{font:inherit;font-size:13px;border:0;background:var(--card);color:var(--sub);padding:6px 14px;cursor:pointer}
+.seel{margin:12px 0 0;padding:0;list-style:none}.seel li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.seel .pt{flex:none;min-width:40px;text-align:center;border-radius:8px;padding:4px 0;font-weight:800;color:#0b1a2b}.seel .pt.z{color:#fff}.seel .q{font-size:13px;color:var(--sub)}.seel .a{font-weight:700;overflow-wrap:anywhere}
 .seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--chip);color:var(--acc);font-weight:600}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:10px;background:#1f2a3a;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:14px}
 .toast button{font:inherit;font-weight:600;background:none;border:0;color:#7fb8ff;cursor:pointer;padding:4px 6px}
@@ -204,9 +205,19 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <div id="bdgModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="bdgTitle" style="max-width:480px"><div id="bdgBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="bdgShare">Share</button><button class="o" id="bdgClose">Close</button></div></div></div>
 <div id="shareModal" class="modal hidden">
   <div class="card modal-box" role="dialog" aria-modal="true" aria-label="Share card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Share card</h2><button class="o" id="shareClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
-  <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
-  <p class="muted" style="font-size:13px;margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
-  <div class="row"><button class="b hidden" id="shareGo">Share</button><button class="o" id="shareDl">Download image</button></div><div id="shareMsg" class="msg"></div></div>
+  <div class="row hidden" id="shareSideRow" style="justify-content:center;margin-bottom:8px"><div class="seg" id="shareSide"><button data-s="0" class="on" aria-pressed="true">Spoiler-free</button><button data-s="1" aria-pressed="false">With answers</button></div></div>
+  <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px;cursor:pointer"></canvas>
+  <p class="muted" id="shareNote" style="font-size:13px;margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
+  <label class="row hidden" id="shareLinkRow" style="gap:8px;font-size:13px;margin:0 0 10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="shareLink" checked style="margin-top:2px"><span>Add a link to the answers. It opens a spoiler-free card first and shows the answers only when tapped.</span></label>
+  <div class="row"><button class="b hidden" id="shareGo">Share</button><button class="o" id="shareDl">Download image</button><button class="o hidden" id="shareCopy">Copy answers link</button></div><div id="shareMsg" class="msg"></div></div>
+</div>
+
+<div id="seeModal" class="modal hidden">
+  <div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="seeTitle"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0" id="seeTitle">A shared dive</h2><button class="o" id="seeClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
+  <canvas id="seeCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
+  <p class="muted" id="seeNote" style="font-size:13px;margin:8px 0"></p>
+  <div class="row" id="seeBtns"><button class="b" id="seeFlip">Show answers</button></div>
+  <ol id="seeList" class="seel hidden"></ol></div>
 </div>
 
 <section id="v-dash">
