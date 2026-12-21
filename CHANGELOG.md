@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 (22 December 2026)
+
+Friends: compare with others and summarise the day.
+
+- **Friends tab** with Rankings and Day summary.
+- **Friend cards.** Send friends a link that carries your name and overall numbers: dives, average, best dive, deep-cut and miss rate, "better than", total depth and category averages. It has no days, questions or answers. The numbers sit after the "#" in the link, the part browsers never send to a website.
+- **Rankings.** Friends whose cards you've added are ranked with you on every one of those numbers. Averages and rates need 10 dives, so a new player can't top them after one good day. Tap a friend to compare side by side. Friends are kept on this device, and a card changes only when its owner sends a new link.
+- **Day summary.** Paste the friends leaderboard from krillion.io and get a text summary for your group: questions, results with points, and remarks. Pick the remarks, add your own and edit the text before copying. Nothing is saved.
+- A friends leaderboard shared to Trackrill, or pasted into Add day by mistake, goes to Day summary.
+
 ## 1.7.0 (21 December 2026)
 
 Look back: ways to browse everything you've logged.

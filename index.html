@@ -62,6 +62,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 @media (max-width:600px){main{padding:12px 10px 40px}header{padding:10px 12px;gap:8px}.sw{grid-template-columns:1fr}.card{padding:12px}.cal{gap:3px}.cal .c{min-height:48px;padding:3px;font-size:10px}.cal .c b{font-size:12px}.cal .c .dn{display:none}.kpi .v{font-size:22px}#search{width:100%!important}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
 .seg button{font:inherit;font-size:13px;border:0;background:var(--card);color:var(--sub);padding:6px 14px;cursor:pointer}
+.seel{margin:12px 0 0;padding:0;list-style:none}.seel li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.seel .pt{flex:none;min-width:40px;text-align:center;border-radius:8px;padding:4px 0;font-weight:800;color:#0b1a2b}.seel .pt.z{color:#fff}.seel .q{font-size:13px;color:var(--sub)}.seel .a{font-weight:700;overflow-wrap:anywhere}
 .seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--chip);color:var(--acc);font-weight:600}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:10px;background:#1f2a3a;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:14px}
 .toast button{font:inherit;font-weight:600;background:none;border:0;color:#7fb8ff;cursor:pointer;padding:4px 6px}
@@ -174,7 +175,11 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 #catTable .lnk{text-align:left}
 .xf.hidden,.hsel.hidden{display:none}
 @media (max-width:600px){#exSeg{display:grid;grid-template-columns:1fr 1fr}#catBody .kpis{grid-template-columns:1fr 1fr}.mt th{white-space:normal;vertical-align:bottom}}
-@media (max-width:700px){#nav button{font-size:13px;padding:10px 1px;min-width:0;white-space:nowrap}}
+@media (max-width:700px){#nav{padding-left:2px;padding-right:2px}#nav button{flex:1 1 auto;font-size:12.5px;padding:10px 0;min-width:0;white-space:nowrap}}
+#frSeg{margin-bottom:14px}.frow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.frow label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);flex:1 1 200px;min-width:0}.frow input,.frow select{width:100%;min-width:0;font-size:15px;color:var(--ink)}
+.frr{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 6px;align-items:baseline}.frr.me{background:var(--chip);cursor:default;border-radius:8px}
+.frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
 </style>
 </head>
 <body>
@@ -185,6 +190,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     <button data-v="add">Add day</button>
     <button data-v="hist">History</button>
     <button data-v="explore">Explore</button>
+    <button data-v="friends">Friends</button>
     <button data-v="data">Settings</button>
   </nav>
   <span class="muted" id="hdr"></span>
@@ -201,12 +207,23 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <div id="mgModal" class="modal hidden"><div class="card modal-box tall mg" role="dialog" aria-modal="true" aria-labelledby="mgTitle"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="mgTitle" style="margin:0">Move your dives to this device</h2><button class="o" id="mgClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="mgBody"></div><div class="row" style="margin-top:14px"><button class="b" id="mgOpen">Import backup</button><button class="o" id="mgDone">Close</button></div></div></div>
 <div id="moveModal" class="modal hidden"><div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="moveTitle"><h2 id="moveTitle" style="margin:0 0 8px">Add dives from another device?</h2><p id="moveTxt" style="margin:0"></p><div class="row" style="margin-top:14px"><button class="b hidden" id="moveGo">Add them</button><button class="o" id="moveNo">Cancel</button></div></div></div>
 <div id="iosCard" class="banner hidden" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">Install Trackrill so your dives stay safe: Safari can clear a website’s data after 7 days without a visit. In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button class="o" id="iosClose" style="padding:4px 10px;flex:none" aria-label="Dismiss">✕</button></div>
+<div id="frcModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="frcTitle" style="max-width:480px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="frcTitle" style="margin:0;overflow-wrap:anywhere;min-width:0"></h2><button class="o" id="frcClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="frcBody"></div><div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o danger" id="frcDel">Remove friend</button></div></div></div>
 <div id="bdgModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="bdgTitle" style="max-width:480px"><div id="bdgBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="bdgShare">Share</button><button class="o" id="bdgClose">Close</button></div></div></div>
 <div id="shareModal" class="modal hidden">
   <div class="card modal-box" role="dialog" aria-modal="true" aria-label="Share card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Share card</h2><button class="o" id="shareClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
-  <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
-  <p class="muted" style="font-size:13px;margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
-  <div class="row"><button class="b hidden" id="shareGo">Share</button><button class="o" id="shareDl">Download image</button></div><div id="shareMsg" class="msg"></div></div>
+  <div class="row hidden" id="shareSideRow" style="justify-content:center;margin-bottom:8px"><div class="seg" id="shareSide"><button data-s="0" class="on" aria-pressed="true">Spoiler-free</button><button data-s="1" aria-pressed="false">With answers</button></div></div>
+  <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px;cursor:pointer"></canvas>
+  <p class="muted" id="shareNote" style="font-size:13px;margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
+  <label class="row hidden" id="shareLinkRow" style="gap:8px;font-size:13px;margin:0 0 10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="shareLink" checked style="margin-top:2px"><span>Add a link to the answers. It opens a spoiler-free card first and shows the answers only when tapped.</span></label>
+  <div class="row"><button class="b hidden" id="shareGo">Share</button><button class="o" id="shareDl">Download image</button><button class="o hidden" id="shareCopy">Copy answers link</button></div><div id="shareMsg" class="msg"></div></div>
+</div>
+
+<div id="seeModal" class="modal hidden">
+  <div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="seeTitle"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0" id="seeTitle">A shared dive</h2><button class="o" id="seeClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
+  <canvas id="seeCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
+  <p class="muted" id="seeNote" style="font-size:13px;margin:8px 0"></p>
+  <div class="row" id="seeBtns"><button class="b" id="seeFlip">Show answers</button></div>
+  <ol id="seeList" class="seel hidden"></ol></div>
 </div>
 
 <section id="v-dash">
@@ -317,6 +334,39 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="o" id="catBack">← Back</button><select id="catPick" aria-label="Category" style="font-weight:600;max-width:100%"></select></div>
     <div id="catBody"></div>
+  </div>
+</section>
+
+<section id="v-friends" class="hidden">
+  <div class="card">
+    <div class="seg" id="frSeg"><button data-f="rank">Rankings</button><button data-f="sum">Day summary</button></div>
+    <div id="fr-rank">
+      <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
+      <p id="frEmpty" style="margin:0">Compare your overall stats with friends who use Trackrill. Send them your friend card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
+      <h3 class="bkh">Your friend card</h3>
+      <p class="muted" id="fcNone" style="margin:0">Add your first dive, and you can make a card.</p>
+      <div id="fcForm"><p class="muted" style="margin:0 0 8px">It carries your name and overall numbers: dives, average, best dive, total depth and category averages. No days, questions or answers.</p>
+        <div class="frow"><label>Your name on the card<input id="fcName" maxlength="24" autocomplete="off" placeholder="For example, your Krillion name"></label><button class="b hidden" id="fcShare">Share my card</button><button class="o" id="fcCopy">Copy link</button></div></div>
+      <div id="fcMsg" class="msg" role="status"></div>
+      <h3 class="bkh">Add a friend</h3>
+      <p class="muted" style="margin:0 0 8px">Open the link they sent, or paste it here. Their numbers stay as they are until they send a new link.</p>
+      <div class="frow"><label>Friend’s link<input id="frLink" autocomplete="off" placeholder="https://…#friend=…"></label><button class="o" id="frAdd">Add</button></div>
+      <div id="frMsg" class="msg" role="status"></div>
+    </div>
+    <div id="fr-sum" class="hidden">
+      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Nothing here is saved.</p>
+      <textarea id="fsPaste" aria-label="Friends leaderboard text" placeholder="Paste the whole leaderboard page here"></textarea>
+      <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
+      <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>
+      <div id="fsOut" class="hidden" style="margin-top:14px">
+        <div class="frow"><label style="flex:0 1 190px">Day<input type="date" id="fsDate"></label></div>
+        <h3 class="bkh">Remarks to include</h3><div id="fsRem"></div>
+        <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div>
+        <h3 class="bkh">Summary</h3><p class="muted" style="margin:0 0 6px">You can edit it before copying.</p><p class="muted" id="fsQ" style="margin:0 0 6px"></p>
+        <textarea id="fsText" aria-label="Summary text" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:8px"><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status"></div>
+      </div>
+    </div>
   </div>
 </section>
 
