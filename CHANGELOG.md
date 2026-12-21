@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.6.0 (20 December 2026)
+
+Badges, goals and records.
+
+- **Badges.** 25 badges, each growing through 8 levels drawn as pixel creatures: Krill, Fish, Squid, Angler, Mantis, Ammonite, Crystal and Leviathan. 17 are about how you play (Logbook, Deep cutter, Rare finder, Krill hunter, Trench dweller, Haul, Clean sheet, No small fry, Steady hands, Top 10%, Better than most, Steady current, Bounce back, Record breaker, Home ground, Depth, All-rounder) and 8 count deep cuts per category. Your whole log counts, so earlier dives earn their badges straight away. None of them count calendar days.
+- **8 secret badges** stay hidden until earned (Hat-trick, Top 1%, Twins, Full house, Comeback, Great escape, Strong finish, Flying start).
+- Tap a badge to see all 8 levels, the dive that earned each one and how far the next level is. Earned badges can be shared as an image, with no questions or answers on it.
+- After saving a dive, any new badge levels are listed under Save.
+- **Your goals.** Set your own targets: a month's average, a month's deep-cut rate, a dive of a set score, or a run of Rare-or-deeper dives. Off until you add one; remove with Undo. Goals are kept on this device.
+- **Depth journey.** A card with the landmarks you've passed (and the dive that passed each), where you are now and the next landmark, with about how many dives it takes at your average. "Show all" lists every landmark.
+- **Personal records keep your top 3**, each linked to its dive. The latest dive card says when a dive makes a top 3 (best dive, most deep cuts in a dive, best "better than").
+
+## 1.5.4 (14 December 2026)
+
+- "Copy as text" is removed from Backup. Save a backup with Send backup or Download backup file. Paste copied backup still restores older copies.
+
 ## 1.5.3 (13 December 2026)
 
 - Moving dives to another device now works only with a backup file. The "send a link" option is gone from Settings. Links sent earlier still open, and if one arrived cut short, Trackrill says how much came through and suggests a backup file.
