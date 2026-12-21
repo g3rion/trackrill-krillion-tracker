@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.7.0 (21 December 2026)
+
+Look back: ways to browse everything you've logged.
+
+- **Explore tab: Questions.** Every question you've had, grouped by category, with your answer and points. Search, and filter by tier, question format or Polish answers.
+- **Explore tab: Date range.** Stats for any period, compared with another one, including how your scores spread across the bearings.
+- **Explore tab: Stat builder.** Pick what to measure (average points, deep-cut rate or miss rate), how to split it, and which answers to count. You get a chart and a table. Rows with under 10 answers are faded.
+- **Explore tab: Reused answers.** Every answer you've given more than once, with the questions each one answered.
+- **Category pages.** Tap a category in the skill web or the table.
+- **Month recap.** Switch the Recap card from last week to a month. It can be shared as an image without questions or answers.
+- **Month vs month** compares any two months.
+- **Daily score chart.** Drag across it to zoom in. Pick the lines under Options, including a new 30-dive average.
+- **Tutorial.** Four practice dives instead of one.
+- Fixed: restarting the tutorial right after finishing it could make it disappear.
+
 ## 1.6.1 (21 December 2026)
 
 - What's new and the version history list one change per line.

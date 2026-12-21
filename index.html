@@ -157,6 +157,24 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .schips{display:flex;flex-wrap:wrap;gap:6px}.schip{font:inherit;font-size:13px;min-width:44px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px dashed var(--line);background:var(--bg);color:var(--sub);cursor:pointer}.schip.got{border:1px solid #2f5d80;background:#0e1622;color:#e8eef8}
 .dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
 #dnTip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#1f2a3a;color:#fff;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
+.kpis .kpi{min-width:0}
+.tg{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);cursor:pointer}.tg.on{background:var(--chip);border-color:var(--acc);color:var(--ink)}
+.tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
+#trendTools{gap:8px;margin-bottom:8px}#trLines{gap:6px}#trZoom button{padding:4px 10px}
+#cTrend{cursor:crosshair}
+.hsel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hsel h2{margin:0}.hsel select{font-size:13px;padding:4px 6px;max-width:100%}
+#exSeg{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;margin-bottom:14px}#exSeg button{border:1px solid var(--line);border-radius:8px}#exSeg button.on{border-color:var(--acc)}
+.xf{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end;margin-bottom:10px}.xf label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);min-width:0}.xf select,.xf input:not([type=checkbox]){width:100%;min-width:0;color:var(--ink);font-size:14px}.xf .wide{grid-column:1/-1}
+#xList summary::after{content:"›";font-size:20px;line-height:1;color:var(--sub);transition:transform .15s}#xList details[open]>summary::after{transform:rotate(90deg)}#xList summary{padding:4px 0}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto 66px;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}.qq{grid-column:1/-1;overflow-wrap:anywhere}.qa{overflow-wrap:anywhere}.qp{font-weight:600;white-space:nowrap}.qp .muted{font-weight:400}.qd{text-align:right}
+details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;padding:4px 0}
+.bt td{vertical-align:middle}.bt .bc{width:45%;padding-left:0}.bb{position:relative;height:14px;background:var(--bg);border-radius:3px}.bb i{display:block;height:100%;background:var(--acc);border-radius:3px}.bb u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55}.bt tr.few td{color:var(--sub)}.bt tr.few .bb i{opacity:.4}
+@media (max-width:600px){.bt .bc{width:32%}.bt td,.bt th{padding:6px 5px}}
+.ru{padding:10px 0;border-top:1px solid var(--line)}.rq{display:grid;grid-template-columns:minmax(0,1fr) 28px 66px;gap:8px;font-size:14px;padding:3px 0;align-items:baseline}.rq span{overflow-wrap:anywhere;color:var(--sub)}.rq b,.rq button{text-align:right}.dl{white-space:nowrap}
+#catTable .lnk{text-align:left}
+.xf.hidden,.hsel.hidden{display:none}
+@media (max-width:600px){#exSeg{display:grid;grid-template-columns:1fr 1fr}#catBody .kpis{grid-template-columns:1fr 1fr}.mt th{white-space:normal;vertical-align:bottom}}
+@media (max-width:700px){#nav button{font-size:13px;padding:10px 1px;min-width:0;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -166,6 +184,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
     <button data-v="dash" class="on">Dashboard</button>
     <button data-v="add">Add day</button>
     <button data-v="hist">History</button>
+    <button data-v="explore">Explore</button>
     <button data-v="data">Settings</button>
   </nav>
   <span class="muted" id="hdr"></span>
@@ -201,9 +220,11 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
     <div class="card" id="gLatest"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Latest dive</h2><div class="row" style="gap:6px"><button class="o" id="latestShare" style="padding:4px 10px;font-size:13px">Share</button><button class="o" id="latestOpen" style="padding:4px 10px;font-size:13px">Full day view →</button></div></div><div class="gbody" id="latest"></div><div class="glock"></div></div>
     <div class="card" id="gDist"><h2>Your catch: how often each answer tier came up</h2><div class="gbody"><div class="chart" style="height:260px"><canvas id="cDist"></canvas></div></div><div class="glock"></div></div>
   </div>
-  <div class="card" id="gTrend" style="margin-top:16px"><h2>Daily score<span id="trendSub"></span></h2><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas></div></div><div class="glock"></div></div>
+  <div class="card" id="gTrend" style="margin-top:16px"><div class="hsel" style="flex-wrap:nowrap;align-items:flex-start"><h2>Daily score<span id="trendSub"></span></h2><button class="o hidden" id="trOpt" aria-expanded="false" aria-controls="trendTools" style="padding:4px 10px;font-size:13px;flex:none">Options</button></div><div class="row hidden" id="trendTools"><div class="row" id="trLines"></div><div class="seg" id="trZoom"></div></div><p class="muted hidden" id="trInfo" style="margin:0 0 8px"></p><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas></div></div><div class="glock"></div></div>
   <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gRecap"><h2 id="recapTitle">Last week</h2><div id="recap"></div></div>
+    <div class="card" id="gRecap"><div class="hsel"><h2>Recap</h2><div class="seg" id="rcSeg"><button data-r="w">Last week</button><button data-r="m">Month</button></div></div>
+      <div id="rcWeek"><p class="muted" id="recapTitle" style="margin:0 0 6px"></p><div id="recap"></div></div>
+      <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:13px">Share</button></div></div><div id="mrBody"></div></div></div>
     <div class="card" id="gRec"><h2>Personal records</h2><div class="gbody" id="records"></div><div class="glock"></div></div>
   </div>
   <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
@@ -212,14 +233,14 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
     <div class="card" id="gDepth"><h2>Depth journey</h2><div id="depth"></div></div>
   </div>
   <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gRadar"><h2>Skill web: average points per answer, by category</h2><p class="muted" style="margin:-4px 0 6px;font-size:13px">Rings mark the tiers. <span class="tw">Tap</span> a category to see its answers.</p><div class="gbody"><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
+    <div class="card" id="gRadar"><h2>Skill web: average points per answer, by category</h2><p class="muted" style="margin:-4px 0 6px;font-size:13px">Rings mark the tiers. <span class="tw">Tap</span> a category to open its page.</p><div class="gbody"><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
     <div class="card" id="gCat"><h2>Categories</h2><div class="gbody tscroll" id="catTable"></div><div class="glock"></div></div>
   </div>
   <div class="card" id="gSw" style="margin-top:16px"><h2>Question types: where you score and where you struggle</h2><div class="gbody" id="sw"></div><div class="glock"></div></div>
   <div class="card" id="gFun" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Fun stats</h2><button class="o" id="btnRotate" style="padding:4px 10px;font-size:13px">Show different stats</button></div><div id="curio"></div></div>
   <div class="card" id="gAway" style="margin-top:16px"><h2>Questions that got away (0 points)</h2><div class="gbody" id="away"></div><div class="glock"></div></div>
   <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gMonth"><h2 id="monthTitle">Month vs month</h2><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
+    <div class="card" id="gMonth"><h2 id="monthTitle">Month vs month</h2><div class="row hidden" id="monthPick" style="gap:6px;margin-bottom:8px;font-size:14px"><select id="mvB" aria-label="First month"></select> vs <select id="mvA" aria-label="Second month"></select></div><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
     <div class="card" id="gWeek"><h2>Average by weekday</h2><div class="gbody"><div class="chart" style="height:240px"><canvas id="cWeek"></canvas></div></div><div class="glock"></div></div>
   </div>
   <div class="card" id="gSub" style="margin-top:16px"><h2>Sub-topics</h2><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></div>
@@ -261,6 +282,41 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
       <div class="row"><button class="o" id="dayPrev" aria-label="Previous logged day">← Previous</button><button class="o" id="dayNext" aria-label="Next logged day">Next →</button></div>
     </div>
     <div id="dayView"></div>
+  </div>
+</section>
+
+<section id="v-explore" class="hidden">
+  <div class="card">
+    <div class="seg" id="exSeg"></div>
+    <p class="muted hidden" id="exEmpty" style="margin:0">Your questions show up here once you’ve added a dive with its answers.</p>
+    <div id="ex-q">
+      <div class="xf"><label class="wide">Search<input id="xSearch" placeholder="Question or answer" autocomplete="off"></label>
+        <label>Category<select id="xCat"><option value="">All</option></select></label><label>Tier<select id="xTier"><option value="">All</option></select></label>
+        <label>Question format<select id="xFmt"><option value="">All</option></select></label><label>Order<select id="xSort"><option value="new">Newest first</option><option value="hi">Most points first</option><option value="lo">Fewest points first</option></select></label></div>
+      <div class="row" style="margin-bottom:8px"><label class="row" style="gap:6px"><input type="checkbox" id="xPl"> Polish answers</label><button class="o hidden" id="xReset" style="padding:4px 10px;font-size:13px">Clear filters</button></div>
+      <p class="muted" id="xCount" style="margin:0 0 6px"></p><div id="xList"></div>
+    </div>
+    <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
+      <div class="xf"><label>Show<select id="rgA"></select></label><label>Compare with<select id="rgB"></select></label></div>
+      <div class="xf hidden" id="rgDates"><label>From<input type="date" id="rgFrom"></label><label>To<input type="date" id="rgTo"></label></div>
+      <p class="err" id="rgMsg" style="margin:0"></p>
+      <div id="rgOut"><p class="muted" id="rgSpan" style="margin:0 0 8px"></p><div class="tscroll" id="rgTable"></div><p class="muted" id="rgNote" style="margin:8px 0 0"></p>
+        <div class="grid two" id="rgCharts" style="margin-top:16px"><div><h3 class="bkh">Score spread, share of dives</h3><div class="chart" style="height:240px"><canvas id="cRgSpread"></canvas></div><p class="muted" id="spTxt" style="margin:8px 0 0"></p></div><div id="rgCatchBox"><h3 class="bkh">Your catch, share of answers</h3><div class="chart" style="height:240px"><canvas id="cRgCatch"></canvas></div></div><div id="rgWebBox"><h3 class="bkh">Skill web, average points</h3><div class="chart"><canvas id="cRgWeb"></canvas></div></div></div></div>
+    </div></div>
+    <div id="ex-build" class="hidden"><div id="bdLock"></div><div id="bdBody">
+      <p class="muted" style="margin:0 0 8px">Pick what to measure and how to split it, or start from an example.</p>
+      <div class="row" id="bdEx" style="gap:6px;margin-bottom:12px"></div>
+      <div class="xf"><label>Measure<select id="bdM"></select></label><label>Split by<select id="bdS"></select></label><label>Category<select id="bdCat"></select></label><label>Answers<select id="bdPl"></select></label><label>Dives<select id="bdPer"></select></label></div>
+      <div id="bdOut"></div>
+    </div></div>
+    <div id="ex-reused" class="hidden"><div class="hsel" id="ruTop"><span class="muted" id="ruCount"></span><select id="ruSort" aria-label="Order"><option value="n">Most used first</option><option value="new">Latest first</option><option value="hi">Best average first</option></select></div><div id="ruList"></div></div>
+  </div>
+</section>
+
+<section id="v-cat" class="hidden">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="o" id="catBack">← Back</button><select id="catPick" aria-label="Category" style="font-weight:600;max-width:100%"></select></div>
+    <div id="catBody"></div>
   </div>
 </section>
 

@@ -59,8 +59,8 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.6.1';
-const CHANGELOG=[['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
+const APP_VERSION='1.7.0';
+const CHANGELOG=[['1.7.0','21 Dec 2026','New Explore tab: browse every question you’ve had by category, with search and filters; Date range: stats for any period, compared with another one, including how your scores spread across the bearings; Stat builder: pick what to measure, how to split it and which answers to count; Reused answers: the full list, with the questions each one answered; Category pages: tap a category in the skill web or the table; Month recap: switch the Recap card from last week to a month, and share it as an image without questions or answers; Month vs month: compare any two months; Daily score chart: drag across it to zoom, and pick the lines under Options, including a 30-dive average; Tutorial: four practice dives instead of one'],['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
  ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
  ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
  ['1.0.0','6 Dec 2026','First version: paste the day’s results (or just the score), dashboard with score trend, skill web, tiers, categories and fun stats, history with search, backup and CSV export']];
@@ -82,7 +82,7 @@ function sorted(){return [...store.days].sort((a,b)=>a.day-b.day)}
 const REDUCED=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 // hide an element after a short fade (instant when reduced motion is on)
 function fadeHide(el,cls){if(!el||el.classList.contains('hidden'))return;if(REDUCED()){el.classList.add('hidden');return}
-  const k=cls||'fading';el.classList.add(k);setTimeout(()=>{el.classList.remove(k);el.classList.add('hidden')},150)}
+  const k=cls||'fading';el.classList.add(k);setTimeout(()=>{if(!el.classList.contains(k))return;el.classList.remove(k);el.classList.add('hidden')},150)}
 function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function alertMsg(id,t,bad){const el=$(id);el.textContent=t;el.className='msg '+(bad?'err':'ok');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 
@@ -170,25 +170,6 @@ function renderCal(days){
     if(d){const b=bearing(d.total);h+=`<div class="c has" tabindex="0" role="button" data-open="${n}" aria-label="Day #${n}, ${d.total} points" style="border-color:${TC[b.t]};background:${TC[b.t]}1f" title="Day #${n} · ${d.total} · ${b.n}"><div>${i} <span class="muted dn">#${n}</span></div><b style="color:${TC[b.t]}">${d.total}</b></div>`}
     else h+=`<div class="c off"><div>${i}${n>=1?` <span class="muted dn">#${n}</span>`:''}</div></div>`}
   $('calGrid').innerHTML=`<div class="cal">${h}</div><p class="muted" style="margin:8px 0 0;font-size:12px">${BEAR.map(b=>`${tierDot(b.t)}${b.n} ${b.lo}${b.hi<700?'–'+b.hi:'+'}`).join(' &nbsp; ')}</p>`}
-function renderMonth(days){
-  const MIN=5, by=new Map(); days.forEach(d=>{const k=ymOf(d.day);if(!by.has(k))by.set(k,[]);by.get(k).push(d)});
-  const ks=[...by.keys()].sort((a,b)=>b-a).filter(k=>by.get(k).length>=MIN);
-  let A=null,B=null; for(const k of ks){if(by.has(k-1)&&by.get(k-1).length>=MIN){A=k;B=k-1;break}}
-  const el=$('gMonth'); const name=k=>MONTHS[k%12];
-  if(A==null){$('monthTitle').textContent='Month vs month';el.querySelector('.gbody').classList.add('hidden');
-    const cur=by.get(ymOf(days.at(-1).day))||[];el.querySelector('.glock').innerHTML=`<div class="lock"><b>Needs two months in a row with ${MIN}+ days each</b><br>This month has ${cur.length} so far.<div class="bar"><i style="width:${Math.min(100,r0(cur.length/MIN*100))}%"></i></div></div>`;return}
-  el.querySelector('.gbody').classList.remove('hidden');el.querySelector('.glock').innerHTML='';
-  $('monthTitle').textContent=`${name(A)} vs ${name(B)}`+(A!==ymOf(days.at(-1).day)?' (latest months with 5+ days)':'');
-  const S=list=>{const tt=list.map(d=>d.total),R=allRounds(list.filter(d=>d.rounds&&d.rounds.length===7));
-    const cats=CATS.map(c=>{const a=R.filter(r=>r.cat===c);return {c,n:a.length,avg:mean(a.map(r=>r.p))}}).filter(x=>x.n>=4).sort((a,b)=>b.avg-a.avg);
-    return {n:list.length,avg:mean(tt),best:Math.max(...tt),dc:R.length?R.filter(r=>r.p>=85).length/R.length*100:null,miss:R.length?R.filter(r=>r.p===0).length/R.length*100:null,top:cats[0],low:cats.length>1?cats.at(-1):null}};
-  const a=S(by.get(A)),b=S(by.get(B));
-  const d=(x,y,inv)=>x==null||y==null?'':(()=>{const v=r0(x-y);return v===0?'<span class="muted">same</span>':`<b style="color:${(v>0)!==!!inv?'var(--good)':'var(--bad)'}">${v>0?'+':''}${v}</b>`})();
-  const pct=x=>x==null?'–':r0(x)+'%';
-  const rows=[['Days logged',b.n,a.n,''],['Average',r0(b.avg),r0(a.avg),d(a.avg,b.avg)],['Best day',b.best,a.best,d(a.best,b.best)],
-    ['Deep cuts or better',pct(b.dc),pct(a.dc),d(a.dc,b.dc)],['Misses',pct(b.miss),pct(a.miss),d(a.miss,b.miss,true)],
-    ['Best category',b.top?esc(b.top.c):'–',a.top?esc(a.top.c):'–',''],['Weakest category',b.low?esc(b.low.c):'–',a.low?esc(a.low.c):'–','']];
-  $('monthBody').innerHTML=`<table class="mt"><tr><th></th><th class="n">${name(B).slice(0,3)}</th><th class="n">${name(A).slice(0,3)}</th><th class="n">Change</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</table>`}
 // fade the right edge of a table that scrolls sideways, until it's scrolled to the end
 function tableHints(){document.querySelectorAll('.tscroll').forEach(el=>{const f=()=>el.classList.toggle('more',el.scrollWidth-el.clientWidth-el.scrollLeft>4);if(!el.dataset.hint){el.dataset.hint='1';el.addEventListener('scroll',f,{passive:true})}f()})}
 addEventListener('resize',()=>tableHints());
@@ -258,19 +239,9 @@ function renderDash(){
   if(gate('gDist',F,GATE.dist,'Your catch')) chart('cDist',{type:'bar',data:{labels:tiers.map(t=>t===100?['One in a','krillion','100 pts']:[TIER[t],t+' pts']),datasets:[{data:tiers.map(t=>R.filter(r=>r.p===t).length),backgroundColor:tiers.map(t=>TC[t]),borderRadius:4,maxBarThickness:40}]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`${TIER[tiers[it[0].dataIndex]]} (${tiers[it[0].dataIndex]} pts)`,label:c=>`${c.raw} answer${c.raw===1?'':'s'} · ${pctTxt(c.raw/R.length*100)} of all`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,callback:function(v,i){return this.chart.width<480?String(tiers[i]):this.chart.data.labels[i]}},grid:{display:false}},y:{ticks:{color:sub,precision:0},grid:{color:grid}}}}}); else kill('cDist');
 
-  // trend
-  $('trendSub').textContent=N>=GATE.avg7?' and 7-day average':'';
-  if(gate('gTrend',N,GATE.trend,'The score trend')){
-    const roll=tot.map((_,i)=>r0(mean(tot.slice(Math.max(0,i-6),i+1))));
-    const ds=[{label:'Daily score',data:tot,borderColor:acc,backgroundColor:acc,borderWidth:1.5,pointRadius:N>60?1.5:2.5,tension:0}];
-    if(N>=GATE.avg7) ds.push({label:'7-day average',data:roll,borderColor:acc2,borderWidth:2.5,pointRadius:0,borderDash:[6,4],tension:.3});
-    const bands={id:'bands',beforeDatasetsDraw(c){const {ctx,chartArea:a,scales:{y}}=c;ctx.save();BEAR.forEach(b=>{const y1=y.getPixelForValue(Math.min(b.hi+1,700)),y0=y.getPixelForValue(b.lo);ctx.fillStyle=TC[b.t]+'14';ctx.fillRect(a.left,y1,a.right-a.left,y0-y1);ctx.fillStyle=TC[b.t];ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(b.n==='One in a krillion'?'1 in a krillion':b.n,a.right+6,(y0+Math.max(y1,a.top))/2);ctx.globalAlpha=1});ctx.restore()}};
-    chart('cTrend',{type:'line',plugins:[bands],data:{labels:days.map(d=>'#'+d.day),datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      layout:{padding:{right:92}},plugins:{legend:{display:ds.length>1,labels:{color:sub}},tooltip:{callbacks:{title:it=>{const d=days[it[0].dataIndex];return `Day #${d.day} · ${fmtDate(d.day)}`},afterTitle:it=>bearing(it[0].chart.data.datasets[0].data[it[0].dataIndex]).n}}},
-      scales:{x:{ticks:{color:sub,maxTicksLimit:14},grid:{display:false}},y:{min:0,max:700,ticks:{color:sub,stepSize:100},grid:{color:grid}}}}});
-  } else kill('cTrend');
+  renderTrend(days);
 
-  renderRecap(days); renderRecords(days,full); renderBadges(days); renderGoals(days); renderDepth(days);
+  renderRecap(days); renderMonthRecap(days); renderRecords(days,full); renderBadges(days); renderGoals(days); renderDepth(days);
 
   // categories
   const byCat=CATS.map(c=>stat(c,R.filter(r=>r.cat===c)));
@@ -284,17 +255,17 @@ function renderDash(){
     const rmax=TICKS.find(v=>v>=top)||100;
     chart('cRadar',{type:'radar',data:{labels:byCat.map(lab),datasets:ds},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
-        onClick:(e,els)=>{if(!els.length)return;const c=CATS[els[0].index];$('fCat').value=c;histMax=HIST_STEP;showView('hist');setHistMode('list')},
+        onClick:(e,els)=>{if(els.length)openCat(CATS[els[0].index])},
         onHover:(e,els)=>{e.native&&e.native.target&&(e.native.target.style.cursor=els.length?'pointer':'default')},
         plugins:{legend:{display:show30,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>byCat[it[0].dataIndex].c,
-          label:c=>{const x=(c.datasetIndex?by30:byCat)[c.dataIndex];return `${c.dataset.label}: ${c.raw} avg · ${x.n} answers`},footer:()=>`${Tap} to see these answers`}}},
+          label:c=>{const x=(c.datasetIndex?by30:byCat)[c.dataIndex];return `${c.dataset.label}: ${c.raw} avg · ${x.n} answers`},footer:()=>`${Tap} to open its page`}}},
         scales:{r:{min:0,max:rmax,afterBuildTicks:s=>{s.ticks=TICKS.filter(v=>v<=rmax).map(v=>({value:v}))},
           ticks:{display:true,backdropColor:'transparent',color:sub,font:{size:10},callback:v=>`${v} ${TIER[v]||''}`},grid:{color:grid},angleLines:{color:grid},pointLabels:{color:sub,font:{size:NARROW?11:12}}}}}});
   } else kill('cRadar');
   if(gate('gCat',F,GATE.cat,'The category table'))
     $('catTable').innerHTML=`<table><tr><th>Category</th><th class="n">Answers</th><th class="n">Avg</th><th class="n">85+</th><th class="n">10 or less</th><th class="n">Miss</th></tr>`+
-      [...byCat].sort((a,b)=>(b.n>=MINC)-(a.n>=MINC)||b.avg-a.avg).map(x=>x.n>=MINC?`<tr><td>${esc(x.c)}</td><td class="n">${x.n}</td><td class="n">${r0(x.avg)}</td><td class="n">${pc(x.hi,x.n)}</td><td class="n">${pc(x.lo,x.n)}</td><td class="n">${x.z}</td></tr>`
-        :`<tr class="muted"><td>${esc(x.c)}</td><td class="n">${x.n}</td><td class="n" colspan="4">needs ${MINC-x.n} more question${MINC-x.n>1?'s':''}</td></tr>`).join('')+`</table>`;
+      [...byCat].sort((a,b)=>(b.n>=MINC)-(a.n>=MINC)||b.avg-a.avg).map(x=>x.n>=MINC?`<tr><td><button class="lnk" data-cat="${esc(x.c)}">${esc(x.c)}</button></td><td class="n">${x.n}</td><td class="n">${r0(x.avg)}</td><td class="n">${pc(x.hi,x.n)}</td><td class="n">${pc(x.lo,x.n)}</td><td class="n">${x.z}</td></tr>`
+        :`<tr class="muted"><td>${x.n?`<button class="lnk" data-cat="${esc(x.c)}">${esc(x.c)}</button>`:esc(x.c)}</td><td class="n">${x.n}</td><td class="n" colspan="4">needs ${MINC-x.n} more question${MINC-x.n>1?'s':''}</td></tr>`).join('')+`</table>`;
 
   // question types
   const minSub=Math.max(5,Math.ceil(R.length*0.03));
@@ -455,8 +426,8 @@ function renderDash(){
   add('fmtmonth','q',mR.length>=21,null,()=>{const fm=[['questions with an example (“like X”)',r=>/\(like |like the |like an? /i.test(r.q)],['letter and word rules',r=>LETTER.test(r.q)],['questions with a number threshold',r=>/\d/.test(r.q)]]
       .map(([n,f])=>({n,a:mR.filter(f)})).filter(x=>x.a.length>=4).map(x=>({n:x.n,v:mean(x.a.map(r=>r.p))})).sort((a,b)=>b.v-a.v);
     return fm.length>=2&&r0(fm[0].v)>r0(fm.at(-1).v)?`This month you score best on ${fm[0].n} (${r0(fm[0].v)} avg) and lowest on ${fm.at(-1).n} (${r0(fm.at(-1).v)}).`:''});
-  add('reused','ans',F>=3,3,()=>{const rep={};R.filter(r=>!r.un).forEach(r=>{const k3=r.a.toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
-    if(!a.length)return '';const pick=a.length>4?seededShuffle(a,P3).slice(0,4).sort((x,y)=>y.length-x.length):a;return `Answers you've reused: ${a.length} different ones. For example ${pick.map(x=>`${esc(x[0].a)} ×${x.length} (${x.map(r=>r.p).join('/')})`).join(', ')}.`});
+  add('reused','ans',F>=3,3,()=>{const rep={};R.filter(r=>!r.un).forEach(r=>{const k3=r.a.trim().toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
+    if(!a.length)return '';const pick=a.length>4?seededShuffle(a,P3).slice(0,4).sort((x,y)=>y.length-x.length):a;return `Answers you've reused: ${a.length} different ones. For example ${pick.map(x=>`${esc(x[0].a)} ×${x.length} (${x.map(r=>r.p).join('/')})`).join(', ')}. <button class="lnk" data-go="reused">See all</button>`});
   add('archive','ans',F>=5,5,()=>{const d=R.filter(r=>r.p>=85);if(d.length<3)return '';const g=seededShuffle(d,P3)[0];return `From your archive: “${esc(g.a)}” for “${esc(g.q)}”, ${g.p} points on #${g.day}. One of your ${d.length} deep cuts so far.`});
   add('letters','ans',F>=10,10,()=>{const c={};R.filter(r=>!r.un).forEach(r=>{const l=r.a.trim()[0];if(l&&/\p{L}/u.test(l)){const k=l.toUpperCase();c[k]=(c[k]||0)+1}});const s=Object.entries(c).sort((a,b)=>b[1]-a[1]);return s.length>=2?`Your answers most often start with “${esc(s[0][0])}” (${s[0][1]} times), then “${esc(s[1][0])}”.`:''});
 
@@ -535,7 +506,7 @@ $('btnParse').onclick=()=>{showGains([]);
   if(problems.length) m+=' Check: '+problems.join('; ')+'.';
   const nchk=days.reduce((a,d)=>a+d.rounds.filter(r=>r.chk).length,0);
   if(nchk) m+=` ${nchk} question${nchk>1?'s':''} matched no category keyword and got “Everyday & general”; they're marked “check” below.`;
-  if(sampleMode)m='Found the practice dive. '+m.replace(/^Found 1 day\. /,'');
+  if(sampleMode)m='Found the practice dive. '+m.replace(/^Found 1 day\.\s*/,'');
   alertMsg('parseMsg',m,problems.length>0);
   if(days.some(d=>!d.rounds.length))$('pasteHelp').innerHTML=pasteDiag($('paste').value);
   if(tourStep==='copy'||tourStep==='paste')setTour('check');
@@ -901,8 +872,8 @@ $('latestShare').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.leng
 
 /* ---------- day view ---------- */
 let dayOpen=null, lastView='dash';
-function openDay(n){const cur=views.find(v=>!$('v-'+v).classList.contains('hidden'));if(cur&&cur!=='day')lastView=cur;dayOpen=n;showView('day')}
-$('dayBack').onclick=()=>{if(lastView==='hist'&&histMode==='cal'&&dayOpen!=null)calYM=ymOf(dayOpen);showView(lastView||'dash')};
+function openDay(n){const cur=views.find(v=>!$('v-'+v).classList.contains('hidden'));if(cur&&cur!=='day'){lastView=cur;viewY[cur]=scrollY}dayOpen=n;showView('day')}
+$('dayBack').onclick=()=>{if(lastView==='hist'&&histMode==='cal'&&dayOpen!=null)calYM=ymOf(dayOpen);if(['cat','explore','dash'].includes(lastView))backTo(lastView);else showView(lastView||'dash')};
 function stepDay(k){const ds=sorted(),i=ds.findIndex(x=>x.day===dayOpen);if(i<0)return;const j=i+k;if(j>=0&&j<ds.length){dayOpen=ds[j].day;renderDay();window.scrollTo(0,0)}}
 $('dayPrev').onclick=()=>stepDay(-1); $('dayNext').onclick=()=>stepDay(1);
 $('latestOpen').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.length===7);if(f.length)openDay(f.at(-1).day)};
@@ -1042,23 +1013,314 @@ function askImport(days,from){const s=[...days].sort((a,b)=>a.day-b.day),have=ne
 $('btnReset').onclick=e=>{const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=`${Tap} again to reset`;setTimeout(()=>{b.dataset.armed='';b.textContent='Delete all data'},4000);return}
   commit('All data deleted.',()=>{store={v:DATA_V,days:seed()}});b.dataset.armed='';b.textContent='Delete all data';alertMsg('dataMsg','All data deleted.',false)};
 
+/* ---------- 1.7: look back (Explore tab, category pages, month recap, score spread, score chart options) ---------- */
+const isFull=d=>!!(d.rounds&&d.rounds.length===7);
+const isBlank=r=>r.un&&(r.a==='—'||r.a==='-'||!r.a.trim());
+// a dive's date in lists: short, with the year only when it isn't this year; the full date and dive number on hover
+// (formatters are kept, since making a new one per date is slow in long lists)
+const DF_S=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),DF_L=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dShort=n=>{const d=dateOf(n),y=d.getUTCFullYear();return DF_S.format(d)+(y===new Date().getFullYear()?'':` ${String(y).slice(2)}`)};
+const dLong=n=>`${DF_L.format(dateOf(n))} · dive #${n}`;
+const dLink=(n,cls='')=>`<button class="lnk dl ${cls}" data-day="${n}" title="${dLong(n)}">${dShort(n)}</button>`;
+const monYear=k=>`${MONTHS[k%12]} ${Math.floor(k/12)}`;
+const MONTH_MIN=5; // a month needs this many dives before it gets its own stats
+function monthsOf(days){const by=new Map();days.forEach(d=>{const k=ymOf(d.day);if(!by.has(k))by.set(k,[]);by.get(k).push(d)});return by}
+const goodMonths=by=>[...by.keys()].filter(k=>by.get(k).length>=MONTH_MIN).sort((a,b)=>b-a);
+const opts=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(t)}</option>`).join('');
+const FMTS=[['ex','With an example (“like X”)',q=>/\(like |like the |like an? /i.test(q)],['let','Letter and word rules',q=>LETTER.test(q)],['num','With a number threshold',q=>/\d/.test(q)]];
+const NOFMT='No special format';
+const fmtsOf=q=>{const o=FMTS.filter(f=>f[2](q)).map(f=>f[1]);return o.length?o:[NOFMT]};
+const answerHtml=r=>isBlank(r)?'<span class="muted">nothing typed</span>':r.un?`<span class="muted">typed “${esc(r.a)}”, not accepted</span>`:`<b>${esc(r.a)}</b>${r.pl?' <span class="pill">PL</span>':''}`;
+const qRow=(r,cat)=>`<div class="qr"><div class="qq">${esc(r.q)}${cat?` <span class="muted">· ${esc(r.cat)}</span>`:''}</div><div class="qa">${answerHtml(r)}</div><div class="qp" style="color:${TC[r.p]}">${r.p} <span class="muted">${TIER[r.p]}</span></div>${dLink(r.day,"qd")}</div>`;
+
+/* numbers for a set of dives, and a table that puts two sets side by side */
+function setStats(list){const tt=list.map(d=>d.total),R=allRounds(list.filter(isFull)),pcts=list.filter(d=>d.pct!=null).map(d=>d.pct),share=f=>R.length?R.filter(f).length/R.length*100:null;
+  const cats=CATS.map(c=>{const a=R.filter(r=>r.cat===c);return {c,n:a.length,avg:mean(a.map(r=>r.p))}}),ranked=cats.filter(x=>x.n>=4).sort((a,b)=>b.avg-a.avg);
+  return {n:list.length,avg:mean(tt),best:tt.length?Math.max(...tt):0,dc:share(r=>r.p>=85),miss:share(r=>r.p===0),pct:pcts.length>=3?mean(pcts):null,m:tt.reduce((x,y)=>x+y,0)*10,R,cats,top:ranked[0],low:ranked.length>1?ranked.at(-1):null}}
+function cmpTable(nA,a,nB,b,more){
+  const ch=(x,y,inv)=>x==null||y==null?'':(()=>{const v=r0(x-y);return v===0?'<span class="muted">same</span>':`<b style="color:${(v>0)!==!!inv?'var(--good)':'var(--bad)'}">${v>0?'+':''}${v}</b>`})();
+  const pct=x=>x==null?'–':r0(x)+'%';
+  const rows=[[more?'Dives':'Days logged',b.n,a.n,''],['Average',r0(b.avg),r0(a.avg),ch(a.avg,b.avg)],['Best day',b.best,a.best,ch(a.best,b.best)],
+    ['Deep cuts or better',pct(b.dc),pct(a.dc),ch(a.dc,b.dc)],['Misses',pct(b.miss),pct(a.miss),ch(a.miss,b.miss,true)],
+    ...(more&&(a.pct!=null||b.pct!=null)?[['Better than (avg)',pct(b.pct),pct(a.pct),ch(a.pct,b.pct)]]:[]),
+    ['Best category',b.top?esc(b.top.c):'–',a.top?esc(a.top.c):'–',''],['Weakest category',b.low?esc(b.low.c):'–',a.low?esc(a.low.c):'–','']];
+  return `<table class="mt"><tr><th></th><th class="n">${esc(nB)}</th><th class="n">${esc(nA)}</th><th class="n">Change</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</table>`}
+
+/* ---------- month vs month, any pair ---------- */
+let mvA=null,mvB=null;
+function renderMonth(days){
+  const by=monthsOf(days),ks=goodMonths(by),el=$('gMonth'),pick=$('monthPick');
+  const pair=ks.find(k=>by.has(k-1)&&by.get(k-1).length>=MONTH_MIN);
+  let A=pair??null,B=pair!=null?pair-1:null;
+  if(A==null&&ks.length>=2){A=ks[0];B=ks[1]}
+  if(A==null){$('monthTitle').textContent='Month vs month';pick.classList.add('hidden');el.querySelector('.gbody').classList.add('hidden');
+    const cur=by.get(ymOf(days.at(-1).day))||[];el.querySelector('.glock').innerHTML=`<div class="lock"><b>Needs two months with ${MONTH_MIN}+ days each</b><br>This month has ${cur.length} so far.<div class="bar"><i style="width:${Math.min(100,r0(cur.length/MONTH_MIN*100))}%"></i></div></div>`;return}
+  if(ks.includes(mvA)&&ks.includes(mvB)&&mvA!==mvB){A=mvA;B=mvB}else mvA=mvB=null;
+  el.querySelector('.gbody').classList.remove('hidden');el.querySelector('.glock').innerHTML='';
+  const yr=Math.floor(A/12)!==Math.floor(B/12)&&Math.abs(A-B)>1,nm=k=>yr?monYear(k):MONTHS[k%12],sh=k=>MONTHS[k%12].slice(0,3)+(yr?` ${Math.floor(k/12)}`:'');
+  $('monthTitle').textContent=`${nm(A)} vs ${nm(B)}`;
+  pick.classList.toggle('hidden',ks.length<3);
+  if(ks.length>=3){const o=ks.map(k=>[k,monYear(k)]);$('mvB').innerHTML=opts(o,B);$('mvA').innerHTML=opts(o,A)}
+  $('monthBody').innerHTML=cmpTable(sh(A),setStats(by.get(A)),sh(B),setStats(by.get(B)))}
+// picking the month that's already on the other side swaps the two
+$('mvA').onchange=$('mvB').onchange=e=>{const a=+$('mvA').value,b=+$('mvB').value,oldA=mvA,oldB=mvB,by=monthsOf(sorted()),ks=goodMonths(by);
+  const pr=ks.find(k=>ks.includes(k-1)),wasA=oldA??(pr??ks[0]),wasB=oldB??(pr!=null?pr-1:ks[1]);
+  mvA=a;mvB=b;if(a===b){if(e.target.id==='mvA')mvB=wasA;else mvA=wasB}
+  renderMonth(sorted());tableHints()};
+
+/* ---------- month recap ---------- */
+let mrM=null;
+function recapData(k,by){const list=by.get(k),s=setStats(list),tn=todayNum(),cur=tn!=null&&k>=ymOf(tn),prev=by.get(k-1),bestDays=list.filter(d=>d.total===s.best).map(d=>d.day);
+  const mp=s.R.length?Math.max(...s.R.map(r=>r.p)):0;
+  return {k,list,s,cur,prev:prev&&prev.length>=MONTH_MIN?setStats(prev):null,bestDays,mp,tops:mp>0?s.R.filter(r=>r.p===mp):[],tiers:[100,85,60,30,10,0].map(t=>[t,s.R.filter(r=>r.p===t).length])}}
+// one Recap card: last week or a month. It opens on the month in the first week after one ends, or when there's no last week
+let rcMode=null;
+function renderMonthRecap(days){
+  const by=monthsOf(days),ks=goodMonths(by),card=$('gRecap'),week=!card.classList.contains('hidden'),tn=todayNum(),now=tn!=null?ymOf(tn):Infinity,done=ks.find(k=>k<now);
+  const fresh=done===now-1&&dateOf(tn).getUTCDate()<=7,m=ks.length&&(!week||(rcMode?rcMode==='m':fresh));
+  card.classList.toggle('hidden',!week&&!ks.length);$('rcSeg').classList.toggle('hidden',!week||!ks.length);
+  $('rcSeg').querySelectorAll('button').forEach(b=>{const on=(b.dataset.r==='m')===!!m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('rcWeek').classList.toggle('hidden',!!m);$('rcMonth').classList.toggle('hidden',!m);if(!m)return;
+  const k=ks.includes(mrM)?mrM:(done??ks[0]),x=recapData(k,by),s=x.s;
+  const label=m=>monYear(m)+(m>=now?' so far':'');$('mrTitle').textContent=ks.length<2?label(k):'';
+  const sel=$('mrPick');sel.classList.toggle('hidden',ks.length<2);sel.innerHTML=opts(ks.map(m=>[m,label(m)]),k);
+  const li=[`Average <b>${r0(s.avg)}</b> per dive${x.prev?` (${deltaTxt(s.avg-x.prev.avg)} vs ${MONTHS[(k-1)%12]})`:''}`,
+    `Best dive: <b>${s.best}</b> <span class="muted">(${x.bestDays.slice(-3).map(d=>dLink(d)).join(', ')})</span>`];
+  if(x.tops.length)li.push(x.tops.length===1?`Best catch: <b>${esc(x.tops[0].a)}</b> for “${esc(x.tops[0].q)}” <span class="muted">(${x.mp}, ${TIER[x.mp]})</span>`:`Best catches: <b>${x.tops.length}</b> at ${x.mp} points <span class="muted">(${TIER[x.mp]})</span>, for example <b>${esc(x.tops.at(-1).a)}</b>`);
+  if(s.top)li.push(`Strongest: <b>${esc(s.top.c)}</b> (${r0(s.top.avg)} avg)${s.low?` · Toughest: <b>${esc(s.low.c)}</b> (${r0(s.low.avg)} avg)`:''}`);
+  li.push(`Depth: <b>${kmTxt(s.m)}</b>`);
+  $('mrBody').innerHTML=`<ul class="tight" style="margin:0">${li.map(t=>`<li>${t}</li>`).join('')}</ul>${s.R.length?`<p style="margin:10px 0 0;font-size:14px">${x.tiers.filter(t=>t[1]).map(([t,n])=>`${tierDot(t)}${n}× ${TIER[t]}`).join(' &nbsp;')}</p>`:''}`;
+  $('mrShare').onclick=()=>openShareWith(()=>drawRecap(x),`trackrill-${MONTHS[k%12].toLowerCase()}-${Math.floor(k/12)}.png`,`My ${monYear(k)}${x.cur?' so far':''} in Krillion: ${r0(s.avg)} on average, best ${s.best}`)}
+const kmTxt=m=>m>=1000?`${(m/1000).toLocaleString('en',{maximumFractionDigits:m>=1e5?0:1})} km`:`${r0(m)} m`;
+$('rcSeg').onclick=e=>{const b=e.target.closest('button');if(b){rcMode=b.dataset.r;renderRecap(sorted());renderMonthRecap(sorted())}};
+$('mrPick').onchange=()=>{mrM=+$('mrPick').value;renderMonthRecap(sorted())};
+$('mrBody').addEventListener('click',e=>{const t=e.target.closest('[data-day]');if(t)openDay(+t.dataset.day)});
+function drawRecap(o){
+  const c=$('shareCanvas'),x=c.getContext('2d'),W=1080,H=1080,s=o.s,b=bearing(r0(s.avg));
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#103a62');g.addColorStop(1,'#04101f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const F=(w,z)=>`${w} ${z}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  const box=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fill()};
+  const fit=(t,w,z,max)=>{do x.font=F(w,z);while(x.measureText(t).width>max&&--z>18)};
+  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(700,40);x.fillText('TRACKRILL',80,120);
+  x.textAlign='right';x.font=F(600,40);x.fillText(`${monYear(o.k)}${o.cur?' so far':''}`,W-80,120);
+  x.textAlign='center';x.fillStyle='#ffffff';x.font=F(800,220);x.fillText(String(r0(s.avg)),W/2,380);
+  x.fillStyle='#b8c7d6';x.font=F(400,38);x.fillText('points per dive on average',W/2,442);
+  x.fillStyle=TC[b.t];x.font=F(700,56);x.fillText(b.n,W/2,522);
+  const T=[['Best dive',String(s.best)],['Depth',kmTxt(s.m)]];
+  if(o.mp)T.push(['Best catch',TIER[o.mp]+(o.tops.length>1?` ×${o.tops.length}`:'')]);
+  if(s.top)T.push(['Strongest category',s.top.c]);
+  T.forEach(([l,v],i)=>{const X=80+(i%2)*470,Y=580+Math.floor(i/2)*150;x.fillStyle='#ffffff14';box(X,Y,450,130,22);x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(400,28);x.fillText(l,X+28,Y+46);x.fillStyle='#ffffff';fit(v,700,44,394);x.fillText(v,X+28,Y+100)});
+  const tot=o.tiers.reduce((a,t)=>a+t[1],0);
+  if(tot){let X=80;const wAll=920;o.tiers.filter(t=>t[1]).forEach(([t,n])=>{const w=n/tot*wAll;x.fillStyle=TC[t];x.fillRect(X,900,Math.max(2,w-4),44);if(w>=54){x.textAlign='center';x.fillStyle=t===0?'#ffffff':'#0b1a2b';x.font=F(700,26);x.fillText(pctTxt(n/tot*100),X+(w-4)/2,931)}X+=w});
+    // names under the bar, spread evenly so short segments stay readable
+    x.font=F(400,24);const L=o.tiers.filter(t=>t[1]),ws=L.map(([t])=>x.measureText(TIER[t]).width+26),gap=(920-ws.reduce((a,w)=>a+w,0))/Math.max(1,L.length-1),gp=Math.min(gap,46);let lx=80;x.textAlign='left';
+    L.forEach(([t],i)=>{x.fillStyle=TC[t];x.beginPath();x.arc(lx+8,974,8,0,7);x.fill();x.fillStyle='#b8c7d6';x.fillText(TIER[t],lx+22,982);lx+=ws[i]+gp})}
+  x.textAlign='center';x.fillStyle='#8fa6bd';x.font=F(400,30);x.fillText('Krillion daily dive · tracked with Trackrill',W/2,1045)}
+
+/* ---------- daily score chart: lines to show, drag to zoom ---------- */
+const TR_KEY=KEY+'-trend',LONG=30,LONG_GATE=45;
+let trOn=(()=>{const d={d:1,a7:1,a30:0,avg:0};try{const s=JSON.parse(localStorage.getItem(TR_KEY));if(s&&typeof s==='object')for(const k in d)if(k in s)d[k]=s[k]?1:0}catch(_){}return d})();
+let trTools=false,trZoom=null,trSel=null,trDays=[];
+function renderTrend(days){
+  const N=days.length,T=$('trendTools'),O=$('trOpt');
+  if(!gate('gTrend',N,GATE.trend,'The score trend')){[T,O,$('trInfo')].forEach(e=>e.classList.add('hidden'));$('trendSub').textContent='';if(charts.cTrend){charts.cTrend.destroy();delete charts.cTrend}return}
+  const tot=days.map(d=>d.total),sub=css('--sub'),grid=css('--line'),acc=css('--acc'),acc2=css('--acc2'),avgC=css('--good');
+  let sum=0;const avail={d:1,a7:N>=GATE.avg7,a30:N>=LONG_GATE,avg:N>=GATE.avg7},on=k=>avail[k]&&trOn[k];
+  const L={d:{label:'Daily score',data:tot,borderColor:acc,backgroundColor:acc,borderWidth:1.5,tension:0},
+    a7:{label:'7-day average',data:tot.map((_,i)=>r0(mean(tot.slice(Math.max(0,i-6),i+1)))),borderColor:acc2,backgroundColor:acc2,borderWidth:2.5,pointRadius:0,borderDash:[6,4],tension:.3},
+    a30:{label:`${LONG}-dive average`,data:tot.map((_,i)=>i<LONG-1?null:r0(mean(tot.slice(i-LONG+1,i+1)))),borderColor:'#9877ff',backgroundColor:'#9877ff',borderWidth:2.5,pointRadius:0,tension:.3},
+    avg:{label:'Average so far',data:tot.map((t,i)=>{sum+=t;return r0(sum/(i+1))}),borderColor:avgC,backgroundColor:avgC,borderWidth:2,pointRadius:0,borderDash:[2,3],tension:.3}};
+  let show=Object.keys(L).filter(on);if(!show.length)show=['d'];
+  let lo=0,hi=N-1;
+  if(trZoom){lo=days.findIndex(d=>d.day>=trZoom[0]);hi=days.findLastIndex?days.findLastIndex(d=>d.day<=trZoom[1]):days.reduce((a,d,i)=>d.day<=trZoom[1]?i:a,-1);if(lo<0||hi-lo<2){trZoom=null;lo=0;hi=N-1}}
+  const vis=trDays=days.slice(lo,hi+1);
+  $('trendSub').textContent=show.length===1?(show[0]==='d'?'':`: ${L[show[0]].label}`):show[0]==='d'&&show.length===2?` and ${L[show[1]].label}`:'';
+  O.classList.toggle('hidden',N<GATE.avg7);T.classList.toggle('hidden',N<GATE.avg7||!trTools);O.setAttribute('aria-expanded',trTools);$('trInfo').classList.toggle('hidden',!trZoom&&!trTools);
+  $('trLines').innerHTML=Object.keys(L).filter(k=>avail[k]).map(k=>`<button class="tg${show.includes(k)?' on':''}" data-l="${k}" aria-pressed="${show.includes(k)}"><i style="background:${L[k].borderColor}"></i>${L[k].label}</button>`).join('');
+  const Z=[[30,'Last 30'],[90,'Last 90']].filter(([n])=>N>n),cur=!trZoom?'all':hi===N-1&&Z.some(([n])=>n===vis.length)?String(vis.length):'';
+  $('trZoom').innerHTML=(Z.length?[['all','All'],...Z.map(([n,t])=>[String(n),t]).reverse()].map(([v,t])=>`<button data-z="${v}" class="${v===cur?'on':''}" aria-pressed="${v===cur}">${t}</button>`).join(''):'');$('trZoom').classList.toggle('hidden',!Z.length);
+  $('trInfo').innerHTML=trZoom?`Showing ${dShort(vis[0].day)} – ${dShort(vis.at(-1).day)}, average <b>${r0(mean(vis.map(d=>d.total)))}</b>. <button class="lnk" data-z="all">Show all</button>`:`Drag ${TOUCH?'sideways ':''}across the chart to zoom in.`;
+  const ds=show.map(k=>({...L[k],data:L[k].data.slice(lo,hi+1),...(k==='d'?{pointRadius:vis.length>60?1.5:2.5}:{})})),W=$('cTrend').parentNode.clientWidth;
+  const bands={id:'bands',beforeDatasetsDraw(c){const {ctx,chartArea:a,scales:{y}}=c;ctx.save();BEAR.forEach(b=>{const y1=y.getPixelForValue(Math.min(b.hi+1,700)),y0=y.getPixelForValue(b.lo);ctx.fillStyle=TC[b.t]+'14';ctx.fillRect(a.left,y1,a.right-a.left,y0-y1);ctx.fillStyle=TC[b.t];ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(b.n==='One in a krillion'?'1 in a krillion':b.n,a.right+6,(y0+Math.max(y1,a.top))/2);ctx.globalAlpha=1});ctx.restore()},
+    afterDraw(c){if(!trSel||Math.abs(trSel[1]-trSel[0])<4)return;const {ctx,chartArea:a}=c,x0=Math.max(a.left,Math.min(...trSel)),x1=Math.min(a.right,Math.max(...trSel));ctx.save();ctx.fillStyle=acc+'33';ctx.strokeStyle=acc;ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top);ctx.strokeRect(x0,a.top,x1-x0,a.bottom-a.top);ctx.restore()}};
+  chart('cTrend',{type:'line',plugins:[bands],data:{labels:vis.map(d=>dShort(d.day)),datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    layout:{padding:{right:92}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>{const d=vis[it[0].dataIndex];return `Day #${d.day} · ${fmtDate(d.day)}`},afterTitle:it=>bearing(vis[it[0].dataIndex].total).n}}},
+    scales:{x:{ticks:{color:sub,maxTicksLimit:W<480?6:14},grid:{display:false}},y:{min:0,max:700,ticks:{color:sub,stepSize:100},grid:{color:grid}}}}})}
+$('trLines').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,live=[...$('trLines').children].filter(x=>x.classList.contains('on'));
+  if(b.classList.contains('on')&&live.length===1)return; // one line always stays
+  trOn[k]=b.classList.contains('on')?0:1;if(!DEMO)lsSet(TR_KEY,JSON.stringify(trOn));renderTrend(sorted());$('trLines').querySelector(`[data-l="${k}"]`).focus()};
+$('trOpt').onclick=()=>{trTools=!trTools;renderTrend(sorted())};
+$('gTrend').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const ds=sorted(),z=b.dataset.z;trZoom=z==='all'?null:[ds.at(-(+z)).day,ds.at(-1).day];renderTrend(ds)});
+{const cv=$('cTrend'),X=e=>e.clientX-cv.getBoundingClientRect().left;cv.style.touchAction='pan-y';let pid=null;
+  const stop=()=>{pid=null;trSel=null;if(charts.cTrend)charts.cTrend.draw()};
+  cv.addEventListener('pointerdown',e=>{if(e.button||!charts.cTrend||trDays.length<4)return;pid=e.pointerId;trSel=[X(e),X(e)];try{cv.setPointerCapture(pid)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(pid!==e.pointerId||!trSel)return;trSel[1]=X(e);if(charts.cTrend)charts.cTrend.draw()});
+  cv.addEventListener('pointercancel',stop);
+  cv.addEventListener('pointerup',e=>{if(pid!==e.pointerId||!trSel)return;const [a,b]=[Math.min(...trSel),Math.max(...trSel)],c=charts.cTrend;stop();if(b-a<16||!c)return;
+    const at=v=>Math.max(0,Math.min(trDays.length-1,c.scales.x.getValueForPixel(Math.max(c.chartArea.left,Math.min(c.chartArea.right,v))))),i=at(a),j=at(b);
+    if(j-i<2)return;trZoom=[trDays[i].day,trDays[j].day];renderTrend(sorted())})}
+
+/* ---------- Explore tab ---------- */
+let exTab='q',exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:'new'},exOpen=new Set(),exMax={};
+const EX=[['q','Questions'],['range','Date range'],['build','Stat builder'],['reused','Reused answers']],EX_STEP=60;
+$('exSeg').innerHTML=EX.map(([k,t])=>`<button data-x="${k}">${t}</button>`).join('');
+$('exSeg').onclick=e=>{const b=e.target.closest('button');if(b){exTab=b.dataset.x;renderExplore()}};
+function openExplore(tab){exTab=tab;showView('explore')}
+function renderExplore(){const days=sorted(),full=days.filter(isFull);
+  $('exSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.x===exTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  EX.forEach(([k])=>$('ex-'+k).classList.toggle('hidden',k!==exTab||!full.length));$('exEmpty').classList.toggle('hidden',!!full.length);
+  if(!full.length)return;
+  ({q:exQuestions,range:exRange,build:exBuild,reused:exReused})[exTab](days,full);requestAnimationFrame(tableHints)}
+
+// every question, grouped by category
+$('xTier').innerHTML+=[100,85,60,30,10,0].map(x=>`<option value="${x}">${TIER[x]} (${x})</option>`).join('');
+$('xCat').innerHTML+=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('xFmt').innerHTML+=[...FMTS.map(f=>f[1]),NOFMT].map(t=>`<option>${esc(t)}</option>`).join('');
+const exSorted=a=>exF.sort==='hi'?a.sort((x,y)=>y.p-x.p||y.day-x.day):exF.sort==='lo'?a.sort((x,y)=>x.p-y.p||y.day-x.day):a.reverse();
+let exGroups={};
+const exRows=c=>{const a=exGroups[c],m=exMax[c]||EX_STEP;return a.slice(0,m).map(r=>qRow(r)).join('')+(a.length>m?`<button class="o" data-more="${esc(c)}" style="margin-top:8px">Show ${Math.min(EX_STEP,a.length-m)} more of ${a.length-m}</button>`:'')+`<p style="margin:10px 0 4px"><button class="lnk" data-cat="${esc(c)}">${esc(c)} page</button></p>`};
+function exQuestions(days,full){const f=exF,q=f.q.trim().toLowerCase(),R=allRounds(full),active=!!(q||f.tier!==''||f.cat||f.fmt||f.pl);
+  $('xSearch').value!==f.q&&($('xSearch').value=f.q);$('xTier').value=f.tier;$('xCat').value=f.cat;$('xFmt').value=f.fmt;$('xPl').checked=f.pl;$('xSort').value=f.sort;$('xReset').classList.toggle('hidden',!active);
+  const hit=R.filter(r=>(!q||(r.q+' '+r.a).toLowerCase().includes(q))&&(f.tier===''||r.p===+f.tier)&&(!f.cat||r.cat===f.cat)&&(!f.fmt||fmtsOf(r.q).includes(f.fmt))&&(!f.pl||r.pl));
+  exGroups={};CATS.forEach(c=>{const a=hit.filter(r=>r.cat===c);if(a.length)exGroups[c]=exSorted(a)});
+  $('xCount').textContent=active?`${hit.length} of ${R.length} questions${hit.length?`, ${r0(mean(hit.map(r=>r.p)))} points on average`:''}`:`${R.length} questions, ${r0(mean(R.map(r=>r.p)))} points on average`;
+  const auto=active&&hit.length<=40||!!f.cat;
+  $('xList').innerHTML=hit.length?Object.entries(exGroups).map(([c,a])=>{const o=auto||exOpen.has(c);return `<details data-c="${esc(c)}"${o?' open':''}><summary><b>${esc(c)}</b><span class="muted" style="margin-left:auto;white-space:nowrap">${a.length} · ${r0(mean(a.map(r=>r.p)))} avg</span></summary><div class="xb">${o?exRows(c):''}</div></details>`}).join(''):'<p class="muted">No questions match these filters.</p>'}
+$('xList').addEventListener('toggle',e=>{const d=e.target,c=d.dataset&&d.dataset.c;if(!c||!exGroups[c])return;const b=d.querySelector('.xb');if(d.open){exOpen.add(c);if(!b.innerHTML)b.innerHTML=exRows(c)}else exOpen.delete(c)},true);
+const exChange=()=>{exF={q:$('xSearch').value,tier:$('xTier').value,cat:$('xCat').value,fmt:$('xFmt').value,pl:$('xPl').checked,sort:$('xSort').value};exMax={};renderExplore()};
+['xTier','xCat','xFmt','xPl','xSort'].forEach(id=>$(id).onchange=exChange);
+let exT=null;$('xSearch').oninput=()=>{clearTimeout(exT);exT=setTimeout(exChange,150)};
+$('xReset').onclick=()=>{clearTimeout(exT);exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:exF.sort};exOpen.clear();exMax={};renderExplore()};
+$('v-explore').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)return openDay(+d.dataset.day);const c=e.target.closest('[data-cat]');if(c)return openCat(c.dataset.cat);
+  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_STEP)+EX_STEP;m.closest('.xb').innerHTML=exRows(k)}});
+
+// periods, shared by the date range and the stat builder
+function periods(days){const N=days.length,h=Math.min(30,Math.floor(N/2)),by=monthsOf(days);
+  return [[`last:${h}`,`Latest ${h} dives`],[`first:${h}`,`First ${h} dives`],...[...by.keys()].sort((a,b)=>b-a).map(k=>[`m:${k}`,monYear(k)])]}
+function periodDays(v,days){const [t,n]=String(v).split(':');return t==='last'?days.slice(-n):t==='first'?days.slice(0,+n):t==='m'?days.filter(d=>ymOf(d.day)===+n):days}
+const isoOf=n=>dateOf(n).toISOString().slice(0,10),dayOfIso=s=>{const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)?BASE_DAY+Math.round((t-BASE_DATE)/864e5):null};
+
+// stats for a date range
+let rg={a:null,b:'all',from:'',to:''};const RG_MIN=10;
+function exRange(days){const N=days.length,ok=N>=RG_MIN;$('rgBody').classList.toggle('hidden',!ok);$('rgLock').innerHTML=ok?'':lockHtml(N,RG_MIN,'Stats for a date range');if(!ok)return;
+  const P=periods(days),A=[...P,['all','All dives'],['custom','Pick dates…']];if(!A.some(p=>p[0]===rg.a))rg.a=P[0][0];
+  const B=[['all','All dives'],['before','The same number of dives before it'],...P];if(!B.some(p=>p[0]===rg.b))rg.b='all';
+  $('rgA').innerHTML=opts(A,rg.a);$('rgB').innerHTML=opts(B,rg.b);
+  const cust=rg.a==='custom',lo=isoOf(days[0].day),hi=isoOf(days.at(-1).day);$('rgDates').classList.toggle('hidden',!cust);
+  if(cust){if(!rg.from)rg.from=isoOf(days[Math.max(0,N-14)].day);if(!rg.to)rg.to=hi;['rgFrom','rgTo'].forEach((id,i)=>{$(id).min=lo;$(id).max=hi;const v=i?rg.to:rg.from;if($(id).value!==v)$(id).value=v})}
+  let list,msg='';
+  if(cust){const f=dayOfIso(rg.from),t=dayOfIso(rg.to);if(f==null||t==null)msg='Pick both dates.';else if(f>t)msg='The first date is after the second one.';list=msg?[]:days.filter(d=>d.day>=f&&d.day<=t);if(!msg&&!list.length)msg='No dives logged between these dates.'}
+  else list=periodDays(rg.a,days);
+  const lab=v=>[...A,...B].find(p=>p[0]===v)[1],nameA=cust?'These dates':lab(rg.a);
+  let other=rg.b==='all'?days:rg.b==='before'?(()=>{const i=days.findIndex(d=>list.length&&d.day===list[0].day);return i>0?days.slice(Math.max(0,i-list.length),i):[]})():periodDays(rg.b,days);
+  const kill=()=>['cRgSpread','cRgCatch','cRgWeb'].forEach(id=>{if(charts[id]){charts[id].destroy();delete charts[id]}});
+  $('rgOut').classList.toggle('hidden',!!msg);$('rgMsg').textContent=msg;if(msg){kill();return}
+  const a=setStats(list),none=!other.length,b=setStats(other),nameB=rg.b==='all'?'All dives':rg.b==='before'?'Dives before':lab(rg.b),fd=x=>`${fmtDate(x[0].day)} – ${fmtDate(x.at(-1).day)} (#${x[0].day}–#${x.at(-1).day})`;
+  $('rgSpan').textContent=`${nameA}: ${fd(list)}${none?'. There are no dives before it to compare with.':rg.b==='all'?'':`. Compared with ${fd(other)}.`}`;
+  $('rgTable').innerHTML=none?`<table class="mt"><tr><th></th><th class="n">${esc(nameA)}</th></tr>${[['Dives',a.n],['Average',r0(a.avg)],['Best day',a.best],['Deep cuts or better',a.dc==null?'–':r0(a.dc)+'%'],['Misses',a.miss==null?'–':r0(a.miss)+'%']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>`:cmpTable(nameA.replace(/ dives$/,''),a,rg.b==='before'?'Before':nameB.replace(/^(Latest|First) (\d+) dives$/,'$1 $2'),b,true);
+  $('rgNote').classList.toggle('hidden',Math.min(a.n,none?a.n:b.n)>=14);$('rgNote').textContent='With this few dives, one good or bad day moves the numbers a lot.';
+  const sub=css('--sub'),grid=css('--line'),acc=css('--acc'),acc2=css('--acc2'),T=[0,10,30,60,85,100],sh=(s,t)=>s.R.length?s.R.filter(r=>r.p===t).length/s.R.length*100:0;
+  const spr=x=>BEAR.map(z=>x.filter(d=>bearing(d.total)===z).length),na=spr(list),nb=spr(other),mx=Math.max(...na),mst=BEAR.filter((_,i)=>na[i]===mx).map(z=>z.n);
+  chart('cRgSpread',{type:'bar',data:{labels:BEAR.map(z=>[...(z.t===100?['One in a','krillion']:[z.n]),`${z.lo}${z.hi<700?'–'+z.hi:'+'}`]),datasets:[{label:nameA,data:na.map(v=>v/list.length*100),backgroundColor:BEAR.map(z=>TC[z.t]),borderRadius:3},...(none?[]:[{label:nameB,data:nb.map(v=>v/other.length*100),backgroundColor:BEAR.map(z=>TC[z.t]+'55'),borderRadius:3}])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>BEAR[it[0].dataIndex].n,label:c=>`${c.dataset.label}: ${(c.datasetIndex?nb:na)[c.dataIndex]} of ${(c.datasetIndex?other:list).length} dives (${pctTxt(c.raw)})`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,font:{size:innerWidth<480?10:12}},grid:{display:false}},y:{ticks:{color:sub,callback:v=>v+'%'},grid:{color:grid}}}}});
+  $('spTxt').textContent=`${mst.length===1?`Most dives land in ${mst[0]}: ${mx} of ${list.length}`:`Most dives land in ${mst.slice(0,-1).join(', ')} and ${mst.at(-1)}: ${mx} each, of ${list.length}`}.${none?'':` Paler bars: ${nameB.toLowerCase()}.`}`;
+  $('rgCatchBox').classList.toggle('hidden',!a.R.length);$('rgWebBox').classList.toggle('hidden',!a.R.length);if(!a.R.length){['cRgCatch','cRgWeb'].forEach(id=>{if(charts[id]){charts[id].destroy();delete charts[id]}});return}
+  const two=!none&&b.R.length>0;
+  chart('cRgCatch',{type:'bar',data:{labels:T.map(t=>t===100?['One in a','krillion']:TIER[t]),datasets:[{label:nameA,data:T.map(t=>sh(a,t)),backgroundColor:acc,borderRadius:3},...(two?[{label:nameB,data:T.map(t=>sh(b,t)),backgroundColor:acc2,borderRadius:3}]:[])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:two,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>`${TIER[T[it[0].dataIndex]]} (${T[it[0].dataIndex]} pts)`,label:c=>`${c.dataset.label}: ${pctTxt(c.raw)} of answers`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,callback:function(v,i){return this.chart.width<480?String(T[i]):this.chart.data.labels[i]}},grid:{display:false}},y:{ticks:{color:sub,callback:v=>v+'%'},grid:{color:grid}}}}});
+  const NARROW=innerWidth<480,val=(s,i)=>s.cats[i].n>=4?r0(s.cats[i].avg):null,TK=[10,30,60,85,100],top=Math.max(60,...CATS.map((_,i)=>Math.max(val(a,i)||0,two?val(b,i)||0:0))),rmax=TK.find(v=>v>=top)||100;
+  chart('cRgWeb',{type:'radar',data:{labels:a.cats.map((x,i)=>[...(NARROW&&x.c.includes(' & ')?x.c.replace(' & ',' &\n').split('\n'):[x.c]),x.n>=4?`${val(a,i)}${two&&val(b,i)!=null?` (${val(b,i)})`:''}`:'too few']),datasets:[{label:nameA,data:CATS.map((_,i)=>val(a,i)),spanGaps:true,borderColor:acc,backgroundColor:acc+'26',borderWidth:2,pointBackgroundColor:acc,pointRadius:3,pointHitRadius:12},...(two?[{label:nameB,data:CATS.map((_,i)=>val(b,i)),spanGaps:true,borderColor:acc2,backgroundColor:'transparent',borderDash:[5,4],borderWidth:2,pointBackgroundColor:acc2,pointRadius:3,pointHitRadius:12}]:[])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},plugins:{legend:{display:two,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>CATS[it[0].dataIndex],label:c=>`${c.dataset.label}: ${c.raw} avg · ${(c.datasetIndex?b:a).cats[c.dataIndex].n} answers`}}},
+      scales:{r:{min:0,max:rmax,afterBuildTicks:s=>{s.ticks=TK.filter(v=>v<=rmax).map(v=>({value:v}))},ticks:{backdropColor:'transparent',color:sub,font:{size:10}},grid:{color:grid},angleLines:{color:grid},pointLabels:{color:sub,font:{size:NARROW?11:12}}}}}})}
+$('rgA').onchange=()=>{rg.a=$('rgA').value;renderExplore()};$('rgB').onchange=()=>{rg.b=$('rgB').value;renderExplore()};
+$('rgFrom').onchange=()=>{rg.from=$('rgFrom').value||' ';renderExplore()};$('rgTo').onchange=()=>{rg.to=$('rgTo').value||' ';renderExplore()};
+
+// stat builder: a measure, a split and filters
+const BM=[['avg','Average points',a=>mean(a.map(r=>r.p)),v=>String(r0(v)),100],['dc','Deep-cut rate (85+)',a=>a.filter(r=>r.p>=85).length/a.length*100,pctTxt,0],['rare','Rare-or-better rate (60+)',a=>a.filter(r=>r.p>=60).length/a.length*100,pctTxt,0],['miss','Miss rate (0 points)',a=>a.filter(r=>r.p===0).length/a.length*100,pctTxt,0]];
+const WDN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const BS=[['cat','Category',r=>[r.cat]],['sub','Sub-topic',r=>{const v=subsOf(r.q),o=SUBS.filter((_,i)=>v[i]).map(s=>s[0]);return o.length?o:['No sub-topic']}],['fmt','Question format',r=>fmtsOf(r.q)],['month','Month',r=>[ymOf(r.day)]],['wd','Weekday',r=>[(dateOf(r.day).getUTCDay()+6)%7]]];
+const B0={m:'avg',s:'cat',cat:'',pl:'',per:'all'},BD_HIDE=4,BD_FEW=10;let bd={...B0};
+function exBuild(days,full){const ok=full.length>=GATE.sw;$('bdBody').classList.toggle('hidden',!ok);$('bdLock').innerHTML=ok?'':lockHtml(full.length,GATE.sw,'The stat builder');if(!ok)return;
+  const P=[['all','All dives'],...periods(days)];if(!P.some(p=>p[0]===bd.per))bd.per='all';if(bd.s==='cat')bd.cat='';
+  $('bdM').innerHTML=opts(BM,bd.m);$('bdS').innerHTML=opts(BS,bd.s);$('bdCat').innerHTML=opts([['','All categories'],...CATS.map(c=>[c,c])],bd.cat);$('bdCat').disabled=bd.s==='cat';
+  $('bdPl').innerHTML=opts([['','All answers'],['1','Polish answers only'],['0','Without Polish answers']],bd.pl);$('bdPer').innerHTML=opts(P,bd.per);
+  // ready-made examples; the category one uses your weakest category with enough questions
+  const all=allRounds(full),low=CATS.map(c=>{const a=all.filter(r=>r.cat===c);return {c,n:a.length,v:mean(a.map(r=>r.p))}}).filter(x=>x.n>=12).sort((a,b)=>a.v-b.v)[0],nPl=all.filter(r=>r.pl).length;
+  const E=[['Where do I miss most?',{m:'miss'}],['Which topics go deep?',{m:'dc',s:'sub'}],...(low&&monthsOf(full).size>1?[[`Am I improving at ${low.c}?`,{s:'month',cat:low.c}]]:[]),...(nPl>=20?[['Where do Polish answers pay off?',{pl:'1'}]]:[])];
+  $('bdEx').innerHTML=E.map(([t,o],i)=>`<button class="tg${JSON.stringify({...B0,...o})===JSON.stringify(bd)?' on':''}" data-i="${i}">${esc(t)}</button>`).join('');
+  $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bd={...B0,...E[+b.dataset.i][1]};renderExplore()}};
+  const R=allRounds(periodDays(bd.per,days).filter(isFull)).filter(r=>(!bd.cat||r.cat===bd.cat)&&(bd.pl===''||!!r.pl===(bd.pl==='1')));
+  const M=BM.find(x=>x[0]===bd.m),S=BS.find(x=>x[0]===bd.s),out=$('bdOut');
+  if(!R.length){out.innerHTML='<p class="muted">No answers match these filters.</p>';return}
+  if(bd.m==='miss'&&bd.pl==='1'){out.innerHTML='<p class="muted">Only accepted answers can be tagged Polish, so a miss never counts as one. Pick another measure to see how your Polish answers do.</p>';return}
+  const g=new Map();R.forEach(r=>S[2](r).forEach(k=>{if(!g.has(k))g.set(k,[]);g.get(k).push(r)}));
+  const nm=k=>bd.s==='month'?monYear(k):bd.s==='wd'?WDN[k]:k;
+  let rows=[...g].map(([k,a])=>({k,n:a.length,v:a.length>=BD_HIDE?M[2](a):null}));
+  rows.sort(bd.s==='month'||bd.s==='wd'?(a,b)=>a.k-b.k:(a,b)=>(b.v!=null)-(a.v!=null)||b.v-a.v||b.n-a.n);
+  const base=M[2](R),mx=M[4]||Math.max(10,base,...rows.map(x=>x.v||0)),few=rows.some(x=>x.n<BD_FEW),multi=bd.s==='sub'||bd.s==='fmt';
+  out.innerHTML=`<p style="margin:0 0 10px"><b>${esc(M[1])} by ${esc(S[1].toLowerCase())}</b><br><span class="muted">Overall: <b style="color:var(--ink)">${M[3](base)}</b> across ${R.length.toLocaleString('en')} answers, marked by the line.</span></p>
+    <table class="bt"><tr><th>${esc(S[1])}</th><th class="bc"></th><th class="n">${bd.m==='avg'?'Average':'Rate'}</th><th class="n">Answers</th></tr>${rows.map(x=>`<tr class="${x.n<BD_FEW?'few':''}"><td>${esc(nm(x.k))}</td><td class="bc"><div class="bb"><i style="width:${x.v==null?0:Math.min(100,x.v/mx*100)}%"></i><u style="left:${Math.min(100,base/mx*100)}%"></u></div></td><td class="n"><b>${x.v==null?'–':M[3](x.v)}</b></td><td class="n">${x.n}</td></tr>`).join('')}</table>
+    ${few?`<p class="muted" style="margin:8px 0 0">Faded rows have fewer than ${BD_FEW} answers, so they can swing a lot with one more dive${rows.some(x=>x.v==null)?`; under ${BD_HIDE} there’s no figure`:''}.</p>`:''}${multi?`<p class="muted" style="margin:8px 0 0">A question can count in more than one row.</p>`:''}`}
+[['bdM','m'],['bdS','s'],['bdCat','cat'],['bdPl','pl'],['bdPer','per']].forEach(([id,k])=>$(id).onchange=()=>{bd[k]=$(id).value;renderExplore()});
+
+// all reused answers
+let ruSort='n';
+function reusedOf(R){const g=new Map();R.forEach(r=>{if(r.un)return;const k=r.a.trim().toLowerCase();if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return [...g.values()].filter(a=>a.length>1)}
+function exReused(days,full){const a=reusedOf(allRounds(full)),el=$('ruList');$('ruSort').value=ruSort;$('ruTop').classList.toggle('hidden',!a.length);
+  if(!a.length){el.innerHTML='<p class="muted" style="margin:0">No answer used twice yet. They’ll show up here with every question they answered.</p>';return}
+  a.sort(ruSort==='n'?(x,y)=>y.length-x.length||y.at(-1).day-x.at(-1).day:ruSort==='new'?(x,y)=>y.at(-1).day-x.at(-1).day:(x,y)=>mean(y.map(r=>r.p))-mean(x.map(r=>r.p))||y.length-x.length);
+  $('ruCount').textContent=`${a.length} answer${a.length>1?'s':''} used more than once`;
+  el.innerHTML=a.map(x=>`<div class="ru"><div><b>${esc(x.at(-1).a)}</b> <span class="muted">×${x.length} · ${r0(mean(x.map(r=>r.p)))} avg</span></div>${x.map(r=>`<div class="rq"><span>${esc(r.q)}</span><b style="color:${TC[r.p]}">${r.p}</b>${dLink(r.day)}</div>`).join('')}</div>`).join('')}
+$('ruSort').onchange=()=>{ruSort=$('ruSort').value;renderExplore()};
+$('curio').addEventListener('click',e=>{if(e.target.closest('[data-go="reused"]'))openExplore('reused')});
+
+/* ---------- category page ---------- */
+let catOpen=CATS[0],catBack='dash';const viewY={};
+const curView=()=>views.find(v=>!$('v-'+v).classList.contains('hidden'));
+function openCat(c){const cur=curView();if(cur!=='cat'&&cur!=='day'){catBack=cur||'dash';viewY[catBack]=scrollY}catOpen=c;showView('cat')}
+function backTo(v){showView(v);window.scrollTo(0,viewY[v]||0)}
+$('catBack').onclick=()=>backTo(catBack);
+$('catPick').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');$('catPick').onchange=()=>{catOpen=$('catPick').value;renderCat()};
+function renderCat(){const full=sorted().filter(isFull),R=allRounds(full),a=R.filter(r=>r.cat===catOpen),n=a.length,el=$('catBody');$('catPick').value=catOpen;
+  const kill=()=>{if(charts.cCat){charts.cCat.destroy();delete charts.cCat}};
+  if(!n){kill();el.innerHTML='<p class="muted">No questions in this category yet.</p>';return}
+  const avg=mean(a.map(r=>r.p)),hi=a.filter(r=>r.p>=85).length,z=a.filter(r=>r.p===0),ranked=CATS.map(c=>{const x=R.filter(r=>r.cat===c);return {c,n:x.length,v:mean(x.map(r=>r.p))}}).filter(x=>x.n>=4).sort((x,y)=>y.v-x.v),pos=ranked.findIndex(x=>x.c===catOpen)+1;
+  const k=[['Average',r0(avg),pos&&ranked.length>1?`${ordinal(pos)} of your ${ranked.length} categories`:'points per answer'],['Questions',n,`${pc(n,R.length)} of all`],['Deep cuts or better',pc(hi,n),`${hi} answer${hi===1?'':'s'}`],['Misses',pc(z.length,n),`${z.length} question${z.length===1?'':'s'}`]];
+  const best=a.filter(r=>r.p>=60).sort((x,y)=>y.p-x.p||y.day-x.day),subs=SUBS.map(([s],i)=>{const x=a.filter(r=>subsOf(r.q)[i]);return {s,n:x.length,v:mean(x.map(r=>r.p)),hi:x.filter(r=>r.p>=85).length}}).filter(x=>x.n>=4).sort((x,y)=>y.v-x.v),CAP=5;
+  const list=(t,x,none)=>`<h3 class="bkh">${t}</h3>${x.length?x.slice(0,CAP).map(r=>qRow(r)).join('')+(x.length>CAP?`<details class="more"><summary class="lnk">Show ${x.length-CAP} more</summary>${x.slice(CAP).map(r=>qRow(r)).join('')}</details>`:''):`<p class="muted" style="margin:0">${none}</p>`}`;
+  el.innerHTML=`<div class="grid kpis">${k.map(([l,v,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>
+    <h3 class="bkh">Trend</h3>${n>=5?`<div class="chart" style="height:220px"><canvas id="cCat"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:13px">Each dot is one answer, in its tier colour.${n>=12?' The line is the average of the last 10.':''}</p>`:`<p class="muted" style="margin:0">Shows from 5 questions in this category.</p>`}
+    ${list('Best catches',best,'No answer at 60 or more here yet.')}
+    ${list('Questions that got away',z.slice().reverse(),'No misses in this category.')}
+    ${subs.length?`<h3 class="bkh">Sub-topics</h3><table><tr><th>Sub-topic</th><th class="n">Questions</th><th class="n">Avg</th><th class="n">85+</th></tr>${subs.map(x=>`<tr><td>${esc(x.s)}</td><td class="n">${x.n}</td><td class="n">${r0(x.v)}</td><td class="n">${pc(x.hi,x.n)}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:13px">From 4 questions. A question can count in more than one.</p>`:''}
+    <p style="margin:16px 0 0"><button class="o" id="catAll">See all ${n} question${n===1?'':'s'}</button></p>`;
+  $('catAll').onclick=()=>{exF={q:'',tier:'',cat:catOpen,fmt:'',pl:false,sort:'new'};exMax={};openExplore('q')};
+  if(n<5){kill();return}
+  const sub=css('--sub'),grid=css('--line'),p=a.map(r=>r.p),acc=css('--acc');
+  chart('cCat',{type:'line',data:{labels:a.map(r=>dShort(r.day)),datasets:[...(n>=12?[{label:'Average of the last 10',data:p.map((_,i)=>i<9?null:r0(mean(p.slice(i-9,i+1)))),borderColor:acc,backgroundColor:acc,borderWidth:2.5,pointRadius:0,tension:.3}]:[]),{label:'Points',data:p,showLine:false,clip:false,borderColor:p.map(x=>TC[x]),backgroundColor:p.map(x=>TC[x]),pointRadius:n>120?2:4}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`Day #${a[it[0].dataIndex].day} · ${fmtDate(a[it[0].dataIndex].day)}`,label:c=>c.dataset.label==='Points'?`${isBlank(a[c.dataIndex])?'nothing typed':a[c.dataIndex].a}: ${c.raw} (${TIER[c.raw]})`:`${c.dataset.label}: ${c.raw}`}}},
+      scales:{x:{ticks:{color:sub,maxTicksLimit:innerWidth<480?6:12,maxRotation:0},grid:{display:false}},y:{min:0,max:105,afterBuildTicks:s=>{s.ticks=[0,30,60,85,100].map(v=>({value:v}))},ticks:{color:sub},grid:{color:grid}}}}})}
+$('catBody').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)openDay(+d.dataset.day)});
+$('catTable').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c)openCat(c.dataset.cat)});
+
 /* ---------- nav ---------- */
-const views=['dash','add','hist','data','day','badges'];
+const views=['dash','add','hist','explore','data','day','badges','cat'];
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(DEMO)exitDemo(true);
+  // the example dives can be explored too; any other tab, or Dashboard pressed on the dashboard itself, closes the example
+  if(DEMO&&!(b.dataset.v==='explore'||(b.dataset.v==='dash'&&curView()!=='dash')))exitDemo(true);
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
   showView(b.dataset.v);};
 function showView(v){if(v==='data'){renderBackupInfo();}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='badges'){renderBadgePage();document.querySelector('#nav button[data-v=dash]').classList.add('on')} window.scrollTo(0,0)}
+  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='badges'){renderBadgePage();document.querySelector('#nav button[data-v=dash]').classList.add('on')} window.scrollTo(0,0)}
 function renderHdr(){const d=sorted(),N=d.length;$('hdr').textContent=DEMO?'Example · made-up dives':N?`${N} day${N>1?'s':''} · #${d[0].day}–#${d.at(-1).day}`:''}
 // after a change, redraw only the view on screen; the others redraw when opened
-function renderAll(){renderHdr();const v=views.find(x=>!$('v-'+x).classList.contains('hidden'))||'dash';if(v==='dash')renderDash();if(v==='hist')renderHist();if(v==='day')renderDay();if(v==='badges')renderBadgePage()}
+function renderAll(){renderHdr();const v=views.find(x=>!$('v-'+x).classList.contains('hidden'))||'dash';if(v==='dash')renderDash();if(v==='hist')renderHist();if(v==='day')renderDay();if(v==='explore')renderExplore();if(v==='cat')renderCat();if(v==='badges')renderBadgePage()}
 const THEME_KEY='krillion-theme';
 function themeMode(){try{return localStorage.getItem(THEME_KEY)||'auto'}catch(_){return 'auto'}}
 function applyTheme(){const m=themeMode(),root=document.documentElement,v=root.dataset.theme;
   const eff=m!=='auto'?m:(v==='dark'||v==='light'?v:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-  if(root.dataset.mode!==eff){root.dataset.mode=eff;if(document.readyState!=='loading'&&typeof renderDash==='function')renderDash()}
+  if(root.dataset.mode!==eff){root.dataset.mode=eff;if(document.readyState!=='loading'&&typeof renderDash==='function'){renderDash();const cv=curView();if(cv==='explore')renderExplore();if(cv==='cat')renderCat()}}
   $('themeSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.t===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('themeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(THEME_KEY,b.dataset.t)}catch(_){}applyTheme()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(_){}
@@ -1158,9 +1420,15 @@ function pasteDiag(t){t=String(t||'');
 
 // practice dive for the tutorial: read like a real one, never saved
 let sampleMode=false;
-function sampleText(){const tn=todayNum()??BASE_DAY+60;let n=tn;const have=new Set(store.days.map(d=>d.day));while(have.has(n)&&n>1)n--;
-  const R=[['Name a country in South America','Uruguay',60,412],['Name a brand of sneakers','Asics',30,1893],['Name a famous painter','Caravaggio',85,96],['Name an animal that lives in the ocean','Sea cucumber',85,71],['Name a fruit that is red','Strawberry',10,5210],['Name a sport played with a racket','Padel',60,388],['Name a European capital','Ljubljana',60,301]];
-  return `KRILLION\nDive #${n} complete\n390\n-3,900m\nbetter than 71% of today's players\nthe catch\ntap a round for every answer\n`+R.map(([q,a,p,k],i)=>`\n${i+1}\n\n${q}\n\n${a}\n\n${k} other players chose this\n\n${p}\n+\n`).join('')+'logbook\n'}
+const SAMPLES=[
+  {pct:71,r:[['Name a country in South America','Uruguay',60,412],['Name a brand of sneakers','Asics',30,1893],['Name a famous painter','Caravaggio',85,96],['Name an animal that lives in the ocean','Sea cucumber',85,71],['Name a fruit that is red','Strawberry',10,5210],['Name a sport played with a racket','Padel',60,388],['Name a European capital','Ljubljana',60,301]]},
+  {pct:44,r:[['Name a movie with a ghost in it','Beetlejuice',60,420],['Name a car brand','Lancia',85,102],['Name a vegetable that grows underground','Carrot',10,6120],['Name an Olympic sport','Fencing',30,1540],['Name a country in Africa','Eritrea',60,377],['Name a chemical element','"Unobtainium"',0,null],['Name a job that needs a uniform','Pilot',30,2011]]},
+  {pct:89,r:[['Name an island in the Mediterranean','Gozo',85,88],['Name a type of pasta','Orecchiette',60,455],['Name a video game character','Geralt',60,512],['Name a bird that cannot fly','Kakapo',85,64],['Name a supermarket chain','Lidl',30,1720],['Name a Roman god','Janus',60,346],['Name a tennis player','Hubert Hurkacz',85,59]]},
+  {pct:23,r:[['Name a song by The Beatles','Yesterday',10,4890],['Name a dessert','Tiramisu',30,2240],['Name a city in Italy','Rome',10,7012],['Name an app you use every day','Shazam',60,298],['Name a sport played on ice','Curling',30,1985],['Name a mammal that lays eggs','Echidna',60,403],['Name a famous queen','—',0,null]]}];
+const SAMPLE_KEY='trackrill-practice';
+function sampleText(){const si=(+lsGet(SAMPLE_KEY)||0)%SAMPLES.length;lsSet(SAMPLE_KEY,String(si+1));const {pct,r:R}=SAMPLES[si],sum=R.reduce((x,r)=>x+r[2],0);
+  const tn=todayNum()??BASE_DAY+60;let n=tn;const have=new Set(store.days.map(d=>d.day));while(have.has(n)&&n>1)n--;
+  return `KRILLION\nDive #${n} complete\n${sum}\n-${(sum*10).toLocaleString('en')}m\nbetter than ${pct}% of today's players\nthe catch\ntap a round for every answer\n`+R.map(([q,a,p,k],i)=>`\n${i+1}\n\n${q}\n\n${a}${k==null?'':`\n\n${k} other players chose this`}\n\n${p}\n+\n`).join('')+'logbook\n'}
 let SAMPLE_TXT='';
 
 // tutorial
