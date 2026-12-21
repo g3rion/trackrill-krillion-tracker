@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.1 (21 December 2026)
+
+- What's new and the version history list one change per line.
+- **Badges take less room.** The dashboard card shows your 3 latest badges and the 3 closest next levels. **All badges** opens a full page with every badge as an easy-to-read list, plus the secret badges.
+- The pixel creatures sit centred in their squares.
+- **Dates on dive numbers.** Hover over any dive number (like #142) to see its date, for example "Friday, 4 Dec 2026". On phones, press and hold the number; a normal tap still opens the dive.
+
 ## 1.6.0 (20 December 2026)
 
 Badges, goals and records.

@@ -137,11 +137,7 @@ button:disabled{opacity:.45;cursor:default}
 .modal-box.tall{max-height:88vh;overflow:auto}
 .welcome ul{margin:8px 0 14px;padding-left:20px}
 label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}label.b:focus-within{outline:2px solid var(--acc);outline-offset:2px}.bkh{font-size:15px;margin:16px 0 6px}details.bkpaste{margin-top:10px;border:0}details.bkpaste>summary{display:inline-block;list-style:none;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}details.bkpaste>summary::-webkit-details-marker{display:none}details.bkpaste[open]>summary{background:var(--line)}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.bgrid.sm{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.bgrid.xs{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
-.btile{font:inherit;color:#e8eef8;background:#0e1622;border:2px solid #22324a;border-radius:8px;padding:8px 4px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
-.btile:hover,.btile:focus-visible{border-color:#45c8f0;outline:none}.btile.got{border-color:#2f5d80}.btile b{font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}.btile small{font-size:11px;color:#9fb0c8;line-height:1.2}
-.btile .pb{width:80%;height:3px;background:#22324a;border-radius:2px;margin-top:3px}.btile .pb i{display:block;height:100%;background:#45c8f0;border-radius:2px}
-.bgrid.sm .btile b{font-size:11px}.sq{font-size:22px;line-height:30px;font-weight:700;color:#45c8f0}
+.sq{font-size:22px;line-height:30px;font-weight:700;color:#45c8f0}
 .ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px;padding:6px;margin:0 0 12px;background:#0e1622;border-radius:10px}.ladder span{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c9d4e6;min-width:0}@media (max-width:520px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bh{font-size:13px;color:var(--sub);font-weight:500;margin:14px 0 6px}.spr{display:block;flex:none}.nx{margin-bottom:10px}
 .bsq{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:10px;background:#0e1622;border:2px solid #22324a}.bsq.sm{width:30px;height:30px;border-radius:6px;border-width:1px}
@@ -155,6 +151,12 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .rec{padding:8px 0;border-top:1px solid var(--line)}.rec:first-child{border-top:0;padding-top:0}.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .rc{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:0;border-radius:8px;padding:6px 8px;line-height:1.3;cursor:pointer;min-width:0;overflow-wrap:anywhere}.rc.p1{background:var(--chip)}span.rc{cursor:default}
 .rc small{display:block;font-size:11px;color:var(--sub)}.rc b{font-size:16px}.rc .rd{font-size:12px;color:var(--acc)}span.rc .rd{color:var(--sub)}
+.brow{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left;cursor:pointer;min-width:0}@media (hover:hover){.brow:hover .bri b{color:var(--acc)}}
+.bri{display:flex;flex-direction:column;flex:1;min-width:0}.bri b{font-size:14px}.bsq.md{width:40px;height:40px;border-radius:8px;border-width:1px}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));column-gap:24px}.blist .brow{border-top:1px solid var(--line)}
+.schips{display:flex;flex-wrap:wrap;gap:6px}.schip{font:inherit;font-size:13px;min-width:44px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px dashed var(--line);background:var(--bg);color:var(--sub);cursor:pointer}.schip.got{border:1px solid #2f5d80;background:#0e1622;color:#e8eef8}
+.dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
+#dnTip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#1f2a3a;color:#fff;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -170,6 +172,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
   <button class="b hidden" id="btnInstall" style="margin-left:auto;padding:5px 12px;font-size:13px">Install app</button>
 </header>
 <main>
+<div id="dnTip" class="hidden" role="tooltip"></div>
 <div id="toast" class="toast hidden" role="status"><span id="toastTxt"></span><button id="toastUndo">Undo</button></div>
 <div id="updBar" class="sheet hidden" role="status"><span style="flex:1;min-width:200px"><b>A Trackrill update is ready.</b> Reload to get it; your dives stay as they are.</span><span class="row" style="gap:6px"><button class="b" id="btnUpd">Reload now</button><button class="o" id="btnUpdLater">Later</button></span></div>
 <div id="demoBar" class="banner hidden"><span style="flex:1;min-width:200px"><b>Example dashboard.</b> These 30 dives are made up, to show what Trackrill builds from your own. Nothing here is saved.</span><button class="b" id="demoClose" style="padding:4px 10px">Close example</button></div>
@@ -203,7 +206,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
     <div class="card" id="gRecap"><h2 id="recapTitle">Last week</h2><div id="recap"></div></div>
     <div class="card" id="gRec"><h2>Personal records</h2><div class="gbody" id="records"></div><div class="glock"></div></div>
   </div>
-  <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0">Badges</h2><span class="muted" id="bdgCount" style="font-size:13px"></span></div><div id="badges"></div></div>
+  <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
   <div class="grid two" style="margin-top:16px">
     <div class="card" id="gGoals"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your goals</h2><button class="o" id="goalAdd" style="padding:4px 10px;font-size:13px">+ Add a goal</button></div><div id="goalForm" class="hidden"></div><div id="goals"></div></div>
     <div class="card" id="gDepth"><h2>Depth journey</h2><div id="depth"></div></div>
@@ -221,6 +224,11 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
   </div>
   <div class="card" id="gSub" style="margin-top:16px"><h2>Sub-topics</h2><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></div>
   </div>
+</section>
+
+<section id="v-badges" class="hidden">
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="o" id="bdgBack" style="padding:4px 10px;font-size:13px">← Dashboard</button><span class="muted" id="bdgCount2" style="font-size:13px"></span></div>
+  <h2 style="font-size:18px;margin:6px 0 4px">Badges</h2><div id="bdgPage"></div></div>
 </section>
 
 <section id="v-add" class="hidden">
