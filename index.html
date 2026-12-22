@@ -167,7 +167,6 @@ button:disabled{opacity:.45;cursor:default}
 .modal-box.tall{max-height:88vh;overflow:auto}
 .welcome ul{margin:8px 0 14px;padding-left:20px}
 label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}label.b:focus-within{outline:2px solid var(--acc);outline-offset:2px}.bkh{font-size:15px;margin:16px 0 6px}details.bkpaste{margin-top:10px;border:0}details.bkpaste>summary{display:inline-block;list-style:none;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}details.bkpaste>summary::-webkit-details-marker{display:none}details.bkpaste[open]>summary{background:var(--line)}
-.sq{font-size:22px;line-height:30px;font-weight:700;color:#45c8f0}
 .ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px;padding:6px;margin:0 0 12px;background:#0e1622;border-radius:10px}.ladder span{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c9d4e6;min-width:0}@media (max-width:520px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bh{font-size:13px;color:var(--sub);font-weight:500;margin:14px 0 6px}.spr{display:block;flex:none}.nx{margin-bottom:10px}
 .bsq{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:10px;background:#0e1622;border:2px solid #22324a}.bsq.sm{width:30px;height:30px;border-radius:6px;border-width:1px}
@@ -184,7 +183,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .brow{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left;cursor:pointer;min-width:0}@media (hover:hover){.brow:hover .bri b{color:var(--acc)}}
 .bri{display:flex;flex-direction:column;flex:1;min-width:0}.bri b{font-size:14px}.bsq.md{width:40px;height:40px;border-radius:8px;border-width:1px}
 .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));column-gap:24px}.blist .brow{border-top:1px solid var(--line)}
-.schips{display:flex;flex-wrap:wrap;gap:6px}.schip{font:inherit;font-size:13px;min-width:44px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px dashed var(--line);background:var(--bg);color:var(--sub);cursor:pointer}.schip.got{border:1px solid #2f5d80;background:#0e1622;color:#e8eef8}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px 4px}.stile{font:inherit;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}.stile .bsq.md{width:44px;height:44px}.stile:not(.got) .bsq{border-style:dashed;color:#7f93ad;font-size:18px;font-weight:700}
 .dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
 #dnTip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#1f2a3a;color:#fff;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
 .kpis .kpi{min-width:0}
@@ -192,6 +191,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
 #trOut{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;gap:8px}#trOut.hidden{display:none}#trOut .t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--sub)}#trOut .t span{white-space:nowrap}#trOut button{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
 #frBody,#frList,#duOut,#frcOut,#exBody,#bdOut,#rcBody,#mrBody,#histBody,#catBody{display:flow-root}
+.pers{gap:6px;margin-bottom:10px}.pers .tg{padding:7px 12px}.pers .tg:disabled{opacity:.45;cursor:default}#rgWith{max-width:320px}#rgOut{display:flow-root}#rgOut.hidden,#rgWith.hidden{display:none}
 #trendTools{gap:8px;margin-bottom:8px}#trLines{gap:6px}#trZoom button{padding:4px 10px}
 #cTrend{cursor:crosshair}
 .hsel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hsel h2{margin:0}.hsel select{font-size:13px;padding:4px 6px;max-width:100%}
@@ -360,8 +360,10 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     </div>
     <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
       <p class="muted" style="margin:0 0 8px">Pick a period and see how it differs from another: scores, catches and categories.</p>
-      <div class="xf"><label>Period<select id="rgA"></select></label><label>Compare with<select id="rgB"></select></label></div>
+      <div class="row pers" id="rgA" role="group" aria-label="Period"></div>
       <div class="xf hidden" id="rgDates"><label>From<input type="date" id="rgFrom"></label><label>To<input type="date" id="rgTo"></label></div>
+      <div class="xf" id="rgWith"><label>Compare with<select id="rgB"></select></label></div>
+      <div class="xf hidden" id="rgDates2"><label>From<input type="date" id="rgFrom2"></label><label>To<input type="date" id="rgTo2"></label></div>
       <p class="err" id="rgMsg" style="margin:0"></p>
       <div id="rgOut"><p class="muted" id="rgSpan" style="margin:0 0 8px"></p><div class="tscroll" id="rgTable"></div><p class="muted" id="rgNote" style="margin:8px 0 0"></p>
         <div class="grid two" id="rgCharts" style="margin-top:16px"><div><h3 class="bkh">Score spread, share of dives</h3><div class="chart" style="height:240px"><canvas id="cRgSpread"></canvas></div><p class="muted" id="spTxt" style="margin:8px 0 0"></p></div><div id="rgCatchBox"><h3 class="bkh">Your catch, share of answers</h3><div class="chart" style="height:240px"><canvas id="cRgCatch"></canvas></div></div><div id="rgWebBox"><h3 class="bkh">Skill web, average points</h3><div class="chart"><canvas id="cRgWeb"></canvas></div></div></div></div>
@@ -369,7 +371,9 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     <div id="ex-build" class="hidden"><div id="bdLock"></div><div id="bdBody">
       <p class="muted" style="margin:0 0 8px">Pick what to measure and how to split it, or start from an example.</p>
       <div class="row" id="bdEx" style="gap:6px;margin-bottom:12px"></div>
-      <div class="xf"><label>Measure<select id="bdM"></select></label><label>Split by<select id="bdS"></select></label><label>Category<select id="bdCat"></select></label><label>Answers<select id="bdPl"></select></label><label>Dives<select id="bdPer"></select></label></div>
+      <div class="xf"><label>Measure<select id="bdM"></select></label><label>Split by<select id="bdS"></select></label><label>Category<select id="bdCat"></select></label><label>Answers<select id="bdPl"></select></label></div>
+      <div class="row pers" id="bdPer" role="group" aria-label="Period"></div>
+      <div class="xf hidden" id="bdDates"><label>From<input type="date" id="bdFrom"></label><label>To<input type="date" id="bdTo"></label></div>
       <div id="bdOut"></div>
     </div></div>
     <div id="ex-reused" class="hidden"><div class="hsel" id="ruTop"><span class="muted" id="ruCount"></span><select id="ruSort" aria-label="Order"><option value="n">Most used first</option><option value="new">Latest first</option><option value="hi">Best average first</option></select></div><div id="ruList"></div></div></div>
