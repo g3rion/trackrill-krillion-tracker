@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.5 (22 December 2026)
+
+- Switching tabs on a wide window: the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing. Both pages move by the full screen width, so this works the same on phones, laptops and wide monitors.
+
 ## 1.6.4 (22 December 2026)
 
 - **Badge pop-ups.** New badges pop up at the bottom of the screen after you save, one after another half a second apart, each new one above the last. They fade after a few seconds; hovering keeps them on screen, and tapping one opens your badges. More than four at once end with a "+N more" line.
