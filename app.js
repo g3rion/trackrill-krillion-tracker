@@ -60,7 +60,7 @@ function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & socie
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
 const APP_VERSION='1.8.0';
-const CHANGELOG=[['1.8.0','22 Dec 2026','New Friends tab; friend cards: send friends a link with your overall numbers, and add theirs; rankings: see who leads on average, best dive, deep cuts, total depth and every category; tap a friend to compare side by side; day summary: paste the friends leaderboard and get a text summary for your group; pick which remarks go in, add your own, and edit the text before you copy it'],
+const CHANGELOG=[['1.8.0','22 Dec 2026','New Friends tab; friend cards: send friends a link with your overall numbers, and add theirs; rankings: see who leads on average, best dive, deep cuts, total depth and every category; tap a friend to compare side by side; rivalry history: every card a friend sends is kept next to your own numbers from that day, so you can see who was ahead and when the lead changed; give friends your own names for them; hide a player from rankings and summaries without removing them on Krillion; rival of the day: paste the friends leaderboard and Trackrill picks someone to compare with, by closest score or liveliest match, or you choose; see rounds won, style points and the biggest swing, and build up a record against each rival; backups include friends and your history, with a switch in Settings to leave them out; day summary: paste the friends leaderboard and get a text summary for your group; pick which remarks go in, add your own, and edit the text before you copy it'],
  ['1.7.0','21 Dec 2026','New Explore tab: browse every question you’ve had by category, with search and filters; Date range: stats for any period, compared with another one, including how your scores spread across the bearings; Stat builder: pick what to measure, how to split it and which answers to count; Reused answers: the full list, with the questions each one answered; Category pages: tap a category in the skill web or the table; Month recap: switch the Recap card from last week to a month, and share it as an image, with your best catches on the other side; Month vs month: compare any two months; Daily score chart: drag across it to zoom, and pick the lines under Options, including a 30-dive average; Tutorial: four practice dives instead of one'],['1.6.2','21 Dec 2026','Share cards have two sides: a spoiler-free front and a side with the questions, answers and points (tap the card or use the switch to flip it); the badge card’s answers side shows the dive that earned the badge; sharing the spoiler-free side can add a link to the answers: it opens a spoiler-free card first and shows the answers only when tapped, and never changes the opener’s own dives; depth landmarks say what is being compared: “Your total depth just passed the height of Mount Everest (8,849 m)”; landmark figures checked again: corrected the Challenger Deep, the ISS, the Po, the Loire, the Fraser, the Limpopo, the Orinoco, the Amu Darya, the Zambezi, the Paraguay River and the Mediterranean; the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris are replaced by the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon; hovering a dive number in the calendar now shows its date'],['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
  ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
  ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
@@ -1000,27 +1000,27 @@ function renderBackupInfo(){const t=lastBackup();$('backupInfo').textContent=t?`
 function markBackup(){try{localStorage.setItem(BK_KEY,String(Date.now()))}catch(_){}renderBackupInfo();$('bkReminder').innerHTML=''}
 function renderBkReminder(days){const el=$('bkReminder'),t=lastBackup(),due=!DEMO&&days.length>=10&&(!t||Date.now()-t>14*864e5);
   el.innerHTML=due?`<div class="banner"><span>${t?`Your last backup was ${agoTxt(t)}.`:'You haven’t made a backup yet.'} A backup keeps your dives safe if this browser’s data is cleared.</span><button class="o" id="goBackup" style="padding:4px 10px">Back up now</button></div>`:'';
-  if(due)$('goBackup').onclick=()=>{if(!DEMO&&bkFile())$('btnShareBackup').click();else showView('data')}}
+  if(due)$('goBackup').onclick=()=>{if(!DEMO&&bkFile('{}'))$('btnShareBackup').click();else showView('data')}}
 const bkName=()=>`krillion-backup-${new Date().toISOString().slice(0,10)}.json`;
-function bkFile(){for(const type of ['application/json','text/plain']){try{const f=new File([JSON.stringify(store)],bkName(),{type});if(navigator.canShare&&navigator.canShare({files:[f]}))return f}catch(_){}}return null}
-if(bkFile()){$('btnShareBackup').classList.remove('hidden');$('shareBkHint').classList.remove('hidden');$('btnExport').classList.replace('b','o')}
+function bkFile(txt=backupText()){for(const type of ['application/json','text/plain']){try{const f=new File([txt],bkName(),{type});if(navigator.canShare&&navigator.canShare({files:[f]}))return f}catch(_){}}return null}
+if(bkFile('{}')){$('btnShareBackup').classList.remove('hidden');$('shareBkHint').classList.remove('hidden');$('btnExport').classList.replace('b','o')}
 $('btnShareBackup').onclick=async()=>{const f=bkFile();if(!f)return;try{await navigator.share({files:[f],title:'Trackrill backup'});markBackup();alertMsg('dataMsg','Backup sent. To restore it, share the file to Trackrill or use Import backup on the other device.',false)}catch(e){if(e&&e.name==='AbortError')return;alertMsg('dataMsg','Sharing didn’t work here. Use Download backup file instead.',true)}};
 async function askPersist(){try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(_){}}
 
 let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(_){}
 function download(name,text,type){if(DL){DL.save({filename:name,data:text}).catch(()=>alertMsg('dataMsg','The download was cancelled or blocked. Try again, or use Send backup if you see it.',true));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$('btnExport').onclick=()=>{download(bkName(),JSON.stringify(store),'application/json');markBackup();alertMsg('dataMsg','Backup file saved, usually in Downloads. To restore it, use Import backup.',false)};
-$('btnPasteRestore').onclick=()=>{try{const d=JSON.parse($('restoreText').value);if(!Array.isArray(d.days))throw 0;
-  const ok=migrate({v:d.v,days:d.days.map(normDay).filter(Boolean)}).days;if(!ok.length)throw 0;mergeIn(ok,`Restored ${ok.length} days.`);
-  $('restoreText').value='';alertMsg('dataMsg',`Restored ${ok.length} days (merged with what was here).`,false)}
+$('btnExport').onclick=()=>{download(bkName(),backupText(),'application/json');markBackup();alertMsg('dataMsg','Backup file saved, usually in Downloads. To restore it, use Import backup.',false)};
+$('btnPasteRestore').onclick=()=>{try{const d=JSON.parse($('restoreText').value);if(!Array.isArray(d.days))throw 0;const fr=backupFriends($('restoreText').value);
+  const ok=migrate({v:d.v,days:d.days.map(normDay).filter(Boolean)}).days;if(!ok.length&&!fr)throw 0;const got=[ok.length?`${ok.length} day${ok.length===1?'':'s'}`:'',fr?friendsNote(fr):''].filter(Boolean).join(' and ');mergeIn(ok,`Restored ${got}.`,fr);
+  $('restoreText').value='';alertMsg('dataMsg',`Restored ${got}, merged with what was here.`,false)}
   catch(_){alertMsg('dataMsg','That text is not a Krillion tracker backup.',true)}};
 $('btnCsv').onclick=()=>{
   const rows=[['day','date','round','question','answer','points','category','polish','no_match','picks']];
   for(const d of sorted())(d.rounds||[]).forEach((r,i)=>rows.push([d.day,dateOf(d.day).toISOString().slice(0,10),i+1,r.q,r.a,r.p,r.cat,r.pl?1:0,r.un?1:0,r.picks??'']));
   download('krillion-answers.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');
 };
-function mergeIn(list,msg){commit(msg,()=>{const map=new Map(store.days.map(x=>[x.day,x]));list.forEach(x=>map.set(x.day,x));store.days=[...map.values()]})}
+function mergeIn(list,msg,fr){const back=fr?friendsSnap():null;commit(msg,()=>{if(fr)addFriends(fr);const map=new Map(store.days.map(x=>[x.day,x]));list.forEach(x=>map.set(x.day,x));store.days=[...map.values()]},back||undefined)}
 $('fileImport').onchange=e=>{
   const f=e.target.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{e.target.value='';hideModal('mgModal');takeText(String(rd.result||''),'file')};
@@ -1031,25 +1031,26 @@ $('fileImport').onchange=e=>{
 function backupDays(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.days))return null;const ok=migrate({v:d.v,days:d.days.map(normDay).filter(Boolean)}).days;return ok.length?ok:null}catch(_){return null}}
 function findMove(t){const m=String(t).match(/#move=([A-Za-z0-9_.\-]+)/);return m?m[1]:null}
 // decide what came in and ask before adding anything; returns false if it is not a backup or move link
-function takeText(t,from){const days=backupDays(t.trim());if(days){askImport(days,from);return true}
+function takeText(t,from){const days=backupDays(t.trim()),bf=backupFriends(t.trim());if(days||bf){askImport(days||[],from,bf);return true}
   const mv=findMove(t);if(mv){openMove(mv);return true}
   const fr=findFriend(t);if(fr){openFriend(fr);return true}
   if(from==='file'){badImport('That file isn’t a Trackrill backup, so nothing was added. On the other device, use <b>Send backup</b> or <b>Download backup file</b> and send the file it makes.');return true}
   return false}
 function badImport(html){$('moveTitle').textContent='Nothing added';$('moveTxt').innerHTML=html;$('moveGo').classList.add('hidden');$('moveNo').textContent='OK';showModal('moveModal')}
-function askImport(days,from){const s=[...days].sort((a,b)=>a.day-b.day),have=new Set(store.days.map(d=>d.day)),same=s.filter(d=>have.has(d.day)).length,fresh=s.length-same,kept=store.days.filter(d=>!s.some(x=>x.day===d.day)).length;
+function askImport(days,from,fr){const s=[...days].sort((a,b)=>a.day-b.day),have=new Set(store.days.map(d=>d.day)),same=s.filter(d=>have.has(d.day)).length,fresh=s.length-same,kept=store.days.filter(d=>!s.some(x=>x.day===d.day)).length;
   const what=from==='link'?'This link carries':'This backup has',n=x=>`${x} dive${x===1?'':'s'}`;
-  $('moveTitle').textContent=from==='link'?'Add dives from another device?':'Add dives from this backup?';
-  let h=`${what} <b>${n(s.length)}</b> (#${s[0].day}–#${s.at(-1).day}).`;
-  if(!store.days.length)h+=` They’ll be added to Trackrill on this device.`;
+  $('moveTitle').textContent=from==='link'?'Add dives from another device?':s.length?'Add dives from this backup?':'Add friends from this backup?';
+  let h=s.length?`${what} <b>${n(s.length)}</b> (#${s[0].day}–#${s.at(-1).day}).`:`${what} no dives.`;
+  if(!s.length);else if(!store.days.length)h+=` They’ll be added to Trackrill on this device.`;
   else{h+=fresh?` ${fresh===s.length?'All of them are':fresh+' of them '+(fresh>1?'are':'is')} new and will be added.`:'';
     h+=same?` ${same} ${same>1?'are':'is'} already here and will be replaced by the ${from==='link'?'link':'file'}’s version.`:'';
     h+=kept?` Your other ${n(kept)} on this device stay as they are.`:''}
+  if(fr)h+=`<label class="fsr"><input type="checkbox" id="impFr" checked> <span>Also add ${friendsNote(fr)}</span></label>`;
   h+=' You can undo it right after.';
   $('moveTxt').innerHTML=h;$('moveGo').classList.remove('hidden');$('moveGo').textContent='Add them';$('moveNo').textContent='Cancel';
-  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);hideModal('mgModal');mergeIn(s,`Added ${n(s.length)} from the ${from==='link'?'link':'backup'}.`);hideModal('moveModal');showView('dash')};showModal('moveModal')}
+  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);hideModal('mgModal');const F=fr&&$('impFr').checked?fr:null;hideModal('moveModal');if(!s.length&&!F)return;mergeIn(s,`Added ${[s.length?n(s.length):'',F?(F.list.length?'friends':'your card name'):''].filter(Boolean).join(' and ')} from the ${from==='link'?'link':'backup'}.`,F);showView(s.length?'dash':'friends')};showModal('moveModal')}
 $('btnReset').onclick=e=>{const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=`${Tap} again to reset`;setTimeout(()=>{b.dataset.armed='';b.textContent='Delete all data'},4000);return}
-  commit('All data deleted.',()=>{store={v:DATA_V,days:seed()}});b.dataset.armed='';b.textContent='Delete all data';alertMsg('dataMsg','All data deleted.',false)};
+  const back=friendsSnap();commit('All data deleted.',()=>{store={v:DATA_V,days:seed()};if(!store.days.length)friendsClear()},back);b.dataset.armed='';b.textContent='Delete all data';alertMsg('dataMsg','All data deleted.',false)};
 
 /* ---------- 1.7: look back (Explore tab, category pages, month recap, score spread, score chart options) ---------- */
 const isFull=d=>!!(d.rounds&&d.rounds.length===7);
@@ -1543,8 +1544,9 @@ $('instGo').onclick=runInstall;$('instLater').onclick=()=>hideModal('instModal')
 const SEEN_KEY='trackrill-seen-version';
 
 /* ---------- 1.8: friends (day summary, friend cards, rankings) ---------- */
-// The day summary is made from pasted text and never saved. Friend cards hold overall numbers only, no days.
+// The day summary is made from pasted text and never saved. Friend cards and their history hold overall numbers only, no days.
 const FR_KEY=KEY+'-friends', ME_KEY=KEY+'-me', FR_MIN=10, FR_CAT_MIN=5, NAME_MAX=24;
+const FR_ID=/^[a-z0-9]{6,10}$/, HIST_MAX=1000;
 const SITE_URL='https://g3rion.github.io/trackrill-krillion-tracker/';
 let frTab='rank', frStat='avg', frOpen=null;
 
@@ -1590,7 +1592,26 @@ function fpRounds(L,i,mode,want){const r=[];let texts=[],pend=null;
     const z=go(0,want);if(!z)return null;return {rounds:z,next:i}}
   return {rounds:r,next:i}}
 const FP_Q=/^(?:R?[1-7][.):]?\s+)?(name (?:an?|any|the|some|something|someone|one|two|your)\b.*)$/i;
-function parseFriends(txt){const L=fpLines(txt),players=[],warn=[],seen=new Map();
+// krillion.io's own page: "#1", "@name", ("you"), score, then "Round1", question, answer, "60points" seven times.
+// Friends without a score ("Yet to dive"), the friends list and the invite link are skipped without a word.
+function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u202f\u200b]/g,' ').split(/[\n\t]/).map(s=>s.trim()).filter(Boolean)
+    // the same parts on one line, as a wider screen may copy them
+    .flatMap(s=>{let m=s.match(/^(#?\d{1,3})?\s*(@\S+)(?:\s+\(?(you)\)?)?(?:\s+(\d{1,3}))?(?:\s+the catch)?$/i);if(m&&(m[1]||m[3]||m[4]))return m.slice(1).filter(Boolean);
+      m=s.match(/^(Round\s*[1-7])\s+(\S.*)$/i);if(m)return [m[1],m[2]];m=s.match(/^(.*\S)\s+(\d{1,3}\s*points?)$/i);return m?[m[1],m[2]]:[s]}),P=[],warn=[];let you=null,day=null;
+  const dt=String(txt).match(/(\d{4}-\d\d-\d\d)\s*[·•|-]\s*Resets/i);if(dt)day=dayOfIso(dt[1]);
+  const at=[];L.forEach((s,i)=>{if(/^#?\d{1,3}$/.test(s)&&/^@\S+$/.test(L[i+1]||''))at.push(i)});
+  at.forEach((i,k)=>{let end=at[k+1]??L.length;for(let j=i+2;j<end;j++)if(/^[—–-]$/.test(L[j])&&/^@\S+$/.test(L[j+1]||'')||/^Your friends\b/i.test(L[j])){end=j;break}
+    const name=L[i+1].slice(1),B=L.slice(i+2,end),si=B.findIndex(s=>/^\d{1,3}$/.test(s));if(si<0||!fpScore(+B[si])||P.some(p=>low(p.name)===low(name)))return;
+    if(B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s)))you=name;
+    const rs=[];let bad=false;for(let j=si+1;j<B.length;j++){if(!new RegExp(`^Round\\s*${rs.length+1}$`,'i').test(B[j]))continue;
+      const e=B.findIndex((s,x)=>x>j&&/^\d{1,3}\s*points?$/i.test(s));if(e<0){bad=true;break}const p=parseInt(B[e],10),x=B.slice(j+1,e);if(!FP_PTS.has(p)||!x.length){bad=true;break}
+      rs.push({q:x[0],a:x[1]||'—',p});j=e}
+    const score=+B[si],okR=!bad&&rs.length===7&&rs.reduce((a,r)=>a+r.p,0)===score;
+    if(!okR&&(rs.length||bad))warn.push(`${name}’s answers couldn’t be read, so only the score is used`);
+    P.push({name,score,rounds:okR?rs:null})});
+  if(!P.length)return null;const w=P.find(p=>p.rounds);P.sort((a,b)=>b.score-a.score);return {players:P,questions:w?w.rounds.map(r=>r.q):[],day,warn,you,page:true}}
+function parseFriends(txt){const page=parsePage(txt);if(page)return page;
+  const L=fpLines(txt),players=[],warn=[],seen=new Map();
   const dm=String(txt).match(/(?:Day|Dive)\s*#(\d+)/i);
   const put=(n,s,r)=>{const k=n.toLowerCase();if(!seen.has(k)){seen.set(k,1);players.push({name:n,score:s,rounds:r})}};
   // 1. one player after another
@@ -1619,14 +1640,17 @@ function parseFriends(txt){const L=fpLines(txt),players=[],warn=[],seen=new Map(
       if(h.length&&h.some(x=>x.score>=100)&&!h.some(x=>seen.has(x.name.toLowerCase()))&&!players.some(p=>p.rounds&&p.rounds.some(r=>r.a===s||r.a+r.p===s)))lost.push(s)});
     if(lost.length)warn.push(`Possibly a player whose answers couldn’t be read: ${lost.slice(0,3).join(', ')}`)}
   players.sort((a,b)=>b.score-a.score);
-  return {players,questions:Q,day:dm?+dm[1]:null,warn}}
+  const yl=L.find(s=>/\(you\)/i.test(s)),yn=yl&&players.find(p=>low(yl).replace(/^\d{1,2}[.)]\s+/,'').replace(/^@/,'').startsWith(low(p.name)));
+  return {players,questions:Q,day:dm?+dm[1]:null,warn,you:yn?yn.name:null}}
 
 /* the summary text */
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const placeOf=(P,p)=>1+P.filter(x=>x.score>p.score).length;
-function friendRemarks(P,Q){const F=P.filter(p=>p.rounds),out=[],add=(t,on)=>out.push({t,on});if(!P.length)return out;
+// P: the players shown, all: everyone on the leaderboard. Nobody is called the winner if a hidden player did as well or better
+function friendRemarks(P,Q,all=P){const F=P.filter(p=>p.rounds),out=[],add=(t,on)=>out.push({t,on});if(!P.length)return out;
   const win=P.filter(p=>p.score===P[0].score),next=P.find(p=>p.score<P[0].score),names=a=>a.length>3?`${a.length} players`:andList(a.map(p=>p.name));
-  if(P.length>1)add(win.length>1?`${names(win)} tied for first with ${P[0].score}`:next?`${win[0].name} won with ${P[0].score}, ${P[0].score-next.score} ahead of ${names(P.filter(p=>p.score===next.score))}`:`${win[0].name} won with ${P[0].score}`,true);
+  const first=all.filter(p=>p.score>=P[0].score).every(p=>P.includes(p)),gap=next&&all.every(p=>P.includes(p)||p.score<next.score);
+  if(P.length>1&&first)add(win.length>1?`${names(win)} tied for first with ${P[0].score}`:gap?`${win[0].name} won with ${P[0].score}, ${P[0].score-next.score} ahead of ${names(P.filter(p=>p.score===next.score))}`:`${win[0].name} won with ${P[0].score}`,true);
   if(F.length>1){
     const all=F.flatMap(p=>p.rounds.map((r,i)=>({...r,n:p.name,i}))),top=Math.max(...all.map(r=>r.p));
     const best=all.filter(r=>r.p===top);
@@ -1644,43 +1668,54 @@ function friendRemarks(P,Q){const F=P.filter(p=>p.rounds),out=[],add=(t,on)=>out
     same.sort((a,b)=>b.n-a.n||b.p-a.p);if(same.length)add(`Same answer: ${same[0].n} players said ${same[0].a} in R${same[0].i+1}`,false)}
   if(P.length>2)add(`Group average: ${r0(mean(P.map(p=>p.score)))}`,false);
   let on=0;out.forEach(x=>{if(x.on&&++on>6)x.on=false});return out}
+const remHead=(P,all)=>all.length>P.length?'REMARKS (among the players listed)':'REMARKS';
 const frCell=r=>`${r.a.replace(/^"(.*)"$/,'$1')} (${r.p})`;
-function summaryText(P,Q,day,remarks){const d=dateOf(day),date=`${d.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})}, ${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}`,any=P.some(p=>p.rounds);
+function summaryText(P,Q,day,remarks,all=P){const d=dateOf(day),date=`${d.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})}, ${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}`,any=P.some(p=>p.rounds);
   return [`KRILLION - "THE CATCH" - ${date}`,...(Q.length===7?['',`QUESTIONS`,...Q.map((q,i)=>`R${i+1} ${q}`)]:[]),'',any?'RESULTS (answers R1-R7, points in brackets)':'RESULTS',...(any?[]:['']),
-    ...P.flatMap(p=>[...(any?['']:[]),`${placeOf(P,p)}. ${p.name} - ${p.score}`,...(p.rounds?['   '+p.rounds.slice(0,4).map(frCell).join(' | '),'   '+p.rounds.slice(4).map(frCell).join(' | ')]:[])]),
-    ...(remarks.length?['','REMARKS',...remarks.map(x=>'- '+x)]:[])].join('\n')}
+    ...P.flatMap(p=>[...(any?['']:[]),`${placeOf(all,p)}. ${p.name} - ${p.score}`,...(p.rounds?['   '+p.rounds.slice(0,4).map(frCell).join(' | '),'   '+p.rounds.slice(4).map(frCell).join(' | ')]:[])]),
+    ...(remarks.length?['',remHead(P,all),...remarks.map(x=>'- '+x)]:[])].join('\n')}
 
 let fs=null; // the summary on screen; gone when the page closes
 function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;out.classList.add('hidden');$('fsHelp').innerHTML='';
   if(!t.trim()){alertMsg('fsMsg','Paste the friends leaderboard first.',true);return}
   const r=parseFriends(t);
-  if(r.players.length<1||r.players.length===1&&!r.players[0].rounds){const own=parseText(t).days.length;
+  if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){const own=parseText(t).days.length;
     alertMsg('fsMsg',own?'That looks like your own results page. It goes in Add day; here you need the friends leaderboard.':'No players found in that text.',true);
     if(!own)$('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;return}
-  const day=r.day??todayNum()??BASE_DAY;fs={...r,day,typed:r.questions.length===7};frQuestions();fs.remarks=friendRemarks(fs.players,fs.questions);frFill();
-  alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}.${r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,r.warn.length>0);
+  const day=r.day??todayNum()??BASE_DAY;fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);frQuestions();frPick();frFill();duStart();const hid=fs.all.length-fs.players.length;
+  if(!r.players.some(p=>p.rounds)&&r.page)r.warn.push('No answers in it, only scores');
+  alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}.${r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,r.warn.length>0);
   out.classList.remove('hidden');out.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})}
 // questions missing from the paste come from your own dive for that day
 function frQuestions(){if(!fs||fs.typed)return;const d=store.days.find(x=>x.day===fs.day);fs.questions=d&&d.rounds&&d.rounds.length===7?d.rounds.map(r=>r.q):[]}
-function frFill(){$('fsDate').value=isoOf(fs.day);
-  $('fsText').value=summaryText(fs.players,fs.questions,fs.day,fs.remarks.filter(x=>x.on).map(x=>x.t));
+function frPick(){fs.players=fs.all.filter(p=>!nameHidden(p.name));fs.remarks=friendRemarks(fs.players,fs.questions,fs.all)}
+const frText=()=>summaryText(fs.players,fs.questions,fs.day,[...fs.remarks.filter(x=>x.on).map(x=>x.t),...fs.own],fs.all);
+function frFill(){$('fsDate').value=isoOf(fs.day);$('fsText').value=frText();
+  $('fsWho').innerHTML=fs.all.map((p,i)=>`<label class="fsr"><input type="checkbox" data-p="${i}"${fs.players.includes(p)?' checked':''}> <span>${esc(p.name)} <span class="muted">${p.score}</span></span></label>`).join('');
+  $('fsGap').textContent=fs.players.length<fs.all.length?'Places count everyone on the leaderboard, so leaving someone out can skip a number. Their name isn’t in the text.':'';
   $('fsQ').textContent=fs.questions.length===7?'':'The questions weren’t in the paste. Add your own dive for this day first and they’re filled in, or type them in the box.';
   $('fsRem').innerHTML=fs.remarks.map((x,i)=>`<label class="fsr"><input type="checkbox" data-r="${i}"${x.on?' checked':''}> <span>${esc(x.t)}</span></label>`).join('');frSize()}
 function frSize(){const t=$('fsText');t.style.height='auto';t.style.height=Math.min(640,t.scrollHeight+4)+'px'}
 // adding or removing one remark leaves everything else you typed as it is
-function frLine(txt,on){const t=$('fsText'),L=t.value.replace(/\s+$/,'').split('\n'),row='- '+txt,h=L.lastIndexOf('REMARKS');
-  if(on){if(h<0)L.push('','REMARKS');if(!L.includes(row))L.push(row)}
-  else{const i=L.lastIndexOf(row);if(i>=0)L.splice(i,1);const g=L.lastIndexOf('REMARKS');if(g>=0&&!L.slice(g+1).some(s=>s.trim())){L.length=g;while(L.length&&!L.at(-1).trim())L.pop()}}
+function frLine(txt,on){const t=$('fsText'),L=t.value.replace(/\s+$/,'').split('\n'),row='- '+txt,isH=s=>/^REMARKS( \(among the players listed\))?$/.test(s),h=L.findLastIndex(isH);
+  if(on){if(h<0)L.push('',remHead(fs.players,fs.all));if(!L.includes(row))L.push(row)}
+  else{const i=L.lastIndexOf(row);if(i>=0)L.splice(i,1);const g=L.findLastIndex(isH);if(g>=0&&!L.slice(g+1).some(s=>s.trim())){L.length=g;while(L.length&&!L.at(-1).trim())L.pop()}}
   t.value=L.join('\n');frSize()}
 $('fsRead').onclick=frRead;
 $('fsPaste').addEventListener('paste',()=>setTimeout(()=>{if($('fsPaste').value.trim())frRead()},0));
 $('fsClear').onclick=()=>{fs=null;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';$('fsOut').classList.add('hidden')};
 $('fsRem').onchange=e=>{const c=e.target,x=fs&&fs.remarks[+c.dataset.r];if(x){x.on=c.checked;frLine(x.t,x.on)}};
-$('fsAdd').onclick=()=>{const v=$('fsOwn').value.trim();if(!v)return;frLine(v,true);$('fsOwn').value=''};
+// leaving a player out here hides them everywhere; edits made by hand are replaced, with Undo
+$('fsWho').onchange=e=>{const p=fs&&fs.all[+e.target.dataset.p];if(!p)return;const on=e.target.checked,i=e.target.dataset.p,txt=$('fsText').value,edited=txt.trim()!==frText().trim(),was=lsGet(HID_KEY),wasDu=lsGet(DU_KEY),keep=fs,st={players:fs.players,remarks:fs.remarks,duRiv:fs.duRiv,duPrev:fs.duPrev};
+  if(on)unhide(x=>x.names.some(n=>low(n)===low(p.name)));else hide([p.name]);
+  frPick();frFill();renderHidden();duStart(true);$('fsWho').querySelector(`[data-p="${i}"]`).focus({preventScroll:true});
+  showToast(`${p.name} ${on?'is shown again':'is hidden'}.${edited?' The text was rebuilt, so your edits are gone.':''}`,'x');
+  undoSnap={fn:()=>{hidPut(was);duPut(wasDu);renderHidden();if(fs!==keep)return;Object.assign(fs,st);frFill();$('fsText').value=txt;frSize();duRender()}}};
+$('fsAdd').onclick=()=>{const v=$('fsOwn').value.trim();if(!v)return;fs.own.push(v);frLine(v,true);$('fsOwn').value=''};
 $('fsOwn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('fsAdd').click()}};
 // a new date changes the first line, and the questions if they come from your own dive; the rest keeps your edits
 $('fsDate').onchange=()=>{const n=dayOfIso($('fsDate').value);if(!fs||n==null||n<1){if(fs)$('fsDate').value=isoOf(fs.day);return}
-  const old=summaryText(fs.players,fs.questions,fs.day,[]),was=old.slice(0,old.indexOf('\nRESULTS'));fs.day=n;frQuestions();const nu=summaryText(fs.players,fs.questions,n,[]),now=nu.slice(0,nu.indexOf('\nRESULTS')),t=$('fsText');
+  const old=summaryText(fs.players,fs.questions,fs.day,[],fs.all),was=old.slice(0,old.indexOf('\nRESULTS'));fs.day=n;frQuestions();duStart();const nu=summaryText(fs.players,fs.questions,n,[],fs.all),now=nu.slice(0,nu.indexOf('\nRESULTS')),t=$('fsText');
   if(t.value.startsWith(was))t.value=now+t.value.slice(was.length);else t.value=t.value.replace(/^KRILLION - .*$/m,now.split('\n')[0]);
   if(fs.questions.length===7)$('fsQ').textContent='';frSize()};
 async function copyText(t,msgId,done){try{await navigator.clipboard.writeText(t);alertMsg(msgId,done);return true}catch(_){}
@@ -1693,9 +1728,9 @@ if(typeof navigator.share==='function')['fsShare','fcShare'].forEach(id=>$(id).c
 /* friend cards: a short link with overall numbers only */
 const cleanName=s=>String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,NAME_MAX);
 function meGet(){let m=null;try{m=JSON.parse(localStorage.getItem(ME_KEY))}catch(_){}
-  if(!m||typeof m!=='object'||!/^[a-z0-9]{6,10}$/.test(m.id||'')){const u=new Uint32Array(2);crypto.getRandomValues(u);m={id:(u[0].toString(36)+u[1].toString(36)).padEnd(8,'0').slice(0,8),name:cleanName(m&&m.name)};lsSet(ME_KEY,JSON.stringify(m))}
-  return {id:m.id,name:cleanName(m.name)}}
-const meSet=name=>lsSet(ME_KEY,JSON.stringify({id:meGet().id,name:cleanName(name)}));
+  if(!m||typeof m!=='object'||!FR_ID.test(m.id||'')){const u=new Uint32Array(2);crypto.getRandomValues(u);m={id:(u[0].toString(36)+u[1].toString(36)).padEnd(8,'0').slice(0,8),name:cleanName(m&&m.name)};lsSet(ME_KEY,JSON.stringify(m))}
+  return {id:m.id,name:cleanName(m.name),was:(Array.isArray(m.was)?m.was:[]).filter(x=>FR_ID.test(x)&&x!==m.id).slice(0,20),lb:typeof m.lb==='string'?m.lb.trim().slice(0,40):''}} // was: ids of your own cards from other devices; lb: your name on the leaderboard
+const meSave=m=>lsSet(ME_KEY,JSON.stringify(m)), meSet=name=>meSave({...meGet(),name:cleanName(name)}), isMe=id=>{const m=meGet();return m.id===id||m.was.includes(id)};
 // {id,name,at (days since 2026-01-01),n,avg,best,m (total points),k (answers),dc,miss (%),pct,cats:[[avg,answers]…]}
 const CARD0=Date.UTC(2026,0,1), cardToday=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-CARD0)/864e5)};
 const cardDate=at=>new Date(CARD0+at*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -1706,28 +1741,136 @@ function packCard(c){const n=x=>x==null?'':Math.round(x).toString(36),t=x=>x==nu
   const nums=[c.at,c.n,t(c.avg),c.best,c.m,c.k,t(c.dc),t(c.miss),c.pct,...c.cats.flatMap(([a,k])=>[k?t(a):null,k])].map(n).join('.');
   const body=`1.${c.id}.${b64u(new TextEncoder().encode(c.name))}.${nums}`;return (IS_SITE?location.origin+location.pathname:SITE_URL)+`#friend=${body}.${cardSum(body)}`}
 const cardOk=c=>{const r=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b,o=(x,a,b)=>x==null||r(x,a,b);
-  return !!(c&&typeof c==='object'&&/^[a-z0-9]{6,10}$/.test(c.id)&&typeof c.name==='string'&&cleanName(c.name)&&r(c.at,0,73000)&&r(c.n,1,99999)&&Number.isInteger(c.n)&&r(c.avg,0,700)&&r(c.best,0,700)&&c.best>=c.avg-0.1&&r(c.m,0,c.n*700)&&r(c.k,0,c.n*7)&&o(c.dc,0,100)&&o(c.miss,0,100)&&o(c.pct,0,100)&&Array.isArray(c.cats)&&c.cats.length===CATS.length&&c.cats.every(x=>Array.isArray(x)&&r(x[0],0,100)&&r(x[1],0,c.n*7)))};
+  return !!(c&&typeof c==='object'&&FR_ID.test(c.id)&&typeof c.name==='string'&&cleanName(c.name)&&r(c.at,0,73000)&&r(c.n,1,99999)&&Number.isInteger(c.n)&&r(c.avg,0,700)&&r(c.best,0,700)&&c.best>=c.avg-0.1&&r(c.m,0,c.n*700)&&r(c.k,0,c.n*7)&&o(c.dc,0,100)&&o(c.miss,0,100)&&o(c.pct,0,100)&&Array.isArray(c.cats)&&c.cats.length===CATS.length&&c.cats.every(x=>Array.isArray(x)&&r(x[0],0,100)&&r(x[1],0,c.n*7)))};
 function unpackCard(h){const p=String(h).split('.');if(p[0]!=='1')throw new Error(/^\d+$/.test(p[0])&&+p[0]>1?'new':'bad');
   const sum=p.pop();if(p.length!==12+CATS.length*2||cardSum(p.join('.'))!==sum)throw new Error('cut');
   const v=p.slice(3).map(x=>x===''?null:parseInt(x,36)),t=x=>x==null?null:x/10,c={id:p[1],name:'',at:v[0],n:v[1],avg:t(v[2]),best:v[3],m:v[4],k:v[5],dc:t(v[6]),miss:t(v[7]),pct:v[8],cats:CATS.map((_,i)=>[t(v[9+i*2])??0,v[10+i*2]??0])};
   try{c.name=cleanName(new TextDecoder('utf-8',{fatal:true}).decode(unb64u(p[2])))}catch(_){throw new Error('bad')}
   if(!cardOk(c))throw new Error('bad');return c}
-function friendsGet(){try{const a=JSON.parse(localStorage.getItem(FR_KEY));return Array.isArray(a)?a.filter(cardOk).map(c=>({...c,name:cleanName(c.name)})):[]}catch(_){return []}}
+// history: one entry per card a friend sent, {on: day it was added, c: their numbers, me: yours that day}, numbers in one flat list
+const cardNums=c=>[c.at,c.n,c.avg,c.best,c.m,c.k,c.dc,c.miss,c.pct,...c.cats.flat()];
+function numsCard(v){if(!Array.isArray(v)||v.length!==9+CATS.length*2)return null;const c={id:'history0',name:'x',at:v[0],n:v[1],avg:v[2],best:v[3],m:v[4],k:v[5],dc:v[6],miss:v[7],pct:v[8],cats:CATS.map((_,i)=>[v[9+i*2],v[10+i*2]])};return cardOk(c)?c:null}
+const histNow=c=>{const me=myCard();return {on:cardToday(),c:cardNums(c),me:me.n>0?cardNums(me):null}};
+const histSort=h=>h.sort((a,b)=>a.c[0]-b.c[0]).slice(-HIST_MAX);
+const frName=c=>c.alias||c.name;
+// reads one stored or restored friend; anything damaged is dropped, never guessed
+function normFriend(c){if(!cardOk(c))return null;const o={id:c.id,name:cleanName(c.name),at:c.at,n:c.n,avg:c.avg,best:c.best,m:c.m,k:c.k,dc:c.dc??null,miss:c.miss??null,pct:c.pct??null,cats:c.cats.map(x=>[x[0],x[1]])};
+  const a=typeof c.alias==='string'?cleanName(c.alias):'';if(a)o.alias=a;if(Number.isFinite(c.aliasAt)&&c.aliasAt>0)o.aliasAt=c.aliasAt;
+  const h=(Array.isArray(c.hist)?c.hist:[]).filter(e=>e&&Number.isInteger(e.on)&&e.on>=0&&e.on<=73000&&numsCard(e.c)).map(e=>({on:e.on,c:e.c,me:numsCard(e.me)?e.me:null}));
+  if(!h.some(e=>e.c[0]===o.at))h.push({on:o.at,c:cardNums(o),me:null});
+  o.hist=histSort(h);return o}
+function friendsGet(){try{const a=JSON.parse(localStorage.getItem(FR_KEY));return Array.isArray(a)?a.map(normFriend).filter(Boolean):[]}catch(_){return []}}
 function friendsSet(a){try{localStorage.setItem(FR_KEY,JSON.stringify(a));return true}catch(_){return false}}
 function findFriend(t){const m=String(t).match(/#friend=([A-Za-z0-9_.\-]+)/);return m?m[1].replace(/\.+$/,''):null}
 function openFriend(code){let c;const note=h=>{$('moveTitle').textContent='Friend card';$('moveTxt').innerHTML=h;$('moveGo').classList.add('hidden');$('moveNo').textContent='OK';showModal('moveModal')};
   try{c=unpackCard(code)}catch(e){return note(e.message==='new'?'This card was made by a newer Trackrill. Close and reopen the app to update it, then open the link again.':e.message==='cut'?'Only part of this link arrived, so no card was added. Ask your friend to send it again.':'This friend link is damaged, so no card was added. Ask your friend to send it again.')}
-  if(c.id===meGet().id)return note('This is your own card. Send the link to friends, so you show up in their rankings.');
+  if(isMe(c.id))return note('This is your own card. Send the link to friends, so you show up in their rankings.');
   const all=friendsGet(),old=all.find(x=>x.id===c.id);
-  if(old&&old.at>c.at)return note(`You already have a newer card from <b>${esc(old.name)}</b> (${cardDate(old.at)}), so nothing changed.`);
-  $('moveTitle').textContent=old?`Update ${old.name}’s card?`:`Add ${c.name} to your friends?`;
-  $('moveTxt').innerHTML=`<b>${esc(c.name)}</b>: average ${r0(c.avg)}, best dive ${c.best}, ${c.n} dive${c.n===1?'':'s'}. The card has overall numbers only, no days or answers.`;
+  if(old&&old.at>c.at)return note(`You already have a newer card from <b>${esc(frName(old))}</b> (${cardDate(old.at)}), so nothing changed.`);
+  if(old&&old.name===c.name&&cardNums(old).join()===cardNums(c).join())return note(`You already have this card from <b>${esc(frName(old))}</b>, so nothing changed.`);
+  $('moveTitle').textContent=old?`Update ${frName(old)}’s card?`:`Add ${c.name} to your friends?`;
+  $('moveTxt').innerHTML=`<b>${esc(c.name)}</b>: average ${r0(c.avg)}, best dive ${c.best}, ${c.n} dive${c.n===1?'':'s'}. The card has overall numbers only, no days or answers.${old?' The earlier card stays in your history.':''}`;
   $('moveGo').classList.remove('hidden');$('moveGo').textContent=old?'Update':'Add friend';$('moveNo').textContent='Cancel';
-  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);const now=friendsGet(),i=now.findIndex(x=>x.id===c.id);if(i<0)now.push(c);else now[i]=c;const ok=friendsSet(now);hideModal('moveModal');frTab='rank';frStat='avg';showView('friends');
-    showToast(ok?`${c.name} ${old?'updated':'added'}.`:'Could not save the card in this browser.',null)};
+  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);const now=friendsGet(),i=now.findIndex(x=>x.id===c.id);const e=histNow(c);if(i<0)now.push({...c,hist:[e]});else{const o=now[i];now[i]={...c,...(o.alias?{alias:o.alias}:{}),...(o.aliasAt?{aliasAt:o.aliasAt}:{}),hist:histSort([...o.hist.filter(x=>x.c[0]!==c.at),e])}}const ok=friendsSet(now);hideModal('moveModal');frTab='rank';frStat='avg';showView('friends');
+    showToast(ok?`${old?frName(old):c.name} ${old?'updated':'added'}.${cardHidden(now.find(x=>x.id===c.id))?' They’re still hidden; see Hidden players.':''}`:'Could not save the card in this browser.',null)};
   showModal('moveModal')}
 function checkFriendLink(){const c=location.hash.startsWith('#friend=')?findFriend(location.hash):null;if(c==null)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}openFriend(c)}
 addEventListener('hashchange',checkFriendLink);
+
+/* hidden players: out of rankings and summaries, now and later, until shown again. Nothing changes on Krillion */
+// {id: friend card (if hidden from there), names, at: when, off: shown again}; switched-off ones stay, so joining devices knows the latest choice
+const HID_KEY=KEY+'-hidden', low=s=>String(s).trim().toLowerCase(), hidId=x=>x.id||'~'+low(x.names[0]);
+const normHid=a=>(Array.isArray(a)?a:[]).filter(x=>x&&Array.isArray(x.names)&&(x.id===undefined||FR_ID.test(x.id))&&Number.isFinite(x.at)).map(x=>({...(x.id?{id:x.id}:{}),names:x.names.filter(n=>typeof n==='string').map(n=>n.trim().slice(0,40)).filter(Boolean).slice(0,3),at:x.at,...(x.off?{off:true}:{})})).filter(x=>x.names.length).slice(0,500);
+function hidAll(){try{return normHid(JSON.parse(localStorage.getItem(HID_KEY)))}catch(_){return []}}
+const hidOn=()=>hidAll().filter(x=>!x.off);
+function hidPut(v){try{v==null?localStorage.removeItem(HID_KEY):localStorage.setItem(HID_KEY,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
+function joinHid(a,b){const m=new Map();for(const x of [...a,...b]){const y=m.get(hidId(x));if(!y||x.at>y.at)m.set(hidId(x),x)}return [...m.values()]}
+const hide=(names,id)=>hidPut(joinHid(hidAll(),[{...(id?{id}:{}),names:[...new Set(names)],at:Date.now()}]));
+const unhide=f=>hidPut(hidAll().map(x=>!x.off&&f(x)?{...x,off:true,at:Date.now()}:x));
+const nameHidden=n=>hidOn().some(x=>x.names.some(y=>low(y)===low(n)));
+// a card is hidden by itself, or by a leaderboard name that matches; another friend's card with the same name isn't
+const cardHidden=(c,H=hidOn())=>H.some(x=>x.id?x.id===c.id:x.names.some(n=>low(n)===low(c.name)||c.alias&&low(n)===low(c.alias)));
+function renderHidden(){const H=hidOn();$('frHid').classList.toggle('hidden',!H.length);$('frHidN').textContent=`Hidden players (${H.length})`;
+  $('frHidL').innerHTML=H.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span style="overflow-wrap:anywhere;min-width:0;flex:1">${esc(x.names[0])}</span><button class="o" data-h="${esc(hidId(x))}" style="padding:4px 10px" aria-label="Show ${esc(x.names[0])} again">Show again</button></div>`).join('')}
+$('frHidL').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const x=hidOn().find(y=>hidId(y)===b.dataset.h);if(!x)return;const edited=fs&&$('fsText').value.trim()!==frText().trim();unhide(y=>hidId(y)===b.dataset.h);renderFriends();
+  if(fs&&!edited){frPick();frFill();duRender()}
+  showToast(`${x.names[0]} is shown again.${edited?' Make the summary again to include them.':''}`,null)};
+
+/* rival of the day: one player from the leaderboard against you, round by round. The result is kept, the answers aren't */
+// saved: {day, n: their name, s:[you,them], w:[rounds you won, they won], st:[style points], at}; {day,at,off} marks a deleted one
+const DU_KEY=KEY+'-duels', DUM_KEY=KEY+'-rival-mode', two=(v,hi)=>Array.isArray(v)&&v.length===2&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=hi);
+const normDu=a=>{const m=new Map();for(const x of Array.isArray(a)?a:[]){if(!x||!Number.isInteger(x.day)||x.day<1||x.day>99999||!Number.isFinite(x.at))continue;let y=null;
+  if(x.off)y={day:x.day,at:x.at,off:true};else if(typeof x.n==='string'&&x.n.trim()&&two(x.s,700))y={day:x.day,n:x.n.trim().slice(0,40),s:x.s,w:two(x.w,7)?x.w:null,st:two(x.st,14)?x.st:null,at:x.at};
+  if(y&&(!m.has(y.day)||y.at>m.get(y.day).at))m.set(y.day,y)}return [...m.values()].sort((p,q)=>p.day-q.day)};
+function duAll(){try{return normDu(JSON.parse(localStorage.getItem(DU_KEY)))}catch(_){return []}}
+const duOn=()=>duAll().filter(x=>!x.off);
+function duPut(v){try{v==null?localStorage.removeItem(DU_KEY):localStorage.setItem(DU_KEY,typeof v==='string'?v:JSON.stringify(v));return true}catch(_){return false}}
+const duSet=(day,rec)=>duPut([...duAll().filter(x=>x.day!==day),rec||{day,at:Date.now(),off:true}]);
+const duSame=(a,b)=>!!(a&&b&&!a.off&&!b.off&&low(a.n)===low(b.n)&&a.s.join()===b.s.join()&&String(a.w)===String(b.w)&&String(a.st)===String(b.st));
+// which player is you: the page says so, or your own dive has the same answers, or the name you picked before
+function duMeFind(dated){const full=fs.all.filter(p=>p.rounds),hit=(p,d)=>d.rounds&&d.rounds.length===7&&d.rounds.every((r,i)=>r.p===p.rounds[i].p)&&d.rounds.filter((r,i)=>low(r.a)===low(p.rounds[i].a)).length>=5;
+  let m=null;for(const d of [...store.days].reverse()){if(dated&&d.day!==fs.day)continue;const p=full.find(x=>hit(x,d));if(p){m=p;fs.day=d.day;break}}
+  const by=n=>n&&fs.all.find(p=>low(p.name)===low(n)),me=meGet();m=by(fs.you)||m||by(me.lb)||by(me.name)||null;fs.duMe=m;if(m)meSave({...me,lb:m.name})}
+// if you aren't on the leaderboard, your own dive for that day stands in
+function duMine(){if(fs.duMe)return fs.duMe;const d=store.days.find(x=>x.day===fs.day);return d?{name:'You',score:d.total,rounds:d.rounds&&d.rounds.length===7?d.rounds.map(r=>({a:r.a,p:r.p})):null}:null}
+const duKey=r=>low(r.a);
+// style points: 1 for each scoring answer nobody else on the leaderboard gave, 1 for each round won against the other
+function duFacts(A,B,all){const f={s:[A.score,B.score],w:null,st:null};if(!A.rounds||!B.rounds)return f;
+  const everyone=[...new Set([A,...all])].filter(p=>p.rounds),own=(p,i)=>p.rounds[i].p>0&&everyone.every(o=>o===p||duKey(o.rounds[i])!==duKey(p.rounds[i]));
+  f.r=A.rounds.map((a,i)=>{const b=B.rounds[i];return {a,b,w:a.p>b.p?1:a.p<b.p?2:0,same:a.p>0&&b.p>0&&duKey(a)===duKey(b),oa:own(A,i),ob:own(B,i)}});
+  f.w=[1,2].map(k=>f.r.filter(x=>x.w===k).length);f.st=[f.w[0]+f.r.filter(x=>x.oa).length,f.w[1]+f.r.filter(x=>x.ob).length];
+  let run=0,last=0;f.turns=0;f.r.forEach(x=>{run+=x.a.p-x.b.p;const s=Math.sign(run);if(s&&last&&s!==last)f.turns++;if(s)last=s});return f}
+const DU_MODES={close:'Closest score',lively:'Liveliest match'},duMode=()=>lsGet(DUM_KEY)==='lively'?'lively':'close';
+const duCands=()=>fs.players.filter(p=>p!==fs.duMe);
+function duPick(mode){const A=duMine(),C=duCands();if(!A||!C.length)return null;const v=C.map(p=>{const f=duFacts(A,p,fs.all);return {p,gap:Math.abs(p.score-A.score),live:f.w?Math.min(...f.w)*10+f.w[0]+f.w[1]:-1}});
+  v.sort((x,y)=>mode==='lively'?y.live-x.live||x.gap-y.gap:x.gap-y.gap||y.live-x.live);return v[0].p}
+// (re)starts for the day on screen: a rival already saved for it stays, otherwise one is picked
+function duStart(keep){if(!fs)return;const A=duMine(),C=duCands(),cur=duOn().find(x=>x.day===fs.day);
+  if(!(keep&&C.includes(fs.duRiv)))fs.duRiv=!keep&&!fs.duPrev&&cur&&A&&cur.s[0]===A.score&&C.find(p=>low(p.name)===low(cur.n))||(C.includes(fs.duRiv)&&fs.duPrev&&!keep?fs.duRiv:duPick(duMode()));
+  duSave();duRender()}
+function duBack(){const p=fs.duPrev;if(!p)return;fs.duPrev=null;duSet(p.day,p.rec)}
+// saves the result for the day; a different result already there is only replaced when you ask
+function duSave(force){if(!fs)return;const A=duMine(),B=fs.duRiv;fs.duAsk=null;$('duMsg').textContent='';if(fs.duPrev&&(fs.duPrev.day!==fs.day||!A||!B))duBack();if(!A||!B||fs.duNo)return;
+  const f=duFacts(A,B,fs.all),rec={day:fs.day,n:B.name,s:f.s,w:f.w,st:f.st,at:Date.now()},cur=duOn().find(x=>x.day===fs.day);if(duSame(cur,rec)){if(!fs.duPrev)fs.duPrev={day:fs.day,rec:null};return}
+  if(cur&&!fs.duPrev&&cur.s[0]!==rec.s[0]&&!force){fs.duAsk=cur;return}
+  if(!fs.duPrev)fs.duPrev={day:fs.day,rec:cur&&cur.s[0]!==rec.s[0]?cur:null};if(!duSet(fs.day,rec))alertMsg('duMsg','Could not save the result in this browser.',true)}
+const duDay=n=>dateOf(n).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const duVs=f=>duOn().filter(x=>low(x.n)===low(f.name)||f.alias&&low(x.n)===low(f.alias));
+const duFriend=n=>friendsGet().find(c=>low(c.name)===low(n)||c.alias&&low(c.alias)===low(n)),duName=(n,c=duFriend(n))=>c&&c.alias||n;
+function duRender(){if(!fs)return;const A=duMine(),B=fs.duRiv,C=duCands();
+  $('duTitle').textContent=fs.day===todayNum()?'Today’s rival':'Rival of the day';
+  $('duMe').innerHTML=opts([['','Not on it'],...fs.all.map((p,i)=>[i,p.name])],fs.duMe?fs.all.indexOf(fs.duMe):'');
+  $('duRiv').innerHTML=opts(C.map(p=>[fs.all.indexOf(p),`${duName(p.name)} (${p.score})`]),B?fs.all.indexOf(B):'');$('duRivL').classList.toggle('hidden',!A||!C.length);
+  $('duSeg').classList.toggle('hidden',!A||C.length<2);$('duSeg').querySelectorAll('button').forEach(b=>{const on=!!B&&duPick(b.dataset.m)===B&&(b.dataset.m===duMode()||duPick(duMode())!==B);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(!A||!B){$('duBody').innerHTML=`<p class="muted" style="margin:0">${!A?'Pick which player is you, or add your own dive for this day.':'There’s nobody else to compare with.'}</p>`;$('duSaved').innerHTML='';return}
+  const f=duFacts(A,B,fs.all),nm=esc(duName(B.name)),win=f.s[0]===f.s[1]?0:f.s[0]>f.s[1]?1:2,b=(k,t,w=win)=>w===k?`<b>${t}</b>`:t,out=[];
+  if(f.r){const lv=7-f.w[0]-f.w[1],same=f.r.map((x,i)=>x.same?`${esc(x.a.a)} (R${i+1})`:'').filter(Boolean),d=f.r.map((x,i)=>({i,v:x.a.p-x.b.p})),sw=d.reduce((p,x)=>Math.abs(x.v)>Math.abs(p.v)?x:p),
+      top=Math.max(...f.r.flatMap(x=>[x.a.p,x.b.p])),best=f.r.flatMap((x,i)=>[[x.a,'you',i],[x.b,nm,i]]).filter(x=>x[0].p===top);
+    out.push(`Rounds won: you ${f.w[0]}, ${nm} ${f.w[1]}${lv?`, ${lv} level`:''}`);
+    out.push(`Style points: you ${f.st[0]}, ${nm} ${f.st[1]}`);
+    if(sw.v)out.push(`Biggest swing: R${sw.i+1}, ${Math.abs(sw.v)} points to ${sw.v>0?'you':nm}`);
+    if(top>0&&best.length<=2)out.push(`Best answer${best.length>1?'s':''}: ${best.map(x=>`${esc(x[0].a)} (${x[1]}, R${x[2]+1}, ${x[0].p})`).join(', ')}`);
+    if(f.turns)out.push(`The lead changed ${f.turns===1?'once':f.turns===2?'twice':f.turns+' times'} on the way`);
+    if(same.length)out.push(`Same answer: ${andList(same)}`)}
+  const cell=(x,w,k,o)=>`<td>${w===k?`<b>${esc(x.a)}</b>`:esc(x.a)} <span class="muted" style="white-space:nowrap">${x.p}${o?' <span title="Nobody else on the leaderboard gave this answer">★</span>':''}</span></td>`;
+  $('duBody').innerHTML=`<p class="dusc">${b(1,'You '+f.s[0])}<span class="muted"> – </span>${b(2,f.s[1]+' '+nm)}</p>${f.r?`<ul style="margin:6px 0 10px;padding-left:20px">${out.map(x=>`<li>${x}</li>`).join('')}</ul><table class="dut"><tr><th></th><th>You</th><th>${nm}</th></tr>${f.r.map((x,i)=>`<tr><td class="muted">R${i+1}</td>${cell(x.a,x.w,1,x.oa)}${cell(x.b,x.w,2,x.ob)}</tr>`).join('')}</table><p class="muted" style="margin:8px 0 0;font-size:13px">Style points: 1 for each scoring answer nobody else on the leaderboard gave (★), and 1 for each round won against each other. Liveliest match is the player you traded the most rounds with.</p>`:'<p class="muted" style="margin:0">There are no answers to compare for this one, only the scores.</p>'}`;
+  const cur=duOn().find(x=>x.day===fs.day);
+  $('duSaved').innerHTML=fs.duAsk?`You already have a result for ${duDay(fs.day)} (you ${fs.duAsk.s[0]}, ${esc(duName(fs.duAsk.n))} ${fs.duAsk.s[1]}). Check the day above, or <button class="lnk" id="duRep">replace it</button>.`:fs.duNo?`This result isn’t saved. <button class="lnk" id="duRep">Save it</button>`:cur?`Saved for ${duDay(fs.day)}: scores and rounds won, no answers. <button class="lnk" id="duNo">Don’t save</button>`:'';
+  const q=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};q('duRep',()=>{fs.duNo=false;duSave(true);duRender()});q('duNo',()=>{fs.duNo=true;if(!fs.duPrev)fs.duPrev={day:fs.day,rec:null};duBack();duRender()})}
+$('duSeg').innerHTML=Object.entries(DU_MODES).map(([k,n])=>`<button data-m="${k}">${n}</button>`).join('');
+$('duSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!fs)return;lsSet(DUM_KEY,b.dataset.m);fs.duRiv=duPick(b.dataset.m);duSave();duRender()};
+$('duRiv').onchange=()=>{fs.duRiv=fs.all[+$('duRiv').value];duSave();duRender()};
+$('duMe').onchange=()=>{const v=$('duMe').value;fs.duMe=v===''?null:fs.all[+v];if(fs.duMe)meSave({...meGet(),lb:fs.duMe.name});duBack();fs.duRiv=duPick(duMode());duSave();duRender()};
+
+// your record against each rival, in name order; every line is a day you picked them
+let rivOpen=null;
+const duTally=L=>[1,2,0].map(k=>L.filter(x=>(x.s[0]>x.s[1]?1:x.s[0]<x.s[1]?2:0)===k).length);
+const duWords=(L,nm)=>{const [a,b,c]=duTally(L);return `you ${a}, ${nm} ${b}${c?`, ${c} level`:''}`};
+function renderRivals(){const by=new Map(),H=friendsGet(),hid=hidOn();duOn().forEach(x=>{const c=H.find(c=>low(c.name)===low(x.n)||c.alias&&low(c.alias)===low(x.n));if(nameHidden(x.n)||c&&cardHidden(c,hid))return;const k=c?c.id:'~'+low(x.n);if(!by.has(k))by.set(k,{k,n:duName(x.n,c),L:[]});by.get(k).L.push(x)});
+  const R=[...by.values()].sort((a,b)=>a.n.localeCompare(b.n));$('rivSec').classList.toggle('hidden',!R.length);
+  $('rivList').innerHTML=R.map(r=>{const o=r.k===rivOpen;return `<button class="frr" data-riv="${esc(r.k)}" aria-expanded="${o}" style="grid-template-columns:minmax(0,1fr) auto"><span class="frn">${esc(r.n)}</span><span class="frv">${duTally(r.L).slice(0,2).join('–')}</span></button>${o?`<div class="rivd"><p style="margin:4px 0">Days won: ${esc(duWords(r.L,r.n))}</p>${[...r.L].reverse().map(x=>`<div class="row" style="justify-content:space-between;gap:8px;padding:3px 0;flex-wrap:nowrap"><span>${duDay(x.day)}: ${x.s[0]>x.s[1]?`<b>${x.s[0]}</b>`:x.s[0]}–${x.s[1]>x.s[0]?`<b>${x.s[1]}</b>`:x.s[1]}${x.w?` <span class="muted">· rounds ${x.w.join('–')}${x.st?` · style ${x.st.join('–')}`:''}</span>`:''}</span><button class="lnk" data-rdel="${x.day}" aria-label="Delete the result of ${duDay(x.day)}">Delete</button></div>`).join('')}</div>`:''}`}).join('')}
+$('rivList').onclick=e=>{const d=e.target.closest('[data-rdel]');if(d){const was=lsGet(DU_KEY);duSet(+d.dataset.rdel,null);renderFriends();showToast('Result deleted.','x');undoSnap={fn:()=>{duPut(was);renderFriends()}};return}
+  const b=e.target.closest('[data-riv]');if(b){rivOpen=rivOpen===b.dataset.riv?null:b.dataset.riv;const k=b.dataset.riv;renderRivals();[...$('rivList').querySelectorAll('[data-riv]')].find(x=>x.dataset.riv===k).focus({preventScroll:true})}};
 
 /* rankings */
 const FR_STATS=[['avg','Average score',c=>c.avg,v=>String(r0(v)),FR_MIN],['best','Best dive',c=>c.best,v=>String(v),1],['dc','Deep-cut rate (85+)',c=>c.k?c.dc:null,v=>pctTxt(v),FR_MIN],['miss','Fewest misses',c=>c.k?c.miss:null,v=>pctTxt(v),FR_MIN,true],['pct','Better than (average)',c=>c.pct,v=>r0(v)+'%',FR_MIN],['m','Total depth',c=>c.m*10,v=>kmTxt(v),1],
@@ -1739,31 +1882,85 @@ function rankOn(key,cards){const [,,get,fmt,min,low]=FR_STATS.find(s=>s[0]===key
 function renderFriends(){
   $('frSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.f===frTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('fr-rank').classList.toggle('hidden',frTab!=='rank');$('fr-sum').classList.toggle('hidden',frTab!=='sum');
-  if(frTab!=='rank')return;
-  const me=myCard(),F=friendsGet(),has=me.n>0;
+  renderHidden();if(frTab!=='rank')return;renderRivals();
+  const hidden=hidOn(),me=myCard(),F=friendsGet().filter(c=>!cardHidden(c,hidden)),has=me.n>0;
   if(document.activeElement!==$('fcName'))$('fcName').value=me.name;
   $('fcNone').classList.toggle('hidden',has);$('fcForm').classList.toggle('hidden',!has);
   $('frBoard').classList.toggle('hidden',!F.length);$('frEmpty').classList.toggle('hidden',!!F.length);
   if(!F.length)return;
-  const cards=[...(has?[{...me,name:me.name||'You',me:true}]:[]),...F],R=rankOn(frStat,cards);
+  const cards=[...(has?[{...me,name:me.name||'You',me:true}]:[]),...F.map(c=>({...c,name:frName(c)}))],R=rankOn(frStat,cards);
   $('frStat').value=frStat;
   const vals=R.ok.map(x=>x.v),top=Math.max(...vals,0.001);
   const row=(x,p)=>`<button class="frr${x.c.me?' me':''}" data-fr="${x.c.me?'me':esc(x.c.id)}"><span class="frp">${p}</span><span class="frn">${esc(x.c.name)}${x.c.me&&x.c.name!=='You'?' <span class="muted">(you)</span>':''}</span><span class="frv">${x.v==null?'–':R.fmt(x.v)}</span>${p==='–'?'':`<span class="frb"><i style="width:${Math.max(2,x.v/top*100)}%"></i></span>`}</button>`;
   const cat=/^c\d$/.test(frStat);
   $('frList').innerHTML=R.ok.map(x=>row(x,x.place)).join('')+(R.wait.length?`<p class="muted" style="margin:12px 0 2px">Not ranked here yet (needs ${R.min>1?`${R.min} dives`:'a dive'}${cat?` and ${FR_CAT_MIN} answers in ${esc(CATS[+frStat[1]])}`:frStat==='pct'?' with a “better than” figure':''}):</p>`+R.wait.map(x=>row(x,'–')).join(''):'');
-  $('frHint').textContent=`${Tap} a friend to compare. Cards change only when a friend sends a new link.`}
+  $('frHint').textContent=`${Tap} a friend to compare, see your history or change their name. Cards change only when a friend sends a new link.`}
 function openFriendCard(id){const f=friendsGet().find(x=>x.id===id);if(!f)return;frOpen=id;const me=myCard(),has=me.n>0;
   const rows=FR_STATS.map(([k,n,get,fmt,min,low])=>{const cell=c=>{const v=get(c);return v==null?'–':fmt(v)},a=get(me),b=get(f),win=has&&a!=null&&b!=null&&k!=='m'&&fmt(a)!==fmt(b)?((low?a<b:a>b)?1:2):0;return b==null&&(a==null||!has)?'':`<tr><td>${esc(k==='miss'?'Misses':n)}</td>${has?`<td class="n">${win===1?`<b>${cell(me)}</b>`:cell(me)}</td>`:''}<td class="n">${win===2?`<b>${cell(f)}</b>`:cell(f)}</td></tr>`}).join('');
-  $('frcTitle').textContent=f.name;
-  $('frcBody').innerHTML=`<p class="muted" style="margin:0 0 8px">Card from ${cardDate(f.at)}.</p><table><tr><th></th>${has?'<th class="n">You</th>':''}<th class="n">${esc(f.name)}</th></tr><tr><td>Dives</td>${has?`<td class="n">${me.n}</td>`:''}<td class="n">${f.n}</td></tr>${rows}</table><p class="muted" style="margin:8px 0 0">Categories show average points per answer, from ${FR_CAT_MIN} answers up.</p>`;
-  showModal('frcModal');setTimeout(()=>{$('frcClose').focus({preventScroll:true});$('frcModal').scrollTop=0;$('frcModal').querySelector('.modal-box').scrollTop=0},60)}
+  const nm=frName(f);$('frcTitle').textContent=nm;$('frcEdit').classList.add('hidden');$('frcMsg').textContent='';
+  $('frcBody').innerHTML=`<p class="muted" style="margin:0 0 8px">Card from ${cardDate(f.at)}.${nm!==f.name?` The name on it is ${esc(f.name)}.`:''}</p><table><tr><th></th>${has?'<th class="n">You</th>':''}<th class="n">${esc(nm)}</th></tr><tr><td>Dives</td>${has?`<td class="n">${me.n}</td>`:''}<td class="n">${f.n}</td></tr>${rows}</table><p class="muted" style="margin:8px 0 0">Categories show average points per answer, from ${FR_CAT_MIN} answers up.</p>`;
+  $('frcStat').value=frStat;showModal('frcModal');renderPast();setTimeout(()=>{if($('frcEdit').contains(document.activeElement))return;$('frcClose').focus({preventScroll:true});$('frcModal').scrollTop=0;$('frcModal').querySelector('.modal-box').scrollTop=0},60)}
+// how you and a friend compared each time they sent a card
+let frAll=false;
+function renderPast(){const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;const k=$('frcStat').value,[,label,get,fmt,min,low]=FR_STATS.find(s=>s[0]===k),nm=frName(f);
+  const val=v=>{const c=v&&numsCard(v);if(!c||c.n<min)return null;return get(c)};
+  const H=f.hist.map(e=>{const a=val(e.me),b=val(e.c);return {on:e.on,a,b,w:a==null||b==null?null:fmt(a)===fmt(b)?0:(low?a<b:a>b)?1:2}}),R=H.filter(x=>x.w!=null),out=[];
+  const who=w=>w===1?'You were ahead':w===2?`${nm} was ahead`:'You were level';
+  if(R.length){const z=R.at(-1),p=R.filter(x=>x.w),turns=p.filter((x,i)=>i&&x.w!==p[i-1].w).length;
+    out.push(`${who(z.w)} when the latest card came in.`);
+    if(R.length>1)out.push(turns?`The lead has changed ${turns===1?'once':turns===2?'twice':turns+' times'} over ${R.length} cards.`:p.length===R.length?`It was the same on all ${R.length} cards.`:'')}
+  else out.push(H.some(x=>x.a!=null||x.b!=null)||!myCard().n?'There’s nothing to compare here yet.':`Not enough dives or answers for this number yet.`);
+  if(f.hist.length===1)out.push(`Each newer card from ${nm} adds a line here.`);
+  const D=duVs(f);if(D.length)out.push(`As your rival of the day, days won: ${duWords(D,nm)}.`);
+  $('frcSum').textContent=out.filter(Boolean).join(' ');
+  const cell=(v,b)=>v==null?'–':b?`<b>${fmt(v)}</b>`:fmt(v),L=[...H].reverse(),show=frAll?L:L.slice(0,8);
+  $('frcHist').innerHTML=`<table><tr><th>Added</th><th class="n">You</th><th class="n">${esc(nm)}</th></tr>${show.map(x=>`<tr><td>${cardDate(x.on)}</td><td class="n">${cell(x.a,x.w===1)}</td><td class="n">${cell(x.b,x.w===2)}</td></tr>`).join('')}</table>${L.length>show.length?`<button class="lnk" id="frcMore" style="margin-top:8px">Show all ${L.length}</button>`:''}`;
+  const mb=$('frcMore');if(mb)mb.onclick=()=>{frAll=true;renderPast()};
+  const draw=R.length>=3;$('frcChart').classList.toggle('hidden',!draw);
+  if(draw){const line=(name,key,col,dash)=>({label:name,data:H.map(x=>x[key]),borderColor:col,backgroundColor:col,borderWidth:2,pointRadius:3,tension:.2,spanGaps:true,borderDash:dash});
+    chart('cRival',{type:'line',data:{labels:H.map(x=>cardDate(x.on)),datasets:[line('You','a',css('--acc')),line(nm,'b',css('--acc2'),[6,4])]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:css('--sub'),boxWidth:14}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
+      scales:{x:{ticks:{color:css('--sub'),maxTicksLimit:4,maxRotation:0},grid:{display:false}},y:{reverse:!!low,ticks:{color:css('--sub'),maxTicksLimit:5,callback:v=>fmt(v)},grid:{color:css('--line')}}}}})}}
+$('frcStat').innerHTML=opts(FR_STATS.map(s=>[s[0],s[0]==='miss'?'Misses':s[1]]));$('frcStat').onchange=renderPast;
+// your own name for a friend; it stays when they send a newer card
+$('frcRen').onclick=()=>{const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;$('frcEdit').classList.remove('hidden');$('frcName').value=frName(f);$('frcName').placeholder=f.name;$('frcName').focus();$('frcName').select()};
+function saveAlias(){const all=friendsGet(),f=all.find(x=>x.id===frOpen);if(!f)return;const v=cleanName($('frcName').value);
+  if(v&&v!==f.name)f.alias=v;else delete f.alias;f.aliasAt=Date.now();const ok=friendsSet(all),st=$('frcStat').value;renderFriends();openFriendCard(f.id);$('frcStat').value=st;renderPast();
+  alertMsg('frcMsg',ok?(f.alias?`Shown as ${f.alias} from now on, also after newer cards.`:'Using the name on their card.'):'Could not save the name in this browser.',!ok)}
+$('frcSave').onclick=saveAlias;$('frcName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();saveAlias()}};
+
+/* friends in backups */
+const BKF_KEY=KEY+'-backup-friends', bkFriends=()=>lsGet(BKF_KEY)!=='0';
+$('bkFr').checked=bkFriends();$('bkFr').onchange=()=>lsSet(BKF_KEY,$('bkFr').checked?'1':'0');
+function backupText(){const o={...store};if(bkFriends()){const me=meGet(),list=friendsGet(),hidden=hidAll(),duels=duAll();if(list.length||me.name||hidden.length||duels.length)o.friends={v:1,me,list,hidden,duels}}return JSON.stringify(o)}
+// the friends part of a backup, checked; null if there is none
+function backupFriends(t){try{const f=JSON.parse(t).friends;if(!f||typeof f!=='object')return null;const m=f.me&&typeof f.me==='object'&&FR_ID.test(f.me.id||'')?{id:f.me.id,name:cleanName(f.me.name),was:(Array.isArray(f.me.was)?f.me.was:[]).filter(x=>FR_ID.test(x)).slice(0,20)}:null;
+  const seen=new Set(),list=(Array.isArray(f.list)?f.list:[]).map(normFriend).filter(c=>c&&!seen.has(c.id)&&seen.add(c.id));const hidden=normHid(f.hidden),duels=normDu(f.duels);if(m&&typeof f.me.lb==='string')m.lb=f.me.lb.trim().slice(0,40);return m&&m.name||list.length||hidden.length||duels.length?{me:m,list,hidden,duels}:null}catch(_){return null}}
+// the same friend on two devices becomes one: newest card, latest name you gave, every history entry once
+function joinFriend(a,b){const nw=b.at>a.at||b.at===a.at&&b.n>a.n?b:a,al=(b.aliasAt||0)>(a.aliasAt||0)?b:a,h=new Map(),o={...nw};
+  for(const e of [...a.hist,...b.hist]){const x=h.get(e.c[0]);if(!x||better(e,x))h.set(e.c[0],e)}
+  delete o.alias;delete o.aliasAt;if(al.alias)o.alias=al.alias;if(al.aliasAt)o.aliasAt=al.aliasAt;o.hist=histSort([...h.values()]);return o}
+// two entries for one card: the one from when it first came in, with your numbers
+function better(e,x){if(e.c[1]!==x.c[1])return e.c[1]>x.c[1];if(!e.me!==!x.me)return !!e.me;if(e.on!==x.on)return e.on<x.on;return !!e.me&&e.me[1]>x.me[1]}
+function addFriends(B){duPut(normDu([...duAll(),...B.duels]));hidPut(joinHid(hidAll(),B.hidden));const m=meGet(),ids=new Set([m.id,...m.was]);let me=m;
+  // your card keeps one identity across devices, so friends don't get you twice
+  if(B.me){[B.me.id,...B.me.was].forEach(x=>ids.add(x));const id=!m.name||m.id===B.me.id?B.me.id:!B.me.name?m.id:[m.id,B.me.id].sort()[0];me={id,name:m.name||B.me.name,lb:m.lb||B.me.lb||'',was:[...ids].filter(x=>x!==id).slice(0,20)};meSave(me)}
+  const by=new Map(friendsGet().map(c=>[c.id,c]));B.list.forEach(c=>by.set(c.id,by.has(c.id)?joinFriend(by.get(c.id),c):c));ids.forEach(x=>by.delete(x));return friendsSet([...by.values()])}
+function friendsSnap(){const a=lsGet(FR_KEY),b=lsGet(ME_KEY),h=lsGet(HID_KEY),d=lsGet(DU_KEY);return ()=>[[DU_KEY,d],[FR_KEY,a],[ME_KEY,b],[HID_KEY,h]].forEach(([k,v])=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}})}
+const friendsClear=()=>[FR_KEY,ME_KEY,HID_KEY,DU_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+// what a backup would do with friends, in words
+function friendsNote(B){const have=new Set(friendsGet().map(c=>c.id)),L=B.list.filter(c=>!isMe(c.id)),same=L.filter(c=>have.has(c.id)).length,nw=L.length-same,k=L.length;
+  const out=[];if(k)out.push(`${k} friend${k===1?'':'s'} with your history${!same?'':!nw?' (already here; both histories are joined)':` (${nw} new, ${same} already here; histories are joined)`}`);
+  if(B.duels.some(x=>!x.off))out.push('your results against daily rivals');if(!out.length)out.push(B.me&&B.me.name?'your friend card name':'your list of hidden players');return out.join(', and ')}
+
 $('frStat').innerHTML=`<optgroup label="Overall">${opts(FR_STATS.slice(0,6).map(s=>[s[0],s[1]]),'avg')}</optgroup><optgroup label="Average points by category">${opts(FR_STATS.slice(6).map(s=>[s[0],s[1]]))}</optgroup>`;
 $('frStat').onchange=()=>{frStat=$('frStat').value;renderFriends()};
 $('frSeg').onclick=e=>{const b=e.target.closest('button');if(b){frTab=b.dataset.f;renderFriends()}};
 $('frList').onclick=e=>{const b=e.target.closest('[data-fr]');if(b&&b.dataset.fr!=='me')openFriendCard(b.dataset.fr)};
 ['frcClose','frcDone'].forEach(id=>$(id).onclick=()=>hideModal('frcModal'));
 $('frcDel').onclick=()=>{const all=friendsGet(),i=all.findIndex(x=>x.id===frOpen);if(i<0)return;const [gone]=all.splice(i,1);friendsSet(all);hideModal('frcModal');renderFriends();
-  showToast(`${gone.name} removed.`,'x');undoSnap={fn:()=>{const now=friendsGet();if(!now.some(x=>x.id===gone.id)){now.push(gone);friendsSet(now)}renderFriends()}}};
+  showToast(`${frName(gone)} removed, and your history with them.`,'x');undoSnap={fn:()=>{const now=friendsGet();if(!now.some(x=>x.id===gone.id)){now.push(gone);friendsSet(now)}renderFriends()}}};
+$('frcHide').onclick=()=>{const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;const was=lsGet(HID_KEY);hide([frName(f),f.name],f.id);hideModal('frcModal');renderFriends();
+  showToast(`${frName(f)} is hidden.`,'x');undoSnap={fn:()=>{hidPut(was);renderFriends()}}};
 $('fcName').oninput=()=>{meSet($('fcName').value)};$('fcName').onblur=()=>renderFriends();
 function cardLink(){const c=myCard();if(!c.name){alertMsg('fcMsg','Type the name your friends should see first.',true);$('fcName').focus();return null}return packCard(c)}
 $('fcShare').onclick=async()=>{const u=cardLink();if(!u)return;try{await navigator.share({text:`My Trackrill friend card. Open it to add me to your rankings: ${u}`})}catch(e){if(!e||e.name!=='AbortError')alertMsg('fcMsg','Sharing didn’t work here. Use Copy link instead.',true)}};

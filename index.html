@@ -176,9 +176,10 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 .xf.hidden,.hsel.hidden{display:none}
 @media (max-width:600px){#exSeg{display:grid;grid-template-columns:1fr 1fr}#catBody .kpis{grid-template-columns:1fr 1fr}.mt th{white-space:normal;vertical-align:bottom}}
 @media (max-width:700px){#nav{padding-left:2px;padding-right:2px}#nav button{flex:1 1 auto;font-size:12.5px;padding:10px 0;min-width:0;white-space:nowrap}}
-#frSeg{margin-bottom:14px}.frow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.frow label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);flex:1 1 200px;min-width:0}.frow input,.frow select{width:100%;min-width:0;font-size:15px;color:var(--ink)}
+#frSeg{margin-bottom:14px}.frow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.frow.hidden{display:none}.frow label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);flex:1 1 200px;min-width:0}.frow input,.frow select{width:100%;min-width:0;font-size:15px;color:var(--ink)}
 .frr{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 6px;align-items:baseline}.frr.me{background:var(--chip);cursor:default;border-radius:8px}
 .frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:28px}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
 .fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
 </style>
 </head>
@@ -205,9 +206,11 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <div id="wnModal" class="modal hidden"><div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="wnTitle"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="wnTitle" style="margin:0">What’s new</h2><button class="o" id="wnClose" style="padding:4px 10px" aria-label="Close">✕</button></div><ul class="tight" id="wnList"></ul><div class="row" style="margin-top:14px"><button class="b" id="wnOk">Got it</button></div></div></div>
 <div id="instModal" class="modal hidden"><div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="instTitle"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 id="instTitle" style="margin:0">Install Trackrill</h2><button class="o" id="instClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="instBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="instGo">Install</button><button class="o" id="instLater">Not now</button></div></div></div>
 <div id="mgModal" class="modal hidden"><div class="card modal-box tall mg" role="dialog" aria-modal="true" aria-labelledby="mgTitle"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="mgTitle" style="margin:0">Move your dives to this device</h2><button class="o" id="mgClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="mgBody"></div><div class="row" style="margin-top:14px"><button class="b" id="mgOpen">Import backup</button><button class="o" id="mgDone">Close</button></div></div></div>
-<div id="moveModal" class="modal hidden"><div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="moveTitle"><h2 id="moveTitle" style="margin:0 0 8px">Add dives from another device?</h2><p id="moveTxt" style="margin:0"></p><div class="row" style="margin-top:14px"><button class="b hidden" id="moveGo">Add them</button><button class="o" id="moveNo">Cancel</button></div></div></div>
+<div id="moveModal" class="modal hidden"><div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="moveTitle"><h2 id="moveTitle" style="margin:0 0 8px">Add dives from another device?</h2><div id="moveTxt" style="margin:0"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="moveGo">Add them</button><button class="o" id="moveNo">Cancel</button></div></div></div>
 <div id="iosCard" class="banner hidden" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">Install Trackrill so your dives stay safe: Safari can clear a website’s data after 7 days without a visit. In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button class="o" id="iosClose" style="padding:4px 10px;flex:none" aria-label="Dismiss">✕</button></div>
-<div id="frcModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="frcTitle" style="max-width:480px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="frcTitle" style="margin:0;overflow-wrap:anywhere;min-width:0"></h2><button class="o" id="frcClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="frcBody"></div><div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o danger" id="frcDel">Remove friend</button></div></div></div>
+<div id="frcModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="frcTitle" style="max-width:480px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="frcTitle" style="margin:0;overflow-wrap:anywhere;min-width:0"></h2><button class="o" id="frcClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="frcMsg" class="msg" role="status" style="margin:0 0 6px"></div><div class="frow hidden" id="frcEdit" style="margin:0 0 10px"><label>Your name for them<input id="frcName" maxlength="24" autocomplete="off"></label><button class="b" id="frcSave">Save name</button></div><div id="frcBody"></div>
+<h3 class="bkh">Your history</h3><div class="frow" style="margin-bottom:8px"><label>Compare<select id="frcStat"></select></label></div><p id="frcSum" style="margin:0 0 8px"></p><div id="frcChart" class="hidden"><div class="chart" style="height:200px;margin-bottom:10px"><canvas id="cRival"></canvas></div></div><div id="frcHist"></div>
+<div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o" id="frcRen">Rename</button><button class="o" id="frcHide">Hide</button><button class="o danger" id="frcDel">Remove</button></div><p class="muted" style="margin:10px 0 0;font-size:13px"><b>Hide</b> keeps the card and your history, but leaves them out of rankings and day summaries. <b>Remove</b> deletes both from this device; an older backup still has them. Neither changes anything on Krillion.</p></div></div>
 <div id="bdgModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="bdgTitle" style="max-width:480px"><div id="bdgBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="bdgShare">Share</button><button class="o" id="bdgClose">Close</button></div></div></div>
 <div id="shareModal" class="modal hidden">
   <div class="card modal-box" role="dialog" aria-modal="true" aria-label="Share card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Share card</h2><button class="o" id="shareClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
@@ -343,6 +346,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     <div id="fr-rank">
       <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
       <p id="frEmpty" style="margin:0">Compare your overall stats with friends who use Trackrill. Send them your friend card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
+      <div id="rivSec" class="hidden"><h3 class="bkh">Rivals of the day</h3><p class="muted" style="margin:0 0 4px">Days won against each rival you were matched with, you first.</p><div id="rivList"></div></div>
       <h3 class="bkh">Your friend card</h3>
       <p class="muted" id="fcNone" style="margin:0">Add your first dive, and you can make a card.</p>
       <div id="fcForm"><p class="muted" style="margin:0 0 8px">It carries your name and overall numbers: dives, average, best dive, total depth and category averages. No days, questions or answers.</p>
@@ -354,12 +358,17 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <div id="frMsg" class="msg" role="status"></div>
     </div>
     <div id="fr-sum" class="hidden">
-      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Nothing here is saved.</p>
+      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. The pasted text and answers aren’t saved, only your result against your rival of the day.</p>
       <textarea id="fsPaste" aria-label="Friends leaderboard text" placeholder="Paste the whole leaderboard page here"></textarea>
       <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
       <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>
       <div id="fsOut" class="hidden" style="margin-top:14px">
         <div class="frow"><label style="flex:0 1 190px">Day<input type="date" id="fsDate"></label></div>
+        <h3 class="bkh" id="duTitle">Today’s rival</h3>
+        <div class="frow"><label>You are<select id="duMe"></select></label><label id="duRivL">Compare with<select id="duRiv"></select></label></div>
+        <div class="seg" id="duSeg" role="group" aria-label="Pick a rival by" style="margin:10px 0 0"></div>
+        <div id="duBody" style="margin-top:10px"></div><p class="muted" id="duSaved" style="margin:8px 0 0"></p><div id="duMsg" class="msg" role="status"></div>
+        <h3 class="bkh">Players</h3><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p>
         <h3 class="bkh">Remarks to include</h3><div id="fsRem"></div>
         <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div>
         <h3 class="bkh">Summary</h3><p class="muted" style="margin:0 0 6px">You can edit it before copying.</p><p class="muted" id="fsQ" style="margin:0 0 6px"></p>
@@ -367,6 +376,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <div class="row" style="margin-top:8px"><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status"></div>
       </div>
     </div>
+    <details id="frHid" class="hidden" style="margin-top:18px"><summary id="frHidN" style="cursor:pointer"></summary><p class="muted" style="margin:6px 0">They’re left out of rankings and day summaries. Their cards and your history are kept.</p><div id="frHidL"></div></details>
   </div>
 </section>
 
@@ -405,9 +415,10 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <button class="b" id="btnExport">Download backup file</button>
     </div>
     <p class="muted hidden" id="shareBkHint" style="margin:8px 0 0"><b>Send backup</b> lets you pick WhatsApp, Quick Share, Gmail or a chat with yourself.</p>
+    <label class="fsr"><input type="checkbox" id="bkFr"> <span>Include friends: their cards, your names for them, your history, daily rivals, hidden players and your own card name</span></label>
     <p class="muted" id="backupInfo" style="margin:8px 0 0"></p>
     <h3 class="bkh">Restore</h3>
-    <p class="muted" style="margin:0 0 8px">Adds the dives from a backup to what’s here. If a day is in both, the backup’s version is kept.</p>
+    <p class="muted" style="margin:0 0 8px">Adds the dives from a backup to what’s here. If a day is in both, the backup’s version is kept. Friends in the backup are joined with the ones here.</p>
     <div class="row">
       <label class="b" id="lblImport" style="cursor:pointer">Import backup<input type="file" id="fileImport" class="hidden" accept=".json,.txt,application/json,text/plain,application/octet-stream"></label>
     </div>
