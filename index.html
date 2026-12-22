@@ -34,12 +34,34 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes slideL{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes slideR{from{transform:translateX(100%)}to{transform:none}}
+@keyframes outL{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes outR{from{transform:none}to{transform:translateX(100%)}}
+@keyframes bpIn{0%{opacity:0;transform:translateY(24px) scale(.85)}60%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes bpOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes bpGlow{0%{box-shadow:0 0 0 0 rgba(69,200,240,.7)}100%{box-shadow:0 0 0 14px rgba(69,200,240,0)}}
+@keyframes nbBounce{0%{transform:scale(.5) rotate(-12deg)}55%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+html,body{overflow-x:clip}
+header{position:relative;z-index:3}
+section.vout,section.vout.hidden{display:block;position:fixed;z-index:2;pointer-events:none;margin:0}
+#bdgPop{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:41;display:flex;flex-direction:column-reverse;gap:8px;width:min(380px,calc(100% - 24px));pointer-events:none}
+#bdgPop .bp{position:relative;pointer-events:auto;display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;border-radius:14px;border:1px solid #45c8f0;background:linear-gradient(135deg,#17375a,#0b1a2b);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;text-align:left;font:inherit}
+#bdgPop .bp::after{content:'';position:absolute;inset:-1px;border-radius:14px;pointer-events:none}
+#bdgPop .bp .bpt{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#45c8f0}
+#bdgPop .bp b{display:block;font-size:15px}#bdgPop .bp .bps{display:block;font-size:12.5px;color:#b8c7d6}
+#bdgPop .bp.more{justify-content:center;font-weight:600;color:#bfe9f7}
 @media (prefers-reduced-motion:no-preference){
  .banner,.msg:not(:empty){animation:fadeUp .22s ease-out}
  .modal{animation:fadeIn .18s ease-out}.modal .modal-box{animation:popIn .22s ease-out}
  .modal.closing{animation:fadeIn .15s ease-in reverse forwards}.modal.closing .modal-box{animation:popIn .15s ease-in reverse forwards}
  .fading{animation:fadeIn .15s ease-in reverse forwards}
  .viewin{animation:fadeIn .16s ease-out}
+ .slidel{animation:slideL .32s cubic-bezier(.25,.8,.3,1)}.slider{animation:slideR .32s cubic-bezier(.25,.8,.3,1)}
+ .outl{animation:outL .32s cubic-bezier(.25,.8,.3,1) forwards}.outr{animation:outR .32s cubic-bezier(.25,.8,.3,1) forwards}
+ #bdgPop .bp{animation:bpIn .45s cubic-bezier(.3,1.4,.5,1) both}#bdgPop .bp .bsq{animation:nbBounce .6s ease-out .12s both}#bdgPop .bp::after{animation:bpGlow 1.4s ease-out .2s}
+ #bdgPop .bp.out{animation:bpOut .4s ease-in forwards}
+ .savednext{animation:fadeUp .25s ease-out}
  #curio ul.swap{animation:fadeUp .25s ease-out}
 }
 
@@ -108,6 +130,7 @@ table.pv td{overflow-wrap:anywhere}.catc{display:flex;flex-wrap:wrap;gap:4px;ali
 #curio ul{columns:2;column-gap:32px}#curio li{break-inside:avoid;margin-bottom:6px}
 @media (max-width:700px){
  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ #bdgPop{bottom:calc(132px + env(safe-area-inset-bottom))}
  #nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  #nav button{flex:1;font-size:14px;padding:10px 4px}
  body{padding-bottom:72px}
@@ -209,6 +232,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 </header>
 <main>
 <div id="dnTip" class="hidden" role="tooltip"></div>
+<div id="bdgPop" role="status" aria-live="polite"></div>
 <div id="toast" class="toast hidden" role="status"><span id="toastTxt"></span><button id="toastUndo">Undo</button></div>
 <div id="updBar" class="sheet hidden" role="status"><span style="flex:1;min-width:200px"><b>A Trackrill update is ready.</b> Reload to get it; your dives stay as they are.</span><span class="row" style="gap:6px"><button class="b" id="btnUpd">Reload now</button><button class="o" id="btnUpdLater">Later</button></span></div>
 <div id="demoBar" class="banner hidden"><span style="flex:1;min-width:200px"><b>Example dashboard.</b> These 30 dives are made up, to show what Trackrill builds from your own. Nothing here is saved.</span><button class="b" id="demoClose" style="padding:4px 10px">Close example</button></div>
@@ -288,7 +312,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     <div class="muted" id="addHelp" style="margin-top:0"></div>
     <textarea id="paste" placeholder="Paste the Krillion results page here..."></textarea>
     <div class="row" style="margin-top:10px"><button class="b hidden" id="btnClip">Paste from clipboard</button><button class="o" id="btnParse">Read pasted text</button><button class="o" id="btnClear">Clear</button></div>
-    <div id="parseMsg" class="msg"></div><div id="newBadges" class="hidden" role="status"></div>
+    <div id="parseMsg" class="msg"></div><div id="newBadges" class="hidden" role="status"></div><div id="savedNext" class="row hidden" style="margin-top:10px"><button class="b" id="goDash">Back to dashboard</button><button class="o" id="goSavedDay">Open the saved day</button></div>
     <div id="pasteHelp"></div>
     <div id="preview"></div>
   </div>
