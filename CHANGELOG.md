@@ -15,6 +15,12 @@ Look back: ways to browse everything you've logged.
 - **Tutorial.** Four practice dives instead of one.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
 
+## 1.6.4 (22 December 2026)
+
+- **Badge pop-ups.** New badges pop up at the bottom of the screen after you save, one after another half a second apart, each new one above the last. They fade after a few seconds; hovering keeps them on screen, and tapping one opens your badges. More than four at once end with a "+N more" line.
+- **Back to the dashboard after saving.** Saving your newest dive slides straight to the dashboard (Undo is still there). After saving an older day or several days at once, you stay on Add day with **Back to dashboard** and **Open the saved day** buttons.
+- **Sliding pages.** Switching tabs slides the pages: the one you leave moves out to one side while the new one comes in from the other, following the order of the tabs. Pages without a tab (a day, the badges page) slide in from the right. Off when your device asks for less motion.
+
 ## 1.6.3 (22 December 2026)
 
 - **Two windows at once.** With Trackrill open in two tabs or windows, a dive saved in one shows up in the other and is no longer lost when you save there. Undo takes back only its own change.
