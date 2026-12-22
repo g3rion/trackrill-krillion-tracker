@@ -2,7 +2,8 @@
 // The cache name changes with every build, so old files never stick around.
 const CACHE='trackrill-c71cb0edac07';
 const FILES=["./", "index.html", "app.js", "chart.umd.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "shortcut-add-96.png", "shortcut-add-192.png", "shortcut-cal-96.png", "shortcut-cal-192.png"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
+// fresh copies, so a new version never mixes with files the browser still remembers from the old one
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('trackrill-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()});
 // answers come only from this app's own cache, never from another cache on the same address
