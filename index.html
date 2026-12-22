@@ -191,6 +191,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .tg{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);cursor:pointer}.tg.on{background:var(--chip);border-color:var(--acc);color:var(--ink)}
 .tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
 #trOut{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;gap:8px}#trOut.hidden{display:none}#trOut .t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--sub)}#trOut .t span{white-space:nowrap}#trOut button{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
+#frBody,#frList,#duOut,#frcOut,#exBody,#bdOut,#rcBody,#mrBody,#histBody,#catBody{display:flow-root}
 #trendTools{gap:8px;margin-bottom:8px}#trLines{gap:6px}#trZoom button{padding:4px 10px}
 #cTrend{cursor:crosshair}
 .hsel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hsel h2{margin:0}.hsel select{font-size:13px;padding:4px 6px;max-width:100%}
@@ -250,7 +251,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <div id="moveModal" class="modal hidden"><div class="card modal-box wnb" role="dialog" aria-modal="true" aria-labelledby="moveTitle"><h2 id="moveTitle" style="margin:0 0 8px">Add dives from another device?</h2><div id="moveTxt" style="overflow:auto;min-height:0;overflow-wrap:anywhere"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="moveGo">Add them</button><button class="o" id="moveNo">Cancel</button></div></div></div>
 <div id="iosCard" class="banner hidden" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">Install Trackrill so your dives stay safe: Safari can clear a website’s data after 7 days without a visit. In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button class="o" id="iosClose" style="padding:4px 10px;flex:none" aria-label="Dismiss">✕</button></div>
 <div id="frcModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="frcTitle" style="max-width:480px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="frcTitle" style="margin:0;overflow-wrap:anywhere;min-width:0"></h2><button class="o" id="frcClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="frcMsg" class="msg" role="status" style="margin:0 0 6px"></div><div class="frow hidden" id="frcEdit" style="margin:0 0 10px"><label>Your name for them<input id="frcName" maxlength="24" autocomplete="off"></label><button class="b" id="frcSave">Save name</button></div><div id="frcBody"></div>
-<h3 class="bkh">Your history</h3><div class="frow" style="margin-bottom:8px"><label>Compare<select id="frcStat"></select></label></div><p id="frcSum" style="margin:0 0 8px"></p><div id="frcChart" class="hidden"><div class="chart" style="height:200px;margin-bottom:10px"><canvas id="cRival"></canvas></div></div><div id="frcHist"></div>
+<h3 class="bkh">Your history</h3><div class="frow" style="margin-bottom:8px"><label>Compare<select id="frcStat"></select></label></div><div id="frcOut"><p id="frcSum" style="margin:0 0 8px"></p><div id="frcChart" class="hidden"><div class="chart" style="height:200px;margin-bottom:10px"><canvas id="cRival"></canvas></div></div><div id="frcHist"></div></div>
 <div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o" id="frcRen">Rename</button><button class="o" id="frcHide">Hide</button><button class="o danger" id="frcDel">Remove</button></div><p class="muted" style="margin:10px 0 0;font-size:13px"><b>Hide</b> keeps the card and your history, but leaves them out of rankings and day summaries. <b>Remove</b> deletes both from this device; an older backup still has them. Neither changes anything on Krillion.</p></div></div>
 <div id="bdgModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="bdgTitle" style="max-width:480px"><div id="bdgBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="bdgShare">Share</button><button class="o" id="bdgClose">Close</button></div></div></div>
 <div id="shareModal" class="modal hidden">
@@ -284,8 +285,8 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
   <div class="card" id="gTrend" style="margin-top:16px"><div class="hsel" style="flex-wrap:nowrap;align-items:flex-start"><h2>Daily score<span id="trendSub"></span></h2><button class="o hidden" id="trOpt" aria-expanded="false" aria-controls="trendTools" style="padding:4px 10px;font-size:13px;flex:none">Options</button></div><div class="row hidden" id="trendTools"><div class="row" id="trLines"></div><div class="seg" id="trZoom"></div></div><p class="muted hidden" id="trInfo" style="margin:0 0 8px"></p><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas><div id="trOut" class="hidden"></div></div></div><div class="glock"></div></div>
   <div class="grid two" style="margin-top:16px">
     <div class="card" id="gRecap"><div class="hsel"><h2>Recap</h2><div class="seg" id="rcSeg"><button data-r="w">Last week</button><button data-r="m">Month</button></div></div>
-      <div id="rcWeek"><p class="muted" id="recapTitle" style="margin:0 0 6px"></p><div id="recap"></div></div>
-      <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:13px">Share</button></div></div><div id="mrBody"></div></div></div>
+      <div id="rcBody"><div id="rcWeek"><p class="muted" id="recapTitle" style="margin:0 0 6px"></p><div id="recap"></div></div>
+      <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:13px">Share</button></div></div><div id="mrBody"></div></div></div></div>
     <div class="card" id="gRec"><h2>Personal records</h2><div class="gbody" id="records"></div><div class="glock"></div></div>
   </div>
   <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
@@ -349,7 +350,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <section id="v-explore" class="hidden">
   <div class="card">
     <div class="seg" id="exSeg"></div>
-    <p class="muted hidden" id="exEmpty" style="margin:0">Your questions show up here once you’ve added a dive with its answers.</p>
+    <div id="exBody"><p class="muted hidden" id="exEmpty" style="margin:0">Your questions show up here once you’ve added a dive with its answers.</p>
     <div id="ex-q">
       <div class="xf"><label class="wide">Search<input id="xSearch" placeholder="Question or answer" autocomplete="off"></label>
         <label>Category<select id="xCat"><option value="">All</option></select></label><label>Tier<select id="xTier"><option value="">All</option></select></label>
@@ -358,7 +359,8 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <p class="muted" id="xCount" style="margin:0 0 6px"></p><div id="xList"></div>
     </div>
     <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
-      <div class="xf"><label>Show<select id="rgA"></select></label><label>Compare with<select id="rgB"></select></label></div>
+      <p class="muted" style="margin:0 0 8px">Pick a period and see how it differs from another: scores, catches and categories.</p>
+      <div class="xf"><label>Period<select id="rgA"></select></label><label>Compare with<select id="rgB"></select></label></div>
       <div class="xf hidden" id="rgDates"><label>From<input type="date" id="rgFrom"></label><label>To<input type="date" id="rgTo"></label></div>
       <p class="err" id="rgMsg" style="margin:0"></p>
       <div id="rgOut"><p class="muted" id="rgSpan" style="margin:0 0 8px"></p><div class="tscroll" id="rgTable"></div><p class="muted" id="rgNote" style="margin:8px 0 0"></p>
@@ -370,7 +372,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <div class="xf"><label>Measure<select id="bdM"></select></label><label>Split by<select id="bdS"></select></label><label>Category<select id="bdCat"></select></label><label>Answers<select id="bdPl"></select></label><label>Dives<select id="bdPer"></select></label></div>
       <div id="bdOut"></div>
     </div></div>
-    <div id="ex-reused" class="hidden"><div class="hsel" id="ruTop"><span class="muted" id="ruCount"></span><select id="ruSort" aria-label="Order"><option value="n">Most used first</option><option value="new">Latest first</option><option value="hi">Best average first</option></select></div><div id="ruList"></div></div>
+    <div id="ex-reused" class="hidden"><div class="hsel" id="ruTop"><span class="muted" id="ruCount"></span><select id="ruSort" aria-label="Order"><option value="n">Most used first</option><option value="new">Latest first</option><option value="hi">Best average first</option></select></div><div id="ruList"></div></div></div>
   </div>
 </section>
 
@@ -384,7 +386,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <section id="v-friends" class="hidden">
   <div class="card">
     <div class="seg" id="frSeg"><button data-f="rank">Rankings</button><button data-f="sum">Day summary</button></div>
-    <div id="fr-rank">
+    <div id="frBody"><div id="fr-rank">
       <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
       <p id="frEmpty" style="margin:0">Compare your overall stats with friends who use Trackrill. Send them your friend card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
       <div id="rivSec" class="hidden"><h3 class="bkh">Rivals of the day</h3><p class="muted" style="margin:0 0 4px">Days won against each rival you were matched with, you first.</p><div class="muted" id="rivQ" style="margin:0 0 6px"></div><div id="rivList"></div></div>
@@ -408,7 +410,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <h3 class="bkh" id="duTitle">Today’s rival</h3>
         <div class="frow"><label>You are<select id="duMe"></select></label><label id="duRivL">Compare with<select id="duRiv"></select></label></div>
         <div class="seg" id="duSeg" role="group" aria-label="Pick a rival by" style="margin:10px 0 0"></div>
-        <div id="duBody" style="margin-top:10px"></div><p class="muted" id="duSaved" style="margin:8px 0 0"></p><div id="duMsg" class="msg" role="status"></div>
+        <div id="duOut"><div id="duBody" style="margin-top:10px"></div><p class="muted" id="duSaved" style="margin:8px 0 0"></p></div><div id="duMsg" class="msg" role="status"></div>
         <h3 class="bkh">Players</h3><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p>
         <h3 class="bkh">Remarks to include</h3><div id="fsRem"></div>
         <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div>
@@ -416,7 +418,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <textarea id="fsText" aria-label="Summary text" spellcheck="false"></textarea>
         <div class="row" style="margin-top:8px"><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status"></div>
       </div>
-    </div>
+    </div></div>
     <details id="frHid" class="hidden" style="margin-top:18px"><summary id="frHidN" style="cursor:pointer"></summary><p class="muted" style="margin:6px 0">They’re left out of rankings and day summaries. Their cards and your history are kept.</p><div id="frHidL"></div></details>
   </div>
 </section>
@@ -427,7 +429,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <h2 style="margin:0">History</h2>
       <div class="seg" id="histSeg"><button data-hm="list" class="on" aria-pressed="true">List</button><button data-hm="cal" aria-pressed="false">Calendar</button></div>
     </div>
-    <div id="histCalWrap" class="hidden">
+    <div id="histBody"><div id="histCalWrap" class="hidden">
       <div class="row" style="justify-content:center;margin-bottom:10px"><button class="o" id="calPrev" style="padding:4px 10px" aria-label="Previous month">←</button><b id="calTitle" style="min-width:140px;text-align:center"></b><button class="o" id="calNext" style="padding:4px 10px" aria-label="Next month">→</button></div>
       <div id="calGrid"></div>
     </div>
@@ -442,7 +444,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <span class="muted" id="fCount"></span>
     </div>
     <div id="histList"></div>
-    </div>
+    </div></div>
   </div>
 </section>
 
