@@ -179,7 +179,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 #frSeg{margin-bottom:14px}.frow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.frow.hidden{display:none}.frow label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);flex:1 1 200px;min-width:0}.frow input,.frow select{width:100%;min-width:0;font-size:15px;color:var(--ink)}
 .frr{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 6px;align-items:baseline}.frr.me{background:var(--chip);cursor:default;border-radius:8px}
 .frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
-.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:28px}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
+.q{font:inherit;font-size:13px;line-height:1;font-weight:600;color:var(--acc);background:none;border:1px solid var(--acc);border-radius:50%;width:24px;height:24px;padding:0;cursor:pointer;vertical-align:middle;position:relative}.q::after{content:"";position:absolute;inset:-9px}.qbox{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font-size:14px}.qbox ul{margin:6px 0;padding-left:18px}.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:28px}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
 .fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
 </style>
 </head>
@@ -346,7 +346,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
     <div id="fr-rank">
       <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
       <p id="frEmpty" style="margin:0">Compare your overall stats with friends who use Trackrill. Send them your friend card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
-      <div id="rivSec" class="hidden"><h3 class="bkh">Rivals of the day</h3><p class="muted" style="margin:0 0 4px">Days won against each rival you were matched with, you first.</p><div id="rivList"></div></div>
+      <div id="rivSec" class="hidden"><h3 class="bkh">Rivals of the day</h3><p class="muted" style="margin:0 0 4px">Days won against each rival you were matched with, you first.</p><div class="muted" id="rivQ" style="margin:0 0 6px"></div><div id="rivList"></div></div>
       <h3 class="bkh">Your friend card</h3>
       <p class="muted" id="fcNone" style="margin:0">Add your first dive, and you can make a card.</p>
       <div id="fcForm"><p class="muted" style="margin:0 0 8px">It carries your name and overall numbers: dives, average, best dive, total depth and category averages. No days, questions or answers.</p>
