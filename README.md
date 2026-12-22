@@ -20,21 +20,22 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **Dashboard:** days played, streak, average, best score, last 7 days, and how much better than other players you usually do.
 - **Latest dive:** your score with its bearing (Plankton to One in a krillion), best catches, and how the day compares to your usual.
 - **Your catch:** how often each answer tier came up (Miss, Plankton, Schooler, Rare, Deep cut, One in a krillion).
-- **Daily score trend** with a 7-day average and the bearing bands behind it.
-- **Last week:** a recap of the previous Monday to Sunday with your average, best dive, best catch, and strongest and toughest category.
+- **Daily score trend** with a 7-day average, an optional 30-dive average and the bearing bands behind it. Drag across it to zoom.
+- **Recap:** the previous Monday to Sunday, or any month, with your average, best dive, best catch, and strongest and toughest category.
 - **Personal records:** best dive, most Deep cuts in one dive, longest run of 300+ scores, best week and more.
 - **Share card:** an image of any dive (score, bearing and the tier of each round) to post in a chat. It shows no questions or answers, so it doesn't spoil the day.
-- **Skill web and categories:** average points per answer in Geography, Brands & tech, Entertainment, Sports, Food & drink, Nature & science, People & society, and Everyday & general, with your last 30 days drawn over your all-time shape. Tap a category to see its answers.
+- **Skill web and categories:** average points per answer in Geography, Brands & tech, Entertainment, Sports, Food & drink, Nature & science, People & society, and Everyday & general, with your last 30 days drawn over your all-time shape. Tap a category to open its own page.
 - **Question types:** where you score and where you struggle, including sub-topics and question formats.
 - **Questions that got away:** rounds that scored 0, split into "nothing typed" and "typed but not accepted".
-- **Month vs month** and **average by weekday**.
+- **Month vs month** (any two months) and **average by weekday**.
 - **Fun stats** that rotate: total depth with landmarks you've passed (Eiffel Tower, Mount Everest, the Mariana Trench and beyond), reused answers, most improved category and more.
+- **Explore:** browse every question by category with search and filters, compare any two periods, build your own stat, and see every answer you've reused.
 - **History** as a list (with search and filters) or a calendar, with a full view of any day. Edit or delete a day (with Undo), and add a short note to it.
 - Stats unlock as you add more days, so nothing shows up before there's enough data to mean something.
 
 ## The app
 
-- **New here?** The empty dashboard offers a short tutorial (with a practice dive that isn't saved) and an example dashboard with made-up dives.
+- **New here?** The empty dashboard offers a short tutorial (with practice dives that aren't saved) and an example dashboard with made-up dives.
 - **Install it:** Chrome, Edge and Samsung Internet show an **Install app** button. Firefox for Android: menu, then **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. After your first save, Trackrill shows the steps for your browser.
 - **Works offline** after the first visit.
 - **Light and dark themes** (in Settings), and a layout that works on phones.

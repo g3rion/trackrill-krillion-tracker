@@ -59,11 +59,8 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.6.5';
-const CHANGELOG=[['1.6.5','22 Dec 2026','Switching tabs on a wide window: the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing; tabs, buttons, links and badge rows fade into their hover colour and back instead of switching at once, and the selected tab fades in too; fun facts and other sentences show dates instead of dive numbers (hover, or press and hold on a phone, to see the dive number), with lighter underlines; the date box over a dive number fades in and out'],
- ['1.6.4','22 Dec 2026','New badges pop up at the bottom after you save, one after another, and fade after a few seconds (hover to keep them, tap to open your badges); saving your newest dive slides straight to the dashboard; after saving older or several days, Back to dashboard and Open the saved day buttons; switching tabs slides the pages: the one you leave moves out as the new one comes in, following the order of the tabs (off when your device asks for less motion)'],
- ['1.6.3','22 Dec 2026','Trackrill open in two windows at once: a dive saved in one is no longer lost when you save in the other; when a paste or a backup clashes with a day you already saved, Trackrill shows both copies and lets you choose, and the saved one stays unless you say otherwise; backups include your goals and which dashboard cards you keep open; What’s new also lists the versions you skipped; dive numbers on the dashboard and the badges page show their date; shorter dashboard on phones: the lower cards are folded, and a tap on the title or the arrow opens them; Delete all data also deletes your goals; Download image works even if you press it right after opening or flipping a card'],
- ['1.6.2','21 Dec 2026','Share cards have two sides: a spoiler-free front and a side with the questions, answers and points (tap the card or use the switch to flip it); the badge card’s answers side shows the dive that earned the badge; sharing the spoiler-free side can add a link to the answers: it opens a spoiler-free card first and shows the answers only when tapped, and never changes the opener’s own dives; depth landmarks say what is being compared: “Your total depth just passed the height of Mount Everest (8,849 m)”; landmark figures checked again: corrected the Challenger Deep, the ISS, the Po, the Loire, the Fraser, the Limpopo, the Orinoco, the Amu Darya, the Zambezi, the Paraguay River and the Mediterranean; the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris are replaced by the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon; hovering a dive number in the calendar now shows its date'],['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
+const APP_VERSION='1.7.0';
+const CHANGELOG=[['1.7.0','22 Dec 2026','New Explore tab: browse every question you’ve had by category, with search and filters; Compare periods: your last 7, 30 or 90 dives, all time or any two dates, next to another period, including how your scores spread across the bearings; Stat builder: pick what to measure, how to split it and which answers to count; Reused answers: the full list, with the questions each one answered; 20 new secret badges to find; Every secret badge has its own icon, shown once you earn it; Badges and their levels are counted separately; Category pages: tap a category in the skill web or the table; Month recap: switch the Recap card from last week to a month, and share it as an image, with your best catches on the other side; Month vs month: compare any two months; Daily score chart: drag across it to zoom in, with Zoom out and Show all buttons on the chart, and pick the lines under Options, including a 30-dive average; Tutorial: four practice dives instead of one; Switching inside a page, like the parts of Explore, last week and month, or list and calendar, stretches the card and fades the old content into the new'],['1.6.5','22 Dec 2026','Switching tabs on a wide window: the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing; tabs, buttons, links and badge rows fade into their hover colour and back instead of switching at once, and the selected tab fades in too; fun facts and other sentences show dates instead of dive numbers (hover, or press and hold on a phone, to see the dive number), with lighter underlines; the date box over a dive number fades in and out'],['1.6.4','22 Dec 2026','New badges pop up at the bottom after you save, one after another, and fade after a few seconds (hover to keep them, tap to open your badges); saving your newest dive slides straight to the dashboard; after saving older or several days, Back to dashboard and Open the saved day buttons; switching tabs slides the pages: the one you leave moves out as the new one comes in, following the order of the tabs (off when your device asks for less motion)'],['1.6.3','22 Dec 2026','Trackrill open in two windows at once: a dive saved in one is no longer lost when you save in the other; when a paste or a backup clashes with a day you already saved, Trackrill shows both copies and lets you choose, and the saved one stays unless you say otherwise; backups include your goals and which dashboard cards you keep open; What’s new also lists the versions you skipped; dive numbers on the dashboard and the badges page show their date; shorter dashboard on phones: the lower cards are folded, and a tap on the title or the arrow opens them; Delete all data also deletes your goals; Download image works even if you press it right after opening or flipping a card'],['1.6.2','21 Dec 2026','Share cards have two sides: a spoiler-free front and a side with the questions, answers and points (tap the card or use the switch to flip it); the badge card’s answers side shows the dive that earned the badge; sharing the spoiler-free side can add a link to the answers: it opens a spoiler-free card first and shows the answers only when tapped, and never changes the opener’s own dives; depth landmarks say what is being compared: “Your total depth just passed the height of Mount Everest (8,849 m)”; landmark figures checked again: corrected the Challenger Deep, the ISS, the Po, the Loire, the Fraser, the Limpopo, the Orinoco, the Amu Darya, the Zambezi, the Paraguay River and the Mediterranean; the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris are replaced by the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon; hovering a dive number in the calendar now shows its date'],['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
  ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
  ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
  ['1.0.0','6 Dec 2026','First version: paste the day’s results (or just the score), dashboard with score trend, skill web, tiers, categories and fun stats, history with search, backup and CSV export']];
@@ -91,7 +88,21 @@ function sorted(){return [...store.days].sort((a,b)=>a.day-b.day)}
 const REDUCED=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 // hide an element after a short fade (instant when reduced motion is on)
 function fadeHide(el,cls){if(!el||el.classList.contains('hidden'))return;if(REDUCED()){el.classList.add('hidden');return}
-  const k=cls||'fading';el.classList.add(k);setTimeout(()=>{el.classList.remove(k);el.classList.add('hidden')},150)}
+  const k=cls||'fading';el.classList.add(k);setTimeout(()=>{if(!el.classList.contains(k))return;el.classList.remove(k);el.classList.add('hidden')},150)}
+// swaps what a box shows: the old content fades out, the box stretches or shrinks to the new height while the new content fades in.
+// change() draws the new content from the current state, so a second click during a swap just carries on from where the box is
+function morph(box,change){const old=box._mo;
+  if(REDUCED()||!box.animate||!box.offsetParent){if(old)old.end();change();return}
+  const h0=box.getBoundingClientRect().height,o0=+getComputedStyle(box).opacity;if(old)old.end();
+  const out=box.animate([{opacity:o0},{opacity:0}],{duration:110,easing:'ease-out',fill:'forwards'}),A=[out];let tm=0;
+  const me=box._mo={end(){clearTimeout(tm);A.forEach(a=>a.cancel());box.style.overflow=box.style.pointerEvents='';box._mo=null}};
+  box.style.pointerEvents='none';
+  tm=setTimeout(()=>{change();if(box._mo!==me)return;box.style.pointerEvents='';if(!box.offsetParent){me.end();return}
+    const h1=box.getBoundingClientRect().height,ms=Math.abs(h1-h0)<2?0:260;box.style.overflow='clip';
+    if(ms)A.push(box.animate([{height:h0+'px'},{height:h1+'px'}],{duration:ms,easing:'cubic-bezier(.3,.7,.2,1)'}));
+    const fin=box.animate([{opacity:0},{opacity:1}],{duration:220,delay:ms?60:0,easing:'ease-out',fill:'backwards'});A.push(fin);out.cancel();
+    tm=setTimeout(()=>{if(box._mo===me)me.end()},300)},110)}
+const segOn=b=>b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
 function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function alertMsg(id,t,bad){const el=$(id);el.textContent=t;el.className='msg '+(bad?'err':'ok');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 
@@ -179,25 +190,6 @@ function renderCal(days){
     if(d){const b=bearing(d.total);h+=`<div class="c has" tabindex="0" role="button" data-open="${n}" aria-label="Day #${n}, ${d.total} points" style="border-color:${TC[b.t]};background:${TC[b.t]}1f" title="Day #${n} · ${d.total} · ${b.n}"><div>${i} <span class="muted dn" data-dn="${n}">#${n}</span></div><b style="color:${TC[b.t]}">${d.total}</b></div>`}
     else h+=`<div class="c off"><div>${i}${n>=1?` <span class="muted dn" data-dn="${n}">#${n}</span>`:''}</div></div>`}
   $('calGrid').innerHTML=`<div class="cal">${h}</div><p class="muted" style="margin:8px 0 0;font-size:12px">${BEAR.map(b=>`${tierDot(b.t)}${b.n} ${b.lo}${b.hi<700?'–'+b.hi:'+'}`).join(' &nbsp; ')}</p>`}
-function renderMonth(days){
-  const MIN=5, by=new Map(); days.forEach(d=>{const k=ymOf(d.day);if(!by.has(k))by.set(k,[]);by.get(k).push(d)});
-  const ks=[...by.keys()].sort((a,b)=>b-a).filter(k=>by.get(k).length>=MIN);
-  let A=null,B=null; for(const k of ks){if(by.has(k-1)&&by.get(k-1).length>=MIN){A=k;B=k-1;break}}
-  const el=$('gMonth'); const name=k=>MONTHS[k%12];
-  if(A==null){$('monthTitle').textContent='Month vs month';el.querySelector('.gbody').classList.add('hidden');
-    const cur=by.get(ymOf(days.at(-1).day))||[];el.querySelector('.glock').innerHTML=`<div class="lock"><b>Needs two months in a row with ${MIN}+ days each</b><br>This month has ${cur.length} so far.<div class="bar"><i style="width:${Math.min(100,r0(cur.length/MIN*100))}%"></i></div></div>`;return}
-  el.querySelector('.gbody').classList.remove('hidden');el.querySelector('.glock').innerHTML='';
-  $('monthTitle').textContent=`${name(A)} vs ${name(B)}`+(A!==ymOf(days.at(-1).day)?' (latest months with 5+ days)':'');
-  const S=list=>{const tt=list.map(d=>d.total),R=allRounds(list.filter(d=>d.rounds&&d.rounds.length===7));
-    const cats=CATS.map(c=>{const a=R.filter(r=>r.cat===c);return {c,n:a.length,avg:mean(a.map(r=>r.p))}}).filter(x=>x.n>=4).sort((a,b)=>b.avg-a.avg);
-    return {n:list.length,avg:mean(tt),best:Math.max(...tt),dc:R.length?R.filter(r=>r.p>=85).length/R.length*100:null,miss:R.length?R.filter(r=>r.p===0).length/R.length*100:null,top:cats[0],low:cats.length>1?cats.at(-1):null}};
-  const a=S(by.get(A)),b=S(by.get(B));
-  const d=(x,y,inv)=>x==null||y==null?'':(()=>{const v=r0(x-y);return v===0?'<span class="muted">same</span>':`<b style="color:${(v>0)!==!!inv?'var(--good)':'var(--bad)'}">${v>0?'+':''}${v}</b>`})();
-  const pct=x=>x==null?'–':r0(x)+'%';
-  const rows=[['Days logged',b.n,a.n,''],['Average',r0(b.avg),r0(a.avg),d(a.avg,b.avg)],['Best day',b.best,a.best,d(a.best,b.best)],
-    ['Deep cuts or better',pct(b.dc),pct(a.dc),d(a.dc,b.dc)],['Misses',pct(b.miss),pct(a.miss),d(a.miss,b.miss,true)],
-    ['Best category',b.top?esc(b.top.c):'–',a.top?esc(a.top.c):'–',''],['Weakest category',b.low?esc(b.low.c):'–',a.low?esc(a.low.c):'–','']];
-  $('monthBody').innerHTML=`<table class="mt"><tr><th></th><th class="n">${name(B).slice(0,3)}</th><th class="n">${name(A).slice(0,3)}</th><th class="n">Change</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</table>`}
 // fade the right edge of a table that scrolls sideways, until it's scrolled to the end
 function tableHints(){document.querySelectorAll('.tscroll').forEach(el=>{const f=()=>el.classList.toggle('more',el.scrollWidth-el.clientWidth-el.scrollLeft>4);if(!el.dataset.hint){el.dataset.hint='1';el.addEventListener('scroll',f,{passive:true})}f()})}
 addEventListener('resize',()=>tableHints());
@@ -267,19 +259,9 @@ function renderDash(){
   if(gate('gDist',F,GATE.dist,'Your catch')) chart('cDist',{type:'bar',data:{labels:tiers.map(t=>t===100?['One in a','krillion','100 pts']:[TIER[t],t+' pts']),datasets:[{data:tiers.map(t=>R.filter(r=>r.p===t).length),backgroundColor:tiers.map(t=>TC[t]),borderRadius:4,maxBarThickness:40}]},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`${TIER[tiers[it[0].dataIndex]]} (${tiers[it[0].dataIndex]} pts)`,label:c=>`${c.raw} answer${c.raw===1?'':'s'} · ${pctTxt(c.raw/R.length*100)} of all`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,callback:function(v,i){return this.chart.width<480?String(tiers[i]):this.chart.data.labels[i]}},grid:{display:false}},y:{ticks:{color:sub,precision:0},grid:{color:grid}}}}}); else kill('cDist');
 
-  // trend
-  $('trendSub').textContent=N>=GATE.avg7?' and 7-day average':'';
-  if(gate('gTrend',N,GATE.trend,'The score trend')){
-    const roll=tot.map((_,i)=>r0(mean(tot.slice(Math.max(0,i-6),i+1))));
-    const ds=[{label:'Daily score',data:tot,borderColor:acc,backgroundColor:acc,borderWidth:1.5,pointRadius:N>60?1.5:2.5,tension:0}];
-    if(N>=GATE.avg7) ds.push({label:'7-day average',data:roll,borderColor:acc2,borderWidth:2.5,pointRadius:0,borderDash:[6,4],tension:.3});
-    const bands={id:'bands',beforeDatasetsDraw(c){const {ctx,chartArea:a,scales:{y}}=c;ctx.save();BEAR.forEach(b=>{const y1=y.getPixelForValue(Math.min(b.hi+1,700)),y0=y.getPixelForValue(b.lo);ctx.fillStyle=TC[b.t]+'14';ctx.fillRect(a.left,y1,a.right-a.left,y0-y1);ctx.fillStyle=TC[b.t];ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(b.n==='One in a krillion'?'1 in a krillion':b.n,a.right+6,(y0+Math.max(y1,a.top))/2);ctx.globalAlpha=1});ctx.restore()}};
-    chart('cTrend',{type:'line',plugins:[bands],data:{labels:days.map(d=>'#'+d.day),datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      layout:{padding:{right:92}},plugins:{legend:{display:ds.length>1,labels:{color:sub}},tooltip:{callbacks:{title:it=>{const d=days[it[0].dataIndex];return `Day #${d.day} · ${fmtDate(d.day)}`},afterTitle:it=>bearing(it[0].chart.data.datasets[0].data[it[0].dataIndex]).n}}},
-      scales:{x:{ticks:{color:sub,maxTicksLimit:14},grid:{display:false}},y:{min:0,max:700,ticks:{color:sub,stepSize:100},grid:{color:grid}}}}});
-  } else kill('cTrend');
+  renderTrend(days);
 
-  renderRecap(days); renderRecords(days,full); renderBadges(days); renderGoals(days); renderDepth(days);
+  renderRecap(days); renderMonthRecap(days); renderRecords(days,full); renderBadges(days); renderGoals(days); renderDepth(days);
 
   // categories
   const byCat=CATS.map(c=>stat(c,R.filter(r=>r.cat===c)));
@@ -293,17 +275,17 @@ function renderDash(){
     const rmax=TICKS.find(v=>v>=top)||100;
     chart('cRadar',{type:'radar',data:{labels:byCat.map(lab),datasets:ds},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
-        onClick:(e,els)=>{if(!els.length)return;const c=CATS[els[0].index];$('fCat').value=c;histMax=HIST_STEP;showView('hist');setHistMode('list')},
+        onClick:(e,els)=>{if(els.length)openCat(CATS[els[0].index])},
         onHover:(e,els)=>{e.native&&e.native.target&&(e.native.target.style.cursor=els.length?'pointer':'default')},
         plugins:{legend:{display:show30,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>byCat[it[0].dataIndex].c,
-          label:c=>{const x=(c.datasetIndex?by30:byCat)[c.dataIndex];return `${c.dataset.label}: ${c.raw} avg · ${x.n} answers`},footer:()=>`${Tap} to see these answers`}}},
+          label:c=>{const x=(c.datasetIndex?by30:byCat)[c.dataIndex];return `${c.dataset.label}: ${c.raw} avg · ${x.n} answers`},footer:()=>`${Tap} to open its page`}}},
         scales:{r:{min:0,max:rmax,afterBuildTicks:s=>{s.ticks=TICKS.filter(v=>v<=rmax).map(v=>({value:v}))},
           ticks:{display:true,backdropColor:'transparent',color:sub,font:{size:10},callback:v=>`${v} ${TIER[v]||''}`},grid:{color:grid},angleLines:{color:grid},pointLabels:{color:sub,font:{size:NARROW?11:12}}}}}});
   } else kill('cRadar');
   if(gate('gCat',F,GATE.cat,'The category table'))
     $('catTable').innerHTML=`<table><tr><th>Category</th><th class="n">Answers</th><th class="n">Avg</th><th class="n">85+</th><th class="n">10 or less</th><th class="n">Miss</th></tr>`+
-      [...byCat].sort((a,b)=>(b.n>=MINC)-(a.n>=MINC)||b.avg-a.avg).map(x=>x.n>=MINC?`<tr><td>${esc(x.c)}</td><td class="n">${x.n}</td><td class="n">${r0(x.avg)}</td><td class="n">${pc(x.hi,x.n)}</td><td class="n">${pc(x.lo,x.n)}</td><td class="n">${x.z}</td></tr>`
-        :`<tr class="muted"><td>${esc(x.c)}</td><td class="n">${x.n}</td><td class="n" colspan="4">needs ${MINC-x.n} more question${MINC-x.n>1?'s':''}</td></tr>`).join('')+`</table>`;
+      [...byCat].sort((a,b)=>(b.n>=MINC)-(a.n>=MINC)||b.avg-a.avg).map(x=>x.n>=MINC?`<tr><td><button class="lnk" data-cat="${esc(x.c)}">${esc(x.c)}</button></td><td class="n">${x.n}</td><td class="n">${r0(x.avg)}</td><td class="n">${pc(x.hi,x.n)}</td><td class="n">${pc(x.lo,x.n)}</td><td class="n">${x.z}</td></tr>`
+        :`<tr class="muted"><td>${x.n?`<button class="lnk" data-cat="${esc(x.c)}">${esc(x.c)}</button>`:esc(x.c)}</td><td class="n">${x.n}</td><td class="n" colspan="4">needs ${MINC-x.n} more question${MINC-x.n>1?'s':''}</td></tr>`).join('')+`</table>`;
 
   // question types
   const minSub=Math.max(5,Math.ceil(R.length*0.03));
@@ -464,8 +446,8 @@ function renderDash(){
   add('fmtmonth','q',mR.length>=21,null,()=>{const fm=[['questions with an example (“like X”)',r=>/\(like |like the |like an? /i.test(r.q)],['letter and word rules',r=>LETTER.test(r.q)],['questions with a number threshold',r=>/\d/.test(r.q)]]
       .map(([n,f])=>({n,a:mR.filter(f)})).filter(x=>x.a.length>=4).map(x=>({n:x.n,v:mean(x.a.map(r=>r.p))})).sort((a,b)=>b.v-a.v);
     return fm.length>=2&&r0(fm[0].v)>r0(fm.at(-1).v)?`This month you score best on ${fm[0].n} (${r0(fm[0].v)} avg) and lowest on ${fm.at(-1).n} (${r0(fm.at(-1).v)}).`:''});
-  add('reused','ans',F>=3,3,()=>{const rep={};R.filter(r=>!r.un).forEach(r=>{const k3=r.a.toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
-    if(!a.length)return '';const pick=a.length>4?seededShuffle(a,P3).slice(0,4).sort((x,y)=>y.length-x.length):a;return `Answers you've reused: ${a.length} different ones. For example ${pick.map(x=>`${esc(x[0].a)} ×${x.length} (${x.map(r=>r.p).join('/')})`).join(', ')}.`});
+  add('reused','ans',F>=3,3,()=>{const rep={};R.filter(r=>!r.un).forEach(r=>{const k3=r.a.trim().toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
+    if(!a.length)return '';const pick=a.length>4?seededShuffle(a,P3).slice(0,4).sort((x,y)=>y.length-x.length):a;return `Answers you've reused: ${a.length} different ones. For example ${pick.map(x=>`${esc(x[0].a)} ×${x.length} (${x.map(r=>r.p).join('/')})`).join(', ')}. <button class="lnk" data-go="reused">See all</button>`});
   add('archive','ans',F>=5,5,()=>{const d=R.filter(r=>r.p>=85);if(d.length<3)return '';const g=seededShuffle(d,P3)[0];return `From your archive: “${esc(g.a)}” for “${esc(g.q)}”, ${g.p} points on ${sDate(g.day)}. One of your ${d.length} deep cuts so far.`});
   add('letters','ans',F>=10,10,()=>{const c={};R.filter(r=>!r.un).forEach(r=>{const l=r.a.trim()[0];if(l&&/\p{L}/u.test(l)){const k=l.toUpperCase();c[k]=(c[k]||0)+1}});const s=Object.entries(c).sort((a,b)=>b[1]-a[1]);return s.length>=2?`Your answers most often start with “${esc(s[0][0])}” (${s[0][1]} times), then “${esc(s[1][0])}”.`:''});
 
@@ -547,7 +529,7 @@ $('btnParse').onclick=()=>{showGains([]);
   if(problems.length) m+=' Check: '+problems.join('; ')+'.';
   const nchk=days.reduce((a,d)=>a+d.rounds.filter(r=>r.chk).length,0);
   if(nchk) m+=` ${nchk} question${nchk>1?'s':''} matched no category keyword and got “Everyday & general”; they're marked “check” below.`;
-  if(sampleMode)m='Found the practice dive. '+m.replace(/^Found 1 day\. /,'');
+  if(sampleMode)m='Found the practice dive. '+m.replace(/^Found 1 day\.\s*/,'');
   alertMsg('parseMsg',m,problems.length+clash.length>0);
   if(days.some(d=>!d.rounds.length))$('pasteHelp').innerHTML=pasteDiag($('paste').value);
   if(tourStep==='copy'||tourStep==='paste')setTour('check');
@@ -643,7 +625,7 @@ let searchT=null;$('search').oninput=()=>{clearTimeout(searchT);searchT=setTimeo
 $('btnRotate').onclick=()=>{funNext=true;renderDash()};
 function setHistMode(m){histMode=m;$('histCalWrap').classList.toggle('hidden',m!=='cal');$('histListWrap').classList.toggle('hidden',m==='cal');
   $('histSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.hm===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});renderHist()}
-$('histSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.hm!==histMode){if(b.dataset.hm==='cal')calYM=null;setHistMode(b.dataset.hm)}};
+$('histSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.hm!==histMode){const m=b.dataset.hm;if(m==='cal')calYM=null;histMode=m;segOn(b);morph($('histBody'),()=>setHistMode(histMode))}};
 $('calPrev').onclick=()=>{calYM--;renderCal(sorted())};$('calNext').onclick=()=>{calYM++;renderCal(sorted())};
 $('calGrid').onclick=e=>{const c=e.target.closest('[data-open]');if(c)openDay(+c.dataset.open)};
 $('calGrid').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.open){e.preventDefault();openDay(+e.target.dataset.open)}};
@@ -689,6 +671,8 @@ function renderRecap(days){
 /* ---------- badges ---------- */
 // pixel creatures, 16×16, one per badge level (own drawings)
 const SPR={"Krill":[["#ff4b5c","M2 1h1v1h-1zM3 2h1v1h-1zM8 2h2v1h-2zM4 3h1v1h-1zM7 3h4v1h-4zM5 4h3v1h-3zM9 4h3v1h-3zM4 5h1v1h-1zM6 5h4v1h-4zM11 5h2v1h-2zM3 6h8v1h-8zM12 6h1v1h-1zM2 7h2v1h-2zM6 7h4v1h-4zM11 7h1v1h-1zM13 7h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM10 9h2v1h-2zM9 10h2v1h-2zM12 10h1v1h-1zM7 11h3v1h-3zM11 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM3 14h1v1h-1z"],["#b8283a","M8 4h1v1h-1zM10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1z"],["#10141c","M5 5h1v1h-1z"],["#ff9aa5","M5 7h1v1h-1zM5 8h1v1h-1z"]],"Fish":[["#45c8f0","M6 4h4v1h-4zM4 5h8v1h-8zM3 6h1v1h-1zM5 6h8v1h-8zM2 7h1v1h-1zM5 7h8v1h-8zM2 8h1v1h-1zM5 8h8v1h-8zM2 9h1v1h-1zM6 9h6v1h-6zM3 10h1v1h-1zM7 10h5v1h-5zM4 11h7v1h-7z"],["#1f7fb8","M14 5h1v1h-1zM13 6h2v1h-2zM13 7h2v1h-2zM13 8h2v1h-2zM12 9h3v1h-3zM13 10h2v1h-2zM14 11h1v1h-1zM6 12h3v1h-3z"],["#bff0ff","M4 6h1v1h-1zM4 7h1v1h-1zM3 8h2v1h-2zM3 9h3v1h-3zM4 10h3v1h-3z"],["#10141c","M3 7h1v1h-1z"]],"Squid":[["#ef3b4f","M8 1h1v1h-1zM7 2h3v1h-3zM6 3h5v1h-5zM5 4h2v1h-2zM8 4h4v1h-4zM5 5h4v1h-4zM10 5h2v1h-2zM5 6h7v1h-7zM5 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM5 8h7v1h-7zM6 9h5v1h-5zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1z"],["#8f1d2c","M7 4h1v1h-1zM9 5h1v1h-1z"],["#10141c","M6 7h1v1h-1zM10 7h1v1h-1z"]],"Angler":[["#ffe066","M5 2h1v1h-1zM4 3h1v1h-1z"],["#6f86b3","M6 3h1v1h-1zM7 4h1v1h-1zM5 5h6v1h-6zM3 6h10v1h-10zM2 7h3v1h-3zM6 7h7v1h-7zM1 8h11v1h-11zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h4v1h-4zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h5v1h-5zM3 11h10v1h-10zM4 12h8v1h-8z"],["#10141c","M5 7h1v1h-1z"],["#41537d","M13 7h1v1h-1zM12 8h3v1h-3zM12 9h3v1h-3zM12 10h2v1h-2zM14 11h1v1h-1zM6 13h3v1h-3z"],["#e9eef5","M1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1z"]],"Mantis":[["#3fd08a","M2 2h1v1h-1zM3 3h1v1h-1zM9 3h2v1h-2zM4 4h1v1h-1zM7 4h2v1h-2zM10 4h2v1h-2zM5 5h6v1h-6zM12 5h1v1h-1zM4 6h1v1h-1zM6 6h2v1h-2zM11 6h2v1h-2zM4 7h9v1h-9zM3 8h2v1h-2zM6 8h2v1h-2zM12 8h2v1h-2zM3 9h1v1h-1zM6 9h1v1h-1zM10 9h3v1h-3zM14 9h1v1h-1zM10 10h3v1h-3zM9 11h3v1h-3zM7 12h3v1h-3zM11 12h1v1h-1zM5 13h2v1h-2zM8 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1z"],["#1d8a55","M9 4h1v1h-1zM11 5h1v1h-1zM13 6h1v1h-1zM13 7h1v1h-1zM14 8h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM12 11h1v1h-1zM10 12h1v1h-1zM7 13h1v1h-1z"],["#10141c","M5 6h1v1h-1z"],["#ffb347","M8 6h3v1h-3zM9 8h3v1h-3z"]],"Ammonite":[["#8c6a43","M6 3h5v1h-5zM4 4h2v1h-2zM10 4h3v1h-3zM3 5h1v1h-1zM7 5h3v1h-3zM13 5h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM6 10h5v1h-5zM13 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM4 12h2v1h-2zM10 12h2v1h-2zM6 13h4v1h-4z"],["#d9b98c","M6 4h4v1h-4zM4 5h2v1h-2zM11 5h2v1h-2zM4 6h1v1h-1zM7 6h3v1h-3zM13 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h2v1h-2zM11 9h1v1h-1zM13 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1zM4 11h8v1h-8zM6 12h4v1h-4z"]],"Crystal":[["#c58cff","M2 1h1v1h-1zM3 2h1v1h-1zM4 3h1v1h-1zM8 5h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM5 8h1v1h-1zM11 9h1v1h-1zM11 11h1v1h-1z"],["#f2f5ff","M8 2h2v1h-2zM7 3h2v1h-2zM10 3h1v1h-1zM5 4h5v1h-5zM11 4h1v1h-1zM4 5h1v1h-1zM6 5h2v1h-2zM9 5h2v1h-2zM12 5h1v1h-1zM3 6h8v1h-8zM12 6h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM10 9h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM7 11h3v1h-3zM5 12h2v1h-2zM8 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM3 14h1v1h-1z"],["#b9c3e0","M9 3h1v1h-1zM10 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM7 12h1v1h-1z"],["#ff5050","M5 5h1v1h-1z"]],"Leviathan":[["#173d52","M9 2h2v1h-2zM12 3h1v1h-1zM13 4h1v1h-1zM14 5h1v1h-1zM4 12h1v1h-1zM11 12h2v1h-2zM7 13h4v1h-4zM13 13h1v1h-1zM13 14h1v1h-1z"],["#2b6f8f","M6 3h6v1h-6zM4 4h9v1h-9zM3 5h2v1h-2zM6 5h8v1h-8zM2 6h8v1h-8zM11 6h4v1h-4zM1 7h3v1h-3zM6 7h1v1h-1zM8 7h1v1h-1zM11 7h4v1h-4zM1 8h2v1h-2zM13 8h2v1h-2zM1 9h3v1h-3zM6 9h1v1h-1zM8 9h1v1h-1zM11 9h4v1h-4zM2 10h8v1h-8zM11 10h4v1h-4zM3 11h11v1h-11zM5 12h6v1h-6z"],["#10141c","M5 5h1v1h-1z"],["#7fe0c8","M10 6h1v1h-1zM10 10h1v1h-1z"],["#e9eef5","M5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1z"]]};
+// one icon per secret badge, 16×16 (own drawings)
+Object.assign(SPR,{"s:hattrick":[["#ffffff","M4 0h1v1h-1zM9 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM3 3h1v1h-1zM5 3h4v1h-4zM10 3h1v1h-1zM4 4h6v1h-6zM4 5h1v1h-1zM6 5h2v1h-2zM9 5h1v1h-1zM4 6h2v1h-2zM8 6h2v1h-2z"],["#ff9aa5","M4 1h1v1h-1zM9 1h1v1h-1zM4 2h1v1h-1zM9 2h1v1h-1zM4 3h1v1h-1zM9 3h1v1h-1zM6 6h2v1h-2z"],["#10141c","M5 5h1v1h-1zM8 5h1v1h-1z"],["#ffe066","M13 5h1v1h-1zM12 6h3v1h-3zM13 7h1v1h-1z"],["#4d608a","M0 7h12v1h-12zM2 9h8v1h-8zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h8v1h-8z"],["#2c3957","M0 8h12v1h-12zM10 9h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM2 14h9v1h-9z"],["#ff4b5c","M2 10h8v1h-8z"],["#b8283a","M10 10h1v1h-1z"]],"s:top1":[["#ff4b5c","M7 1h1v1h-1zM6 2h3v1h-3zM3 10h1v1h-1zM11 10h1v1h-1z"],["#ffe066","M7 3h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h3v1h-3zM13 5h1v1h-1zM1 6h2v1h-2zM6 6h3v1h-3zM12 6h2v1h-2zM1 7h3v1h-3zM5 7h5v1h-5zM11 7h3v1h-3zM1 8h13v1h-13zM1 9h13v1h-13zM1 10h2v1h-2zM4 10h3v1h-3zM8 10h3v1h-3zM12 10h2v1h-2zM1 11h13v1h-13zM1 13h13v1h-13z"],["#45c8f0","M1 4h1v1h-1zM13 4h1v1h-1zM7 10h1v1h-1z"],["#c99a1e","M1 12h13v1h-13z"]],"s:twins":[["#3fd08a","M9 1h3v1h-3zM7 2h3v1h-3zM11 2h2v1h-2zM7 3h2v1h-2zM10 3h2v1h-2z"],["#1d8a55","M10 2h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM8 4h2v1h-2zM5 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1z"],["#ff4b5c","M2 8h2v1h-2zM5 8h2v1h-2zM9 8h1v1h-1zM11 8h2v1h-2zM1 9h6v1h-6zM8 9h5v1h-5zM1 10h1v1h-1zM4 10h3v1h-3zM8 10h1v1h-1zM11 10h2v1h-2zM1 11h1v1h-1zM3 11h4v1h-4zM8 11h1v1h-1zM10 11h3v1h-3zM1 12h6v1h-6zM8 12h5v1h-5zM1 13h5v1h-5zM8 13h4v1h-4zM2 14h3v1h-3zM9 14h2v1h-2z"],["#b8283a","M7 9h1v1h-1zM13 9h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1zM7 11h1v1h-1zM13 11h1v1h-1zM7 12h1v1h-1zM13 12h1v1h-1zM6 13h2v1h-2zM12 13h2v1h-2zM5 14h2v1h-2zM11 14h2v1h-2z"],["#ffffff","M2 10h1v1h-1zM9 10h1v1h-1zM2 11h1v1h-1zM9 11h1v1h-1z"],["#ff9aa5","M3 10h1v1h-1zM10 10h1v1h-1z"]],"s:fullhouse":[["#ff4b5c","M7 1h2v1h-2zM6 2h4v1h-4zM5 3h6v1h-6zM4 4h8v1h-8zM3 5h10v1h-10zM2 6h12v1h-12z"],["#8c6a43","M11 1h2v1h-2zM11 2h2v1h-2zM11 3h2v1h-2zM12 4h1v1h-1zM7 10h2v1h-2zM7 11h2v1h-2zM7 12h1v1h-1zM7 13h2v1h-2z"],["#b8283a","M1 7h14v1h-14z"],["#d9b98c","M2 8h12v1h-12zM2 9h1v1h-1zM5 9h5v1h-5zM12 9h2v1h-2zM2 10h1v1h-1zM5 10h2v1h-2zM9 10h1v1h-1zM12 10h2v1h-2zM2 11h5v1h-5zM9 11h5v1h-5zM2 12h5v1h-5zM9 12h5v1h-5zM2 13h5v1h-5zM9 13h5v1h-5z"],["#ffe066","M3 9h2v1h-2zM10 9h2v1h-2zM3 10h2v1h-2zM10 10h2v1h-2zM8 12h1v1h-1z"],["#1d8a55","M1 14h14v1h-14z"]],"s:comeback":[["#ffb347","M2 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM1 2h2v1h-2zM5 2h1v1h-1zM2 3h2v1h-2zM6 3h1v1h-1zM3 4h6v1h-6zM4 5h3v1h-3zM8 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM6 7h3v1h-3zM10 7h2v1h-2zM7 8h4v1h-4zM12 8h1v1h-1zM8 9h6v1h-6zM7 10h6v1h-6zM5 11h5v1h-5zM2 12h3v1h-3zM7 12h1v1h-1zM2 13h1v1h-1zM5 13h2v1h-2z"],["#bff0ff","M9 0h1v1h-1zM10 1h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM1 11h1v1h-1zM11 13h1v1h-1zM10 14h1v1h-1z"],["#ffffff","M2 1h2v1h-2zM3 2h2v1h-2zM4 3h2v1h-2zM5 12h2v1h-2zM3 13h2v1h-2z"],["#d9722b","M1 3h1v1h-1zM2 4h1v1h-1zM3 5h1v1h-1zM4 6h1v1h-1zM5 7h1v1h-1zM6 8h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1zM13 10h1v1h-1zM4 11h1v1h-1zM10 11h2v1h-2zM8 12h2v1h-2zM7 13h1v1h-1zM3 14h4v1h-4z"],["#b8283a","M7 5h1v1h-1zM7 6h2v1h-2zM9 7h1v1h-1zM11 8h1v1h-1z"]],"s:escape":[["#ffe066","M4 1h4v1h-4zM3 2h6v1h-6zM2 3h2v1h-2zM8 3h2v1h-2zM2 4h2v1h-2zM8 4h2v1h-2zM2 5h2v1h-2zM8 5h2v1h-2zM2 6h2v1h-2zM8 6h2v1h-2zM3 7h7v1h-7zM4 8h7v1h-7zM8 9h3v1h-3zM9 10h3v1h-3zM9 11h4v1h-4zM8 12h2v1h-2zM11 12h3v1h-3zM9 13h2v1h-2zM12 13h2v1h-2zM10 14h1v1h-1z"],["#c99a1e","M4 3h1v1h-1zM7 3h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM6 9h1v1h-1z"]],"s:strong":[["#8c6a43","M2 1h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 13h1v1h-1zM1 14h2v1h-2z"],["#d9b98c","M3 1h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 13h1v1h-1zM3 14h2v1h-2z"],["#ffffff","M3 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM3 3h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM3 7h2v1h-2zM7 7h2v1h-2zM11 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2z"],["#10141c","M5 2h2v1h-2zM9 2h2v1h-2zM5 3h2v1h-2zM9 3h2v1h-2zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM3 8h2v1h-2zM7 8h2v1h-2zM11 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2z"],["#2c3957","M13 2h1v1h-1zM13 3h1v1h-1zM13 4h1v1h-1zM13 5h1v1h-1zM13 6h1v1h-1zM13 7h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1z"]],"s:flying":[["#ff4b5c","M11 0h4v1h-4zM11 1h4v1h-4zM12 2h3v1h-3zM13 3h2v1h-2zM2 5h2v1h-2zM1 6h3v1h-3zM1 7h2v1h-2zM1 8h1v1h-1zM8 11h3v1h-3zM8 12h3v1h-3zM8 13h2v1h-2zM8 14h1v1h-1z"],["#ffffff","M9 1h2v1h-2zM8 2h4v1h-4zM7 3h6v1h-6zM6 4h3v1h-3zM11 4h3v1h-3zM5 5h3v1h-3zM12 5h2v1h-2zM4 6h4v1h-4zM12 6h1v1h-1zM3 7h6v1h-6zM11 7h2v1h-2zM3 8h9v1h-9zM4 9h7v1h-7zM5 10h5v1h-5zM6 11h2v1h-2z"],["#1f7fb8","M9 4h2v1h-2zM8 5h1v1h-1zM11 5h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM9 7h2v1h-2z"],["#45c8f0","M9 5h2v1h-2zM9 6h2v1h-2z"],["#9aa8bd","M3 9h1v1h-1zM4 10h1v1h-1zM5 11h1v1h-1zM6 12h1v1h-1z"],["#ffb347","M2 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM2 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM1 14h2v1h-2zM0 15h1v1h-1z"],["#ffe066","M2 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM1 13h2v1h-2z"]],"s:sandwich":[["#d9b98c","M4 2h8v1h-8zM2 3h2v1h-2zM5 3h2v1h-2zM8 3h2v1h-2zM11 3h3v1h-3zM1 4h14v1h-14zM1 5h14v1h-14zM1 11h14v1h-14zM2 12h12v1h-12z"],["#ffe066","M4 3h1v1h-1zM7 3h1v1h-1zM10 3h1v1h-1zM1 9h14v1h-14zM7 10h2v1h-2z"],["#3fd08a","M1 6h2v1h-2zM4 6h3v1h-3zM8 6h3v1h-3zM12 6h3v1h-3zM1 7h1v1h-1zM3 7h2v1h-2zM6 7h3v1h-3zM10 7h2v1h-2zM13 7h2v1h-2z"],["#1d8a55","M3 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1z"],["#ff4b5c","M1 8h14v1h-14z"],["#b8283a","M2 10h5v1h-5zM9 10h5v1h-5z"],["#8c6a43","M1 12h1v1h-1zM14 12h1v1h-1zM2 13h12v1h-12z"]],"s:bell":[["#c99a1e","M7 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM12 11h1v1h-1zM2 12h11v1h-11z"],["#ffe066","M7 2h1v1h-1zM5 3h5v1h-5zM4 4h1v1h-1zM6 4h4v1h-4zM4 5h1v1h-1zM6 5h4v1h-4zM4 6h1v1h-1zM6 6h4v1h-4zM4 7h1v1h-1zM6 7h4v1h-4zM4 8h6v1h-6zM3 9h8v1h-8zM3 10h8v1h-8zM2 11h10v1h-10z"],["#ffffff","M5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1z"],["#45c8f0","M0 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM14 8h1v1h-1z"],["#d9722b","M6 13h3v1h-3zM7 14h1v1h-1z"]],"s:coaster":[["#45c8f0","M10 0h2v1h-2zM8 1h2v1h-2zM12 1h2v1h-2zM8 2h6v1h-6z"],["#ffe066","M10 1h2v1h-2z"],["#ff4b5c","M3 2h2v1h-2zM2 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h6v1h-6zM1 5h1v1h-1zM6 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1z"],["#ffb347","M9 3h2v1h-2zM12 3h2v1h-2z"],["#9aa8bd","M3 5h1v1h-1zM11 5h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM1 10h13v1h-13zM3 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1z"],["#5c6b84","M0 14h16v1h-16z"]],"s:stuck":[["#5c6b84","M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"],["#4d608a","M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM3 3h1v1h-1zM5 3h6v1h-6zM12 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM5 12h6v1h-6zM12 12h1v1h-1zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z"],["#2c3957","M5 2h6v1h-6zM4 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM5 4h6v1h-6zM12 4h1v1h-1zM2 5h1v1h-1zM4 5h2v1h-2zM10 5h2v1h-2zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM10 10h2v1h-2zM13 10h1v1h-1zM3 11h1v1h-1zM5 11h6v1h-6zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h6v1h-6z"],["#ff4b5c","M6 5h4v1h-4zM5 6h6v1h-6zM5 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM5 9h6v1h-6zM6 10h4v1h-4z"],["#ffffff","M7 7h2v1h-2zM7 8h2v1h-2z"]],"s:snake":[["#ffffff","M0 1h8v1h-8zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h3v1h-3zM5 5h3v1h-3zM0 6h14v1h-14zM0 7h14v1h-14zM5 8h9v1h-9zM5 9h9v1h-9zM5 10h4v1h-4zM11 10h3v1h-3zM5 11h4v1h-4zM11 11h3v1h-3zM5 12h9v1h-9zM5 13h9v1h-9z"],["#9aa8bd","M8 2h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM14 7h1v1h-1zM1 8h4v1h-4zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM6 14h9v1h-9z"],["#10141c","M3 4h2v1h-2zM3 5h2v1h-2zM9 10h2v1h-2zM9 11h2v1h-2z"]],"s:double":[["#ff9aa5","M7 0h3v1h-3zM5 1h7v1h-7zM4 2h2v1h-2zM7 2h6v1h-6zM4 3h9v1h-9zM4 4h7v1h-7zM12 4h1v1h-1z"],["#ffffff","M6 2h1v1h-1zM4 6h1v1h-1z"],["#b8283a","M11 4h1v1h-1z"],["#e9eef5","M3 5h10v1h-10zM2 6h2v1h-2zM5 6h9v1h-9zM2 7h9v1h-9zM12 7h2v1h-2zM2 8h11v1h-11z"],["#8c6a43","M11 7h1v1h-1zM3 9h10v1h-10z"],["#9aa8bd","M13 8h1v1h-1z"],["#ffb347","M4 10h1v1h-1zM6 10h2v1h-2zM9 10h2v1h-2zM4 11h3v1h-3zM8 11h2v1h-2zM11 11h1v1h-1zM6 12h2v1h-2zM9 12h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2zM7 14h1v1h-1z"],["#d9722b","M5 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM7 13h1v1h-1zM8 14h1v1h-1zM8 15h1v1h-1z"]],"s:phoenix":[["#ff4b5c","M7 0h1v1h-1zM6 1h2v1h-2zM0 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM14 2h1v1h-1zM0 3h2v1h-2zM5 3h1v1h-1zM13 3h2v1h-2zM0 4h3v1h-3zM5 4h1v1h-1zM9 4h1v1h-1zM12 4h3v1h-3zM0 5h1v1h-1zM2 5h2v1h-2zM5 5h1v1h-1zM11 5h2v1h-2zM14 5h1v1h-1zM0 6h1v1h-1zM3 6h2v1h-2zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM4 13h2v1h-2zM10 13h1v1h-1zM3 14h2v1h-2zM7 14h1v1h-1zM11 14h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1z"],["#ffb347","M7 2h1v1h-1zM6 3h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM1 6h2v1h-2zM6 6h1v1h-1zM9 6h1v1h-1zM12 6h2v1h-2zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM11 7h1v1h-1zM13 7h1v1h-1zM2 8h2v1h-2zM5 8h5v1h-5zM11 8h2v1h-2zM3 9h2v1h-2zM6 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM4 10h2v1h-2zM10 10h2v1h-2zM5 11h2v1h-2zM9 11h2v1h-2zM6 12h3v1h-3zM7 13h2v1h-2zM8 14h1v1h-1z"],["#ffe066","M7 4h1v1h-1zM7 5h1v1h-1zM7 6h2v1h-2zM3 7h1v1h-1zM12 7h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h1v1h-1zM6 10h4v1h-4zM7 11h2v1h-2z"],["#10141c","M6 5h1v1h-1z"]],"s:bullseye":[["#ff4b5c","M5 0h6v1h-6zM3 1h9v1h-9zM2 2h2v1h-2zM2 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM5 4h4v1h-4zM13 4h1v1h-1zM0 5h2v1h-2zM4 5h4v1h-4zM9 5h2v1h-2zM13 5h2v1h-2zM0 6h1v1h-1zM3 6h3v1h-3zM9 6h3v1h-3zM14 6h1v1h-1zM0 7h1v1h-1zM3 7h2v1h-2zM10 7h2v1h-2zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h2v1h-2zM10 8h2v1h-2zM14 8h1v1h-1zM0 9h1v1h-1zM3 9h3v1h-3zM9 9h3v1h-3zM14 9h1v1h-1zM0 10h2v1h-2zM4 10h7v1h-7zM13 10h2v1h-2zM1 11h1v1h-1zM5 11h5v1h-5zM13 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h2v1h-2zM11 13h2v1h-2zM3 14h9v1h-9zM5 15h5v1h-5z"],["#45c8f0","M13 0h1v1h-1zM12 1h2v1h-2zM11 2h1v1h-1zM13 2h2v1h-2zM10 3h1v1h-1zM13 3h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM7 6h1v1h-1z"],["#ffe066","M14 0h1v1h-1zM14 1h2v1h-2zM12 2h1v1h-1z"],["#ffffff","M4 2h7v1h-7zM3 3h7v1h-7zM11 3h1v1h-1zM2 4h3v1h-3zM10 4h3v1h-3zM2 5h2v1h-2zM11 5h2v1h-2zM1 6h2v1h-2zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h2v1h-2zM1 7h2v1h-2zM5 7h5v1h-5zM12 7h2v1h-2zM1 8h2v1h-2zM5 8h5v1h-5zM12 8h2v1h-2zM1 9h2v1h-2zM6 9h3v1h-3zM12 9h2v1h-2zM2 10h2v1h-2zM11 10h2v1h-2zM2 11h3v1h-3zM10 11h3v1h-3zM3 12h9v1h-9zM4 13h7v1h-7z"]],"s:friday":[["#4d608a","M13 0h1v1h-1zM0 1h1v1h-1zM5 1h1v1h-1zM13 1h2v1h-2zM0 2h2v1h-2zM4 2h2v1h-2zM14 2h1v1h-1zM0 3h6v1h-6zM14 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h1v1h-1zM13 4h2v1h-2zM0 5h1v1h-1zM2 5h2v1h-2zM5 5h1v1h-1zM12 5h2v1h-2zM0 6h2v1h-2zM4 6h2v1h-2zM11 6h2v1h-2zM1 7h4v1h-4zM6 7h7v1h-7zM2 8h10v1h-10zM2 9h10v1h-10zM2 10h10v1h-10zM2 11h2v1h-2zM5 11h4v1h-4zM10 11h2v1h-2zM2 12h2v1h-2zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM2 13h2v1h-2zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h2v1h-2z"],["#ffe066","M1 4h1v1h-1zM4 4h1v1h-1z"],["#10141c","M1 5h1v1h-1zM4 5h1v1h-1z"],["#ff9aa5","M2 6h2v1h-2z"],["#2c3957","M2 14h2v1h-2zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2z"]],"s:needle":[["#bff0ff","M13 1h1v1h-1zM12 2h1v1h-1zM13 3h1v1h-1z"],["#ffffff","M14 1h1v1h-1zM14 2h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM10 5h1v1h-1zM9 6h1v1h-1zM8 7h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1zM3 12h1v1h-1z"],["#ffe066","M6 5h1v1h-1zM4 6h2v1h-2zM7 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM5 7h3v1h-3zM9 7h1v1h-1zM11 7h1v1h-1zM3 8h2v1h-2zM6 8h1v1h-1zM8 8h4v1h-4zM2 9h1v1h-1zM4 9h2v1h-2zM7 9h2v1h-2zM10 9h2v1h-2zM2 10h3v1h-3zM6 10h1v1h-1zM8 10h5v1h-5zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h4v1h-4zM10 11h1v1h-1zM12 11h2v1h-2zM1 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h4v1h-4zM13 12h1v1h-1zM2 13h4v1h-4zM7 13h3v1h-3zM11 13h2v1h-2z"],["#ffb347","M6 6h1v1h-1zM4 7h1v1h-1zM10 7h1v1h-1zM5 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM7 10h1v1h-1zM2 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1z"],["#d9722b","M1 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM1 14h13v1h-13z"]],"s:mirror":[["#c99a1e","M5 0h5v1h-5zM3 1h2v1h-2zM10 1h2v1h-2zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM12 9h1v1h-1zM3 10h2v1h-2zM10 10h2v1h-2zM5 11h5v1h-5zM6 12h1v1h-1zM8 12h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM7 15h1v1h-1z"],["#bff0ff","M5 1h5v1h-5zM3 2h6v1h-6zM10 2h2v1h-2zM3 3h5v1h-5zM9 3h3v1h-3zM2 4h5v1h-5zM8 4h2v1h-2zM11 4h2v1h-2zM2 5h4v1h-4zM7 5h2v1h-2zM10 5h3v1h-3zM2 6h3v1h-3zM6 6h2v1h-2zM9 6h4v1h-4zM2 7h10v1h-10zM3 8h7v1h-7zM3 9h6v1h-6z"],["#ffffff","M9 2h1v1h-1zM8 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1z"],["#45c8f0","M12 7h1v1h-1zM10 8h2v1h-2zM9 9h3v1h-3zM5 10h5v1h-5z"],["#ffe066","M7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z"]],"s:stairs":[["#ffe066","M13 0h1v1h-1zM12 1h3v1h-3zM11 2h5v1h-5zM13 3h1v1h-1zM13 4h1v1h-1z"],["#45c8f0","M12 5h4v1h-4zM12 6h1v1h-1zM9 7h4v1h-4zM9 8h1v1h-1zM6 9h4v1h-4zM6 10h1v1h-1zM3 11h4v1h-4zM3 12h1v1h-1zM0 13h4v1h-4zM0 14h1v1h-1z"],["#1f7fb8","M13 6h3v1h-3zM13 7h3v1h-3zM10 8h6v1h-6zM10 9h6v1h-6zM7 10h9v1h-9zM7 11h9v1h-9zM4 12h12v1h-12zM4 13h12v1h-12zM1 14h15v1h-15z"]],"s:anchor":[["#e9eef5","M6 0h3v1h-3zM5 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM6 3h3v1h-3zM7 4h1v1h-1zM4 5h7v1h-7zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM0 10h3v1h-3zM7 10h1v1h-1zM12 10h3v1h-3zM1 11h2v1h-2zM7 11h1v1h-1zM12 11h2v1h-2zM2 12h2v1h-2zM7 12h1v1h-1zM11 12h2v1h-2zM3 13h10v1h-10zM6 14h3v1h-3z"],["#9aa8bd","M3 5h1v1h-1zM11 5h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM7 15h1v1h-1z"]],"s:bolt":[["#ffe066","M5 1h4v1h-4zM4 2h4v1h-4zM12 2h3v1h-3zM4 3h3v1h-3zM11 3h3v1h-3zM3 4h4v1h-4zM11 4h3v1h-3zM3 5h3v1h-3zM10 5h3v1h-3zM2 6h6v1h-6zM9 6h4v1h-4zM2 7h5v1h-5zM9 7h6v1h-6zM4 8h3v1h-3zM9 8h5v1h-5zM3 9h3v1h-3zM11 9h3v1h-3zM3 10h2v1h-2zM10 10h3v1h-3zM2 11h2v1h-2zM10 11h2v1h-2zM2 12h1v1h-1zM9 12h2v1h-2zM1 13h1v1h-1zM9 13h1v1h-1zM8 14h1v1h-1z"]],"s:balance":[["#ffe066","M7 0h1v1h-1zM6 1h3v1h-3zM1 2h13v1h-13zM2 3h1v1h-1zM7 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM0 8h5v1h-5zM7 8h1v1h-1zM10 8h5v1h-5zM7 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM7 12h1v1h-1zM5 13h5v1h-5z"],["#c99a1e","M1 9h3v1h-3zM11 9h3v1h-3zM4 14h7v1h-7z"]],"s:ship":[["#8c6a43","M7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM1 10h14v1h-14zM2 11h1v1h-1zM12 11h2v1h-2zM3 12h10v1h-10z"],["#ff4b5c","M8 1h2v1h-2z"],["#ffffff","M5 2h1v1h-1zM8 2h1v1h-1zM4 3h2v1h-2zM8 3h3v1h-3zM3 4h3v1h-3zM8 4h4v1h-4zM3 5h3v1h-3zM8 5h5v1h-5zM2 6h4v1h-4zM8 6h5v1h-5zM2 7h4v1h-4zM8 7h5v1h-5zM1 8h5v1h-5zM8 8h6v1h-6z"],["#d9b98c","M3 11h9v1h-9z"],["#45c8f0","M0 13h2v1h-2zM3 13h3v1h-3zM7 13h3v1h-3zM11 13h3v1h-3zM15 13h1v1h-1zM1 14h3v1h-3zM5 14h3v1h-3zM9 14h3v1h-3zM13 14h3v1h-3z"],["#bff0ff","M2 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1z"],["#1f7fb8","M0 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM1 15h2v1h-2zM5 15h3v1h-3zM10 15h3v1h-3zM15 15h1v1h-1z"]],"s:pumpkin":[["#1d8a55","M8 0h2v1h-2zM7 1h2v1h-2zM7 2h1v1h-1zM7 3h1v1h-1z"],["#ffb347","M3 3h3v1h-3zM9 3h3v1h-3zM2 4h3v1h-3zM6 4h3v1h-3zM10 4h3v1h-3zM1 5h3v1h-3zM5 5h5v1h-5zM11 5h3v1h-3zM1 6h2v1h-2zM4 6h7v1h-7zM12 6h2v1h-2zM1 7h1v1h-1zM5 7h5v1h-5zM13 7h1v1h-1zM1 8h3v1h-3zM5 8h5v1h-5zM11 8h3v1h-3zM1 9h3v1h-3zM5 9h2v1h-2zM8 9h2v1h-2zM11 9h3v1h-3zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h5v1h-5zM11 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h3v1h-3zM6 13h3v1h-3zM10 13h3v1h-3zM3 14h3v1h-3zM7 14h1v1h-1zM9 14h3v1h-3z"],["#d9722b","M6 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM9 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM10 10h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1z"],["#10141c","M3 6h1v1h-1zM11 6h1v1h-1zM2 7h3v1h-3zM10 7h3v1h-3zM7 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM2 11h2v1h-2zM5 11h2v1h-2zM8 11h2v1h-2zM11 11h2v1h-2zM3 12h9v1h-9z"],["#ffe066","M4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1z"]],"s:tree":[["#ffe066","M7 0h1v1h-1zM6 1h3v1h-3zM7 2h1v1h-1zM8 8h1v1h-1zM4 12h1v1h-1z"],["#3fd08a","M6 3h3v1h-3zM5 4h2v1h-2zM8 4h2v1h-2zM4 5h7v1h-7zM6 6h3v1h-3zM5 7h1v1h-1zM7 7h3v1h-3zM4 8h4v1h-4zM9 8h2v1h-2zM3 9h9v1h-9zM5 10h5v1h-5zM4 11h4v1h-4zM9 11h2v1h-2zM3 12h1v1h-1zM5 12h7v1h-7zM2 13h5v1h-5zM8 13h5v1h-5z"],["#ff4b5c","M7 4h1v1h-1zM8 11h1v1h-1z"],["#45c8f0","M6 7h1v1h-1zM7 13h1v1h-1z"],["#8c6a43","M6 14h3v1h-3zM6 15h3v1h-3z"]],"s:pierogi":[["#ffffff","M5 1h1v1h-1zM10 1h1v1h-1zM4 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM4 8h1v1h-1zM2 12h12v1h-12z"],["#d9b98c","M5 5h6v1h-6zM3 6h2v1h-2zM11 6h2v1h-2zM2 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1z"],["#ffe066","M5 6h6v1h-6zM3 7h10v1h-10zM2 8h2v1h-2zM5 8h9v1h-9zM2 9h12v1h-12z"],["#8c6a43","M1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1z"],["#45c8f0","M1 11h14v1h-14z"],["#9aa8bd","M4 13h8v1h-8z"]],"s:chest":[["#ffe066","M4 1h1v1h-1zM10 1h1v1h-1zM3 2h2v1h-2zM10 2h2v1h-2zM1 7h2v1h-2zM4 7h6v1h-6zM11 7h4v1h-4zM6 8h4v1h-4zM6 9h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM7 11h2v1h-2z"],["#bff0ff","M7 1h1v1h-1zM6 2h3v1h-3z"],["#ff4b5c","M12 2h1v1h-1zM3 7h1v1h-1z"],["#8c6a43","M2 3h12v1h-12zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM13 5h2v1h-2zM1 8h5v1h-5zM10 8h5v1h-5zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"],["#d9b98c","M2 4h12v1h-12zM2 5h11v1h-11zM2 9h4v1h-4zM10 9h4v1h-4zM2 10h4v1h-4zM10 10h4v1h-4zM2 11h5v1h-5zM9 11h5v1h-5zM2 13h12v1h-12z"],["#c99a1e","M1 6h14v1h-14zM1 12h14v1h-14z"],["#45c8f0","M10 7h1v1h-1z"],["#10141c","M7 9h2v1h-2zM7 10h2v1h-2z"]]});
 const CRE=['Krill','Fish','Squid','Angler','Mantis','Ammonite','Crystal','Leviathan'];
 const sprSvg=(name,px,dark)=>`<svg class="spr" width="${px}" height="${px}" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${SPR[name].map(([c,d])=>`<path fill="${dark?'#2c3d58':c}" d="${d}"/>`).join('')}</svg>`;
 const LV=[1,3,5,10,20,35,50,75];
@@ -723,9 +707,30 @@ const SECRETS=[
   {id:'comeback',n:'Comeback',d:'A miss in rounds 1–3 and still 300+',t:(d,P)=>P&&P.slice(0,3).includes(0)&&d.total>=300},
   {id:'escape',n:'Great escape',d:'A miss in rounds 1–3 and still 400+',t:(d,P)=>P&&P.slice(0,3).includes(0)&&d.total>=400},
   {id:'strong',n:'Strong finish',d:'Rounds 6 and 7 both 85+',t:(d,P)=>P&&P[5]>=85&&P[6]>=85},
-  {id:'flying',n:'Flying start',d:'Rounds 1–3 all 85+',t:(d,P)=>P&&P[0]>=85&&P[1]>=85&&P[2]>=85}
+  {id:'flying',n:'Flying start',d:'Rounds 1–3 all 85+',t:(d,P)=>P&&P[0]>=85&&P[1]>=85&&P[2]>=85},
+  {id:'sandwich',n:'Miss sandwich',d:'A miss between two deep cuts',t:(d,P)=>P&&P.some((p,i)=>p===0&&P[i-1]>=85&&P[i+1]>=85)},
+  {id:'bell',n:'Saved by the bell',d:'The only deep cut came in round 7',t:(d,P)=>P&&P.findIndex(p=>p>=85)===6},
+  {id:'coaster',n:'Rollercoaster',d:'Scores went up and down in turn, all 7 rounds',t:(d,P)=>P&&P.slice(2).every((p,i)=>(P[i+1]-P[i])*(p-P[i+1])<0)},
+  {id:'stuck',n:'Broken record',d:'The same points 5 rounds in a row',t:(d,P)=>P&&[0,1,2].some(i=>new Set(P.slice(i,i+5)).size===1)},
+  {id:'snake',n:'Snake eyes',d:'Two misses in a row',t:(d,P)=>P&&P.some((p,i)=>p===0&&P[i+1]===0)},
+  {id:'double',n:'Double dip',d:'At least twice the score of your previous logged dive',t:(d,P,s)=>s.prev>0&&d.total>=2*s.prev},
+  {id:'phoenix',n:'Phoenix',d:'400+ right after a dive below 200',t:(d,P,s)=>s.prev!=null&&s.prev<200&&d.total>=400},
+  {id:'bullseye',n:'Bullseye',d:'Exactly 300, 400 or 500 points',t:d=>[300,400,500].includes(d.total)},
+  {id:'friday',n:'Black cat',d:'A dive on Friday the 13th',t:d=>dateOf(d.day).getUTCDay()===5&&dateOf(d.day).getUTCDate()===13},
+  {id:'needle',n:'Needle in a haystack',d:'A scoring answer with fewer than 100 picks',t:(d,P)=>P&&d.rounds.some(r=>r.p>0&&r.picks!=null&&r.picks<100)},
+  {id:'mirror',n:'Mirror, mirror',d:'Round scores that read the same both ways',t:(d,P)=>P&&P.every((p,i)=>p===P[6-i])},
+  {id:'stairs',n:'Stairway up',d:'No round scored less than the one before',t:(d,P)=>P&&P.every((p,i)=>!i||p>=P[i-1])},
+  {id:'anchor',n:'Dropped anchor',d:'No round scored more than the one before',t:(d,P)=>P&&P.every((p,i)=>!i||p<=P[i-1])},
+  {id:'bolt',n:'Lightning strikes twice',d:'Two One in a krillion answers in one dive',t:(d,P)=>P&&P.filter(p=>p===100).length>=2},
+  {id:'balance',n:'Perfectly balanced',d:'Better than exactly 50% of players',t:d=>d.pct===50},
+  {id:'ship',n:'Seven seas',d:'Seven rounds from seven different categories',t:(d,P)=>P&&new Set(d.rounds.map(r=>r.cat)).size===7},
+  {id:'pumpkin',n:'Trick or treat',d:'A dive on Halloween',t:d=>dateOf(d.day).getUTCMonth()===9&&dateOf(d.day).getUTCDate()===31},
+  {id:'tree',n:'Under the tree',d:'A dive between 24 and 26 December',t:d=>dateOf(d.day).getUTCMonth()===11&&[24,25,26].includes(dateOf(d.day).getUTCDate())},
+  {id:'pierogi',n:'Pierogi party',d:'3 Polish answers in one dive',t:(d,P)=>P&&d.rounds.filter(r=>r.pl).length>=3},
+  {id:'chest',n:'Treasure chest',d:'4 deep cuts in one dive',t:(d,P)=>P&&P.filter(p=>p>=85).length>=4}
 ];
-const BADGE_TOTAL=BADGES.length*8+SECRETS.length;
+const secIcon=name=>{const s=SECRETS.find(x=>x.n===name);return s?'s:'+s.id:null};
+const BADGE_TOTAL=BADGES.length+SECRETS.length,LEVEL_TOTAL=BADGES.length*8;
 // walks the log in day order; for each level, the first dive that reached it
 function badgeEval(days){
   const s={dives:0,deep:0,rare:0,krill:0,trench:0,haul:0,clean:0,fry:0,nomiss:0,top10:0,most:0,run:0,bestRun:0,bounce:0,rec:0,home:0,m:0,cat:{},prev:null,tot:[]};
@@ -747,22 +752,22 @@ function badgeEval(days){
   }
   BADGES.forEach(b=>val[b.id]=b.v(s));
   const list=BADGES.map(b=>({b,lvl:at[b.id].length,at:at[b.id],val:val[b.id]}));
-  const got=list.reduce((a,x)=>a+x.lvl,0)+Object.keys(sec).length;
-  return {list,sec,got};
+  const lvls=list.reduce((a,x)=>a+x.lvl,0),got=list.filter(x=>x.lvl).length+Object.keys(sec).length;
+  return {list,sec,got,lvls};
 }
 const bdgVal=(x,v)=>x.b.vt?x.b.vt(v):Number(v).toLocaleString('en',{maximumFractionDigits:1});
 const nxVal=x=>{const n=v=>Number(v).toLocaleString('en',{maximumFractionDigits:1});return `${n(x.val)} / ${n(x.b.L[x.lvl])}${x.b.id==='depth'?' km':''}`};
 function bdgProg(x){if(x.lvl>=8)return 100;const lo=x.lvl?x.b.L[x.lvl-1]:0,hi=x.b.L[x.lvl];return Math.max(0,Math.min(100,(x.val-lo)/(hi-lo)*100))}
 function bdgRow(x){const nx=x.lvl<8;return `<button class="brow" data-b="${esc(x.b.id)}"><span class="bsq md">${sprSvg(CRE[Math.max(0,x.lvl-1)],32,!x.lvl)}</span><span class="bri"><span class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>${esc(x.b.n)}</b><span class="muted" style="font-size:12px;white-space:nowrap">${nx?esc(nxVal(x)):'all 8 levels'}</span></span><span class="muted" style="font-size:12px">${x.lvl?`${CRE[x.lvl-1]} · level ${x.lvl} of 8`:'No level yet'}${nx?` · next: ${esc(x.b.f(x.b.L[x.lvl]))}`:''}</span>${nx?`<span class="bar" style="max-width:none;margin:4px 0 0;height:4px"><i style="width:${r0(bdgProg(x))}%"></i></span>`:''}</span></button>`}
 let BDG=null;
-const bdgCountTxt=E=>`${E.got} of ${BADGE_TOTAL} levels`;
+const bdgCountTxt=E=>`${E.got} of ${BADGE_TOTAL} badges · ${E.lvls} of ${LEVEL_TOTAL} levels`;
 // dashboard: a short summary; the full list is on its own page
 function renderBadges(days){
   const E=badgeEval(days);BDG=E;$('bdgCount').textContent='· '+bdgCountTxt(E);
-  const recent=[];E.list.forEach(x=>x.at.forEach((d,i)=>recent.push({x,i,d})));recent.sort((a,b)=>b.d-a.d||b.i-a.i);
+  const recent=[];E.list.forEach(x=>x.at.forEach((d,i)=>recent.push({x,i,d})));SECRETS.forEach(z=>{if(E.sec[z.id])recent.push({z,x:{b:{id:'s:'+z.id}},i:8,d:E.sec[z.id]})});recent.sort((a,b)=>b.d-a.d||b.i-a.i);
   const seen=new Set(),last=recent.filter(r=>!seen.has(r.x.b.id)&&seen.add(r.x.b.id)).slice(0,3);
   const next=E.list.filter(x=>x.lvl<8&&x.val>0).map(x=>({x,f:x.val/x.b.L[x.lvl]})).sort((a,b)=>b.f-a.f).slice(0,3);
-  $('badges').innerHTML=`${last.length?`<h3 class="bh" style="margin-top:0">Latest earned</h3>${last.map(r=>`<button class="brow" data-b="${esc(r.x.b.id)}"><span class="bsq md">${sprSvg(CRE[r.i],32)}</span><span class="bri"><b>${esc(r.x.b.n)}</b><span class="muted" style="font-size:12px">${CRE[r.i]} · ${esc(r.x.b.f(r.x.b.L[r.i]))} · dive #${r.d}</span></span></button>`).join('')}`:'<p class="muted" style="margin:0">Your first badges come with your first dives.</p>'}
+  $('badges').innerHTML=`${last.length?`<h3 class="bh" style="margin-top:0">Latest earned</h3>${last.map(r=>r.z?`<button class="brow" data-s="${r.z.id}"><span class="bsq md">${sprSvg('s:'+r.z.id,32)}</span><span class="bri"><b>${esc(r.z.n)}</b><span class="muted" style="font-size:12px">Secret · ${esc(r.z.d)} · dive #${r.d}</span></span></button>`:`<button class="brow" data-b="${esc(r.x.b.id)}"><span class="bsq md">${sprSvg(CRE[r.i],32)}</span><span class="bri"><b>${esc(r.x.b.n)}</b><span class="muted" style="font-size:12px">${CRE[r.i]} · ${esc(r.x.b.f(r.x.b.L[r.i]))} · dive #${r.d}</span></span></button>`).join('')}`:'<p class="muted" style="margin:0">Your first badges come with your first dives.</p>'}
     ${next.length?`<h3 class="bh">Next up</h3>${next.map(({x})=>bdgRow(x)).join('')}`:''}`;
 }
 function renderBadgePage(){const E=badgeEval(sorted());BDG=E;$('bdgCount2').textContent=bdgCountTxt(E);
@@ -771,7 +776,7 @@ function renderBadgePage(){const E=badgeEval(sorted());BDG=E;$('bdgCount2').text
     <div class="ladder" aria-label="Badge levels">${CRE.map((c,i)=>`<span>${sprSvg(c,28)}${i+1} ${c}</span>`).join('')}</div>
     <h3 class="bh">How you play</h3><div class="blist">${main.map(bdgRow).join('')}</div>
     <h3 class="bh">Deep cuts by category</h3><div class="blist">${cats.map(bdgRow).join('')}</div>
-    <h3 class="bh">Secret <span style="font-weight:400">· ${Object.keys(E.sec).length} of ${SECRETS.length} found</span></h3><div class="schips">${SECRETS.map(s=>E.sec[s.id]?`<button class="schip got" data-s="${s.id}">✓ ${esc(s.n)}</button>`:`<button class="schip" data-s="${s.id}" aria-label="Hidden secret badge">?</button>`).join('')}</div>`}
+    <h3 class="bh">Secret <span style="font-weight:400">· ${Object.keys(E.sec).length} of ${SECRETS.length} found</span></h3><div class="sgrid">${SECRETS.filter(s=>E.sec[s.id]).map(s=>`<button class="stile got" data-s="${s.id}" title="${esc(s.d)}"><span class="bsq md">${sprSvg('s:'+s.id,32)}</span><span>${esc(s.n)}</span></button>`).join('')}${SECRETS.filter(s=>!E.sec[s.id]).map(s=>`<button class="stile" data-s="${s.id}" aria-label="Hidden secret badge"><span class="bsq md">?</span></button>`).join('')}</div>`}
 const bdgClick=e=>{const t=e.target.closest('[data-b],[data-s]');if(!t||!BDG)return;if(t.dataset.b)openBadge(t.dataset.b);else openSecret(t.dataset.s)};
 $('badges').addEventListener('click',bdgClick);$('bdgPage').addEventListener('click',bdgClick);
 $('bdgAll').onclick=()=>showView('badges');$('bdgBack').onclick=()=>showView('dash');
@@ -783,7 +788,7 @@ function openBadge(id){const x=BDG.list.find(y=>y.b.id===id);if(!x)return;const 
   bdgShareFn=x.lvl?()=>openBadgeShare({n:b.n,c:CRE[x.lvl-1],l:x.lvl,txt:b.f(b.L[x.lvl-1]),day:x.at[x.lvl-1]}):null;
   $('bdgShare').classList.toggle('hidden',!x.lvl);showModal('bdgModal')}
 function openSecret(id){const s=SECRETS.find(y=>y.id===id),day=BDG.sec[id];
-  $('bdgBody').innerHTML=day?`<div class="row" style="gap:14px;flex-wrap:nowrap"><span class="bsq"><span class="sq">✓</span></span><div><h2 id="bdgTitle" style="margin:0;font-size:18px">${esc(s.n)}</h2><div class="muted">Secret badge · ${esc(s.d)}</div><div>First on <button class="lnk" data-day="${day}">dive #${day}</button></div></div></div>`
+  $('bdgBody').innerHTML=day?`<div class="row" style="gap:14px;flex-wrap:nowrap"><span class="bsq">${sprSvg('s:'+id,48)}</span><div><h2 id="bdgTitle" style="margin:0;font-size:18px">${esc(s.n)}</h2><div class="muted">Secret badge · ${esc(s.d)}</div><div>First on <button class="lnk" data-day="${day}">dive #${day}</button></div></div></div>`
     :`<h2 id="bdgTitle" style="margin:0 0 6px;font-size:18px">Secret badge</h2><p class="muted" style="margin:0">This one stays hidden until you earn it. Keep diving.</p>`;
   bdgShareFn=day?()=>openBadgeShare({n:s.n,c:null,l:0,txt:s.d,day}):null;
   $('bdgShare').classList.toggle('hidden',!day);showModal('bdgModal')}
@@ -792,14 +797,14 @@ $('bdgClose').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('
 $('bdgShare').onclick=()=>{const f=bdgShareFn;hideModal('bdgModal');if(f)f()};
 // levels and secrets that a save added, for the line under Save
 function badgeGains(pre,post){const out=[];post.list.forEach((x,i)=>{const p=pre.list[i].lvl;if(x.lvl>p)out.push({n:x.b.n,c:CRE[x.lvl-1],txt:`is now ${CRE[x.lvl-1]} (level ${x.lvl}) · ${x.b.f(x.b.L[x.lvl-1])}`})});
-  SECRETS.forEach(s=>{if(post.sec[s.id]&&!pre.sec[s.id])out.push({n:s.n,c:null,txt:`secret · ${s.d.charAt(0).toLowerCase()+s.d.slice(1)}`})});return out}
+  SECRETS.forEach(s=>{if(post.sec[s.id]&&!pre.sec[s.id])out.push({n:s.n,c:null,ic:'s:'+s.id,txt:`secret · ${s.d.charAt(0).toLowerCase()+s.d.slice(1)}`})});return out}
 // new badges after a save: pop-ups at the bottom, the next one half a second later above the last; they fade after a few seconds,
 // hovering or focusing pauses the whole stack, a tap or click opens the badges page
 let bpGen=0,bpTimer=0,bpLeft=0,bpStart=0,bpHold=false;
 function showGains(g){const box=$('bdgPop'),gen=++bpGen;clearTimeout(bpTimer);bpHold=false;
   if(!g.length&&box.children.length&&!REDUCED()){box.querySelectorAll('.bp').forEach(e=>e.classList.add('out'));setTimeout(()=>{if(gen===bpGen)box.innerHTML=''},420)}else box.innerHTML='';$('newBadges').classList.add('hidden');if(!g.length){$('savedNext').classList.add('hidden');return}
   const MAX=4,show=g.slice(0,MAX),more=g.length-show.length,gap=REDUCED()?0:500;
-  const html=show.map(x=>`<button class="bp" type="button"><span class="bsq sm">${x.c?sprSvg(x.c,24):'<span class="sq" style="font-size:16px;line-height:24px">✓</span>'}</span><span><span class="bpt">${x.c?'New badge level':'Secret badge'}</span><b>${esc(x.n)}</b><span class="bps">${esc(x.txt)}</span></span></button>`);
+  const html=show.map(x=>`<button class="bp" type="button"><span class="bsq sm">${sprSvg(x.c||x.ic,24)}</span><span><span class="bpt">${x.c?'New badge level':'Secret badge'}</span><b>${esc(x.n)}</b><span class="bps">${esc(x.txt)}</span></span></button>`);
   if(more)html.push(`<button class="bp more" type="button">+${more} more new badge${more>1?'s':''} · see all</button>`);
   html.forEach((h,i)=>setTimeout(()=>{if(gen===bpGen)box.insertAdjacentHTML('beforeend',h)},i*gap));
   bpLeft=4500+html.length*1300+(html.length-1)*gap;bpStart=Date.now();bpTimer=setTimeout(()=>bpEnd(gen),bpLeft)}
@@ -911,7 +916,7 @@ function drawShare(d,c=$('shareCanvas')){
   x.fillStyle='#8fa6bd';x.font=F(400,30);x.fillText('Krillion daily dive · tracked with Trackrill',W/2,1010);
 }
 // answers side: 1080×1350, each round with its points, question (up to 2 lines) and answer
-function drawAnswers(d,c,sub){c.width=1080;c.height=1410;const x=c.getContext('2d'),W=1080,H=1410;
+function drawAnswers(d,c,sub,head){c.width=1080;c.height=1410;const x=c.getContext('2d'),W=1080,H=1410;
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#103a62');g.addColorStop(1,'#04101f');x.fillStyle=g;x.fillRect(0,0,W,H);
   const F=(w,s)=>`${w} ${s}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
   const fit=s=>{if(x.measureText(s).width<=800)return s;while(s&&x.measureText(s+'…').width>800)s=s.slice(0,-1);return s.trimEnd()+'…'};
@@ -919,8 +924,8 @@ function drawAnswers(d,c,sub){c.width=1080;c.height=1410;const x=c.getContext('2
     return L.length<=2?L.map(fit):[fit(L[0]),fit(L.slice(1).join(' '))]};
   x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(700,40);x.fillText('TRACKRILL',80,110);
   x.fillStyle='#ffffff';x.font=F(700,44);x.fillText(sub||'Answers',80,168);
-  x.textAlign='right';x.fillStyle='#8fa6bd';x.font=F(600,40);x.fillText(`Day #${d.day} · ${d.total}`,W-80,110);
-  x.font=F(400,32);x.fillText(dateOf(d.day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),W-80,168);
+  x.textAlign='right';x.fillStyle='#8fa6bd';x.font=F(600,40);x.fillText(head?head[0]:`Day #${d.day} · ${d.total}`,W-80,110);
+  x.font=F(400,32);x.fillText(head?head[1]:dateOf(d.day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),W-80,168);
   (d.rounds||[]).slice(0,7).forEach((r,i)=>{const y=200+i*160,s=96;
     x.fillStyle='rgba(255,255,255,.08)';x.fillRect(80,y,W-160,1);
     x.fillStyle=TC[r.p];x.beginPath();if(x.roundRect)x.roundRect(80,y+32,s,s,20);else x.rect(80,y+32,s,s);x.fill();
@@ -937,7 +942,7 @@ function openShareWith(draw,name,text,back=null,link=null){const st=shareSt={dra
   $('shareMsg').textContent='';shareSideSet(0);$('shareModal').classList.remove('hidden')}
 function shareSideSet(s){const st=shareSt;if(!st)return;st.side=s;(s?st.back:st.draw)();
   $('shareSide').querySelectorAll('button').forEach(b=>{const on=+b.dataset.s===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  $('shareNote').textContent=!st.back?'No questions or answers on the card, so it won’t spoil the day for anyone.':s?'This side shows the questions and answers. Share it only with people who have already played this dive.':`No questions or answers on this side, so it won’t spoil the day. ${Tap} the card to see the side with answers.`;
+  $('shareNote').textContent=!st.back?'No questions or answers on the card, so it won’t spoil the day for anyone.':s?'This side shows the questions and answers. Share it only with people who have already played.':`No questions or answers on this side, so it won’t spoil the day. ${Tap} the card to see the side with answers.`;
   $('shareLinkRow').classList.toggle('hidden',s!==0||!st.link);
   shareFile=null;dlSoon=false;$('shareGo').classList.add('hidden');
   $('shareCanvas').toBlob(bl=>{if(!bl||shareSt!==st||st.side!==s)return;shareFile=new File([bl],s?st.name.replace(/\.png$/,'-answers.png'):st.name,{type:'image/png'});if(dlSoon){dlSoon=false;$('shareDl').click()}
@@ -957,7 +962,7 @@ function drawBadgeShare(o,c=$('shareCanvas')){
   x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(700,40);x.fillText('TRACKRILL',80,120);
   x.textAlign='right';x.font=F(600,40);x.fillText(o.c?'Badge':'Secret badge',W-80,120);
   x.fillStyle='#0e1622';x.beginPath();if(x.roundRect)x.roundRect(W/2-230,190,460,460,40);else x.rect(W/2-230,190,460,460);x.fill();
-  if(o.c){const s=24;x.save();x.translate(W/2-8*s,228);x.scale(s,s);SPR[o.c].forEach(([col,d])=>{x.fillStyle=col;x.fill(new Path2D(d))});x.restore()}
+  const ic=o.c||secIcon(o.n);if(ic){const s=24;x.save();x.translate(W/2-8*s,228);x.scale(s,s);SPR[ic].forEach(([col,d])=>{x.fillStyle=col;x.fill(new Path2D(d))});x.restore()}
   else{x.textAlign='center';x.fillStyle='#45c8f0';x.font=F(800,260);x.fillText('✓',W/2,510)}
   x.textAlign='center';x.fillStyle='#ffffff';x.font=F(800,76);x.fillText(o.n,W/2,760);
   x.fillStyle='#45c8f0';x.font=F(600,44);x.fillText(o.c?`${o.c} · level ${o.l} of 8`:'Secret badge',W/2,830);
@@ -972,8 +977,8 @@ $('latestShare').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.leng
 
 /* ---------- day view ---------- */
 let dayOpen=null, lastView='dash';
-function openDay(n){const cur=views.find(v=>!$('v-'+v).classList.contains('hidden'));if(cur&&cur!=='day')lastView=cur;dayOpen=n;showView('day')}
-$('dayBack').onclick=()=>{if(lastView==='hist'&&histMode==='cal'&&dayOpen!=null)calYM=ymOf(dayOpen);showView(lastView||'dash')};
+function openDay(n){const cur=views.find(v=>!$('v-'+v).classList.contains('hidden'));if(cur&&cur!=='day'){lastView=cur;viewY[cur]=scrollY}dayOpen=n;showView('day')}
+$('dayBack').onclick=()=>{if(lastView==='hist'&&histMode==='cal'&&dayOpen!=null)calYM=ymOf(dayOpen);if(['cat','explore','dash'].includes(lastView))backTo(lastView);else showView(lastView||'dash')};
 function stepDay(k){const ds=sorted(),i=ds.findIndex(x=>x.day===dayOpen);if(i<0)return;const j=i+k;if(j>=0&&j<ds.length){dayOpen=ds[j].day;renderDay();window.scrollTo(0,0)}}
 $('dayPrev').onclick=()=>stepDay(-1); $('dayNext').onclick=()=>stepDay(1);
 $('latestOpen').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.length===7);if(f.length)openDay(f.at(-1).day)};
@@ -1157,6 +1162,310 @@ function askImport(days,from,ex){const s=[...days].sort((a,b)=>a.day-b.day),have
 $('btnReset').onclick=e=>{const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=`${Tap} again to reset`;setTimeout(()=>{b.dataset.armed='';b.textContent='Delete all data'},4000);return}
   const back=extraSnap();commit('All data deleted.',()=>{store={v:DATA_V,days:seed()};if(!store.days.length)goalsSet([])},back);b.dataset.armed='';b.textContent='Delete all data';alertMsg('dataMsg','All data deleted.',false)};
 
+/* ---------- 1.7: look back (Explore tab, category pages, month recap, score spread, score chart options) ---------- */
+const isFull=d=>!!(d.rounds&&d.rounds.length===7);
+const isBlank=r=>r.un&&(r.a==='—'||r.a==='-'||!r.a.trim());
+// a dive's date in lists: short, with the year only when it isn't this year; the full date and dive number on hover
+// (formatters are kept, since making a new one per date is slow in long lists)
+const DF_S=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),DF_L=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dShort=n=>{const d=dateOf(n),y=d.getUTCFullYear();return DF_S.format(d)+(y===new Date().getFullYear()?'':` ${String(y).slice(2)}`)};
+const dLong=n=>`${DF_L.format(dateOf(n))} · dive #${n}`;
+const dLink=(n,cls='')=>`<button class="lnk dl ${cls}" data-day="${n}" title="${dLong(n)}">${dShort(n)}</button>`;
+const monYear=k=>`${MONTHS[k%12]} ${Math.floor(k/12)}`;
+const MONTH_MIN=5; // a month needs this many dives before it gets its own stats
+function monthsOf(days){const by=new Map();days.forEach(d=>{const k=ymOf(d.day);if(!by.has(k))by.set(k,[]);by.get(k).push(d)});return by}
+const goodMonths=by=>[...by.keys()].filter(k=>by.get(k).length>=MONTH_MIN).sort((a,b)=>b-a);
+const opts=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(t)}</option>`).join('');
+const FMTS=[['ex','With an example (“like X”)',q=>/\(like |like the |like an? /i.test(q)],['let','Letter and word rules',q=>LETTER.test(q)],['num','With a number threshold',q=>/\d/.test(q)]];
+const NOFMT='No special format';
+const fmtsOf=q=>{const o=FMTS.filter(f=>f[2](q)).map(f=>f[1]);return o.length?o:[NOFMT]};
+const answerHtml=r=>isBlank(r)?'<span class="muted">nothing typed</span>':r.un?`<span class="muted">typed “${esc(r.a)}”, not accepted</span>`:`<b>${esc(r.a)}</b>${r.pl?' <span class="pill">PL</span>':''}`;
+const qRow=(r,cat)=>`<div class="qr"><div class="qq">${esc(r.q)}${cat?` <span class="muted">· ${esc(r.cat)}</span>`:''}</div><div class="qa">${answerHtml(r)}</div><div class="qp" style="color:${TC[r.p]}">${r.p} <span class="muted">${TIER[r.p]}</span></div>${dLink(r.day,"qd")}</div>`;
+
+/* numbers for a set of dives, and a table that puts two sets side by side */
+function setStats(list){const tt=list.map(d=>d.total),R=allRounds(list.filter(isFull)),pcts=list.filter(d=>d.pct!=null).map(d=>d.pct),share=f=>R.length?R.filter(f).length/R.length*100:null;
+  const cats=CATS.map(c=>{const a=R.filter(r=>r.cat===c);return {c,n:a.length,avg:mean(a.map(r=>r.p))}}),ranked=cats.filter(x=>x.n>=4).sort((a,b)=>b.avg-a.avg);
+  return {n:list.length,avg:mean(tt),best:tt.length?Math.max(...tt):0,dc:share(r=>r.p>=85),miss:share(r=>r.p===0),pct:pcts.length>=3?mean(pcts):null,m:tt.reduce((x,y)=>x+y,0)*10,R,cats,top:ranked[0],low:ranked.length>1?ranked.at(-1):null}}
+function cmpTable(nA,a,nB,b,more){
+  const ch=(x,y,inv)=>x==null||y==null?'':(()=>{const v=r0(x-y);return v===0?'<span class="muted">same</span>':`<b style="color:${(v>0)!==!!inv?'var(--good)':'var(--bad)'}">${v>0?'+':''}${v}</b>`})();
+  const pct=x=>x==null?'–':r0(x)+'%';
+  const rows=[[more?'Dives':'Days logged',b.n,a.n,''],['Average',r0(b.avg),r0(a.avg),ch(a.avg,b.avg)],['Best day',b.best,a.best,ch(a.best,b.best)],
+    ['Deep cuts or better',pct(b.dc),pct(a.dc),ch(a.dc,b.dc)],['Misses',pct(b.miss),pct(a.miss),ch(a.miss,b.miss,true)],
+    ...(more&&(a.pct!=null||b.pct!=null)?[['Better than (avg)',pct(b.pct),pct(a.pct),ch(a.pct,b.pct)]]:[]),
+    ['Best category',b.top?esc(b.top.c):'–',a.top?esc(a.top.c):'–',''],['Weakest category',b.low?esc(b.low.c):'–',a.low?esc(a.low.c):'–','']];
+  return `<table class="mt"><tr><th></th><th class="n">${esc(nB)}</th><th class="n">${esc(nA)}</th><th class="n">Change</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</table>`}
+
+/* ---------- month vs month, any pair ---------- */
+let mvA=null,mvB=null;
+function renderMonth(days){
+  const by=monthsOf(days),ks=goodMonths(by),el=$('gMonth'),pick=$('monthPick');
+  const pair=ks.find(k=>by.has(k-1)&&by.get(k-1).length>=MONTH_MIN);
+  let A=pair??null,B=pair!=null?pair-1:null;
+  if(A==null&&ks.length>=2){A=ks[0];B=ks[1]}
+  if(A==null){$('monthTitle').textContent='Month vs month';pick.classList.add('hidden');el.querySelector('.gbody').classList.add('hidden');
+    const cur=by.get(ymOf(days.at(-1).day))||[];el.querySelector('.glock').innerHTML=`<div class="lock"><b>Needs two months with ${MONTH_MIN}+ days each</b><br>This month has ${cur.length} so far.<div class="bar"><i style="width:${Math.min(100,r0(cur.length/MONTH_MIN*100))}%"></i></div></div>`;return}
+  if(ks.includes(mvA)&&ks.includes(mvB)&&mvA!==mvB){A=mvA;B=mvB}else mvA=mvB=null;
+  el.querySelector('.gbody').classList.remove('hidden');el.querySelector('.glock').innerHTML='';
+  const yr=Math.floor(A/12)!==Math.floor(B/12)&&Math.abs(A-B)>1,nm=k=>yr?monYear(k):MONTHS[k%12],sh=k=>MONTHS[k%12].slice(0,3)+(yr?` ${Math.floor(k/12)}`:'');
+  $('monthTitle').textContent=`${nm(A)} vs ${nm(B)}`;
+  pick.classList.toggle('hidden',ks.length<3);
+  if(ks.length>=3){const o=ks.map(k=>[k,monYear(k)]);$('mvB').innerHTML=opts(o,B);$('mvA').innerHTML=opts(o,A)}
+  $('monthBody').innerHTML=cmpTable(sh(A),setStats(by.get(A)),sh(B),setStats(by.get(B)))}
+// picking the month that's already on the other side swaps the two
+$('mvA').onchange=$('mvB').onchange=e=>{const a=+$('mvA').value,b=+$('mvB').value,oldA=mvA,oldB=mvB,by=monthsOf(sorted()),ks=goodMonths(by);
+  const pr=ks.find(k=>ks.includes(k-1)),wasA=oldA??(pr??ks[0]),wasB=oldB??(pr!=null?pr-1:ks[1]);
+  mvA=a;mvB=b;if(a===b){if(e.target.id==='mvA')mvB=wasA;else mvA=wasB}
+  renderMonth(sorted());tableHints()};
+
+/* ---------- month recap ---------- */
+let mrM=null;
+function recapData(k,by){const list=by.get(k),s=setStats(list),tn=todayNum(),cur=tn!=null&&k>=ymOf(tn),prev=by.get(k-1),bestDays=list.filter(d=>d.total===s.best).map(d=>d.day);
+  const mp=s.R.length?Math.max(...s.R.map(r=>r.p)):0;
+  return {k,list,s,cur,prev:prev&&prev.length>=MONTH_MIN?setStats(prev):null,bestDays,mp,tops:mp>0?s.R.filter(r=>r.p===mp):[],tiers:[100,85,60,30,10,0].map(t=>[t,s.R.filter(r=>r.p===t).length])}}
+// one Recap card: last week or a month. It opens on the month in the first week after one ends, or when there's no last week
+let rcMode=null;
+function renderMonthRecap(days){
+  const by=monthsOf(days),ks=goodMonths(by),card=$('gRecap'),week=!card.classList.contains('hidden'),tn=todayNum(),now=tn!=null?ymOf(tn):Infinity,done=ks.find(k=>k<now);
+  const fresh=done===now-1&&dateOf(tn).getUTCDate()<=7,m=ks.length&&(!week||(rcMode?rcMode==='m':fresh));
+  card.classList.toggle('hidden',!week&&!ks.length);$('rcSeg').classList.toggle('hidden',!week||!ks.length);
+  $('rcSeg').querySelectorAll('button').forEach(b=>{const on=(b.dataset.r==='m')===!!m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('rcWeek').classList.toggle('hidden',!!m);$('rcMonth').classList.toggle('hidden',!m);if(!m)return;
+  const k=ks.includes(mrM)?mrM:(done??ks[0]),x=recapData(k,by),s=x.s;
+  const label=m=>monYear(m)+(m>=now?' so far':'');$('mrTitle').textContent=ks.length<2?label(k):'';
+  const sel=$('mrPick');sel.classList.toggle('hidden',ks.length<2);sel.innerHTML=opts(ks.map(m=>[m,label(m)]),k);
+  const li=[`Average <b>${r0(s.avg)}</b> per dive${x.prev?` (${deltaTxt(s.avg-x.prev.avg)} vs ${MONTHS[(k-1)%12]})`:''}`,
+    `Best dive: <b>${s.best}</b> <span class="muted">(${x.bestDays.slice(-3).map(d=>dLink(d)).join(', ')})</span>`];
+  if(x.tops.length)li.push(x.tops.length===1?`Best catch: <b>${esc(x.tops[0].a)}</b> for “${esc(x.tops[0].q)}” <span class="muted">(${x.mp}, ${TIER[x.mp]})</span>`:`Best catches: <b>${x.tops.length}</b> at ${x.mp} points <span class="muted">(${TIER[x.mp]})</span>, for example <b>${esc(x.tops.at(-1).a)}</b>`);
+  if(s.top)li.push(`Strongest: <b>${esc(s.top.c)}</b> (${r0(s.top.avg)} avg)${s.low?` · Toughest: <b>${esc(s.low.c)}</b> (${r0(s.low.avg)} avg)`:''}`);
+  li.push(`Depth: <b>${kmTxt(s.m)}</b>`);
+  $('mrBody').innerHTML=`<ul class="tight" style="margin:0">${li.map(t=>`<li>${t}</li>`).join('')}</ul>${s.R.length?`<p style="margin:10px 0 0;font-size:14px">${x.tiers.filter(t=>t[1]).map(([t,n])=>`${tierDot(t)}${n}× ${TIER[t]}`).join(' &nbsp;')}</p>`:''}`;
+  // other side of the card: the month's 7 best catches, rarest first when points are equal
+  const top7=s.R.filter(r=>r.p>0).sort((a,b)=>b.p-a.p||(a.picks??1e9)-(b.picks??1e9)).slice(0,7);
+  $('mrShare').onclick=()=>openShareWith(()=>drawRecap(x),`trackrill-${MONTHS[k%12].toLowerCase()}-${Math.floor(k/12)}.png`,`My ${monYear(k)}${x.cur?' so far':''} in Krillion: ${r0(s.avg)} on average, best ${s.best}`,top7.length===7?()=>drawAnswers({rounds:top7},$('shareCanvas'),'Best catches',[label(k),`${r0(s.avg)} per dive`]):null)}
+const kmTxt=m=>m>=1000?`${(m/1000).toLocaleString('en',{maximumFractionDigits:m>=1e5?0:1})} km`:`${r0(m)} m`;
+$('rcSeg').onclick=e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('on')){rcMode=b.dataset.r;segOn(b);morph($('rcBody'),()=>{renderRecap(sorted());renderMonthRecap(sorted())})}};
+$('mrPick').onchange=()=>{mrM=+$('mrPick').value;morph($('mrBody'),()=>renderMonthRecap(sorted()))};
+$('mrBody').addEventListener('click',e=>{const t=e.target.closest('[data-day]');if(t)openDay(+t.dataset.day)});
+function drawRecap(o){
+  const c=$('shareCanvas'),x=c.getContext('2d'),W=1080,H=1080,s=o.s,b=bearing(r0(s.avg));
+  c.width=W;c.height=H;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#103a62');g.addColorStop(1,'#04101f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const F=(w,z)=>`${w} ${z}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  const box=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fill()};
+  const fit=(t,w,z,max)=>{do x.font=F(w,z);while(x.measureText(t).width>max&&--z>18)};
+  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(700,40);x.fillText('TRACKRILL',80,120);
+  x.textAlign='right';x.font=F(600,40);x.fillText(`${monYear(o.k)}${o.cur?' so far':''}`,W-80,120);
+  x.textAlign='center';x.fillStyle='#ffffff';x.font=F(800,220);x.fillText(String(r0(s.avg)),W/2,380);
+  x.fillStyle='#b8c7d6';x.font=F(400,38);x.fillText('points per dive on average',W/2,442);
+  x.fillStyle=TC[b.t];x.font=F(700,56);x.fillText(b.n,W/2,522);
+  const T=[['Best dive',String(s.best)],['Depth',kmTxt(s.m)]];
+  if(o.mp)T.push(['Best catch',TIER[o.mp]+(o.tops.length>1?` ×${o.tops.length}`:'')]);
+  if(s.top)T.push(['Strongest category',s.top.c]);
+  T.forEach(([l,v],i)=>{const X=80+(i%2)*470,Y=580+Math.floor(i/2)*150;x.fillStyle='#ffffff14';box(X,Y,450,130,22);x.textAlign='left';x.fillStyle='#8fa6bd';x.font=F(400,28);x.fillText(l,X+28,Y+46);x.fillStyle='#ffffff';fit(v,700,44,394);x.fillText(v,X+28,Y+100)});
+  const tot=o.tiers.reduce((a,t)=>a+t[1],0);
+  if(tot){let X=80;const wAll=920;o.tiers.filter(t=>t[1]).forEach(([t,n])=>{const w=n/tot*wAll;x.fillStyle=TC[t];x.fillRect(X,900,Math.max(2,w-4),44);if(w>=54){x.textAlign='center';x.fillStyle=t===0?'#ffffff':'#0b1a2b';x.font=F(700,26);x.fillText(pctTxt(n/tot*100),X+(w-4)/2,931)}X+=w});
+    // names under the bar, spread evenly so short segments stay readable
+    x.font=F(400,24);const L=o.tiers.filter(t=>t[1]),ws=L.map(([t])=>x.measureText(TIER[t]).width+26),gap=(920-ws.reduce((a,w)=>a+w,0))/Math.max(1,L.length-1),gp=Math.min(gap,46);let lx=80;x.textAlign='left';
+    L.forEach(([t],i)=>{x.fillStyle=TC[t];x.beginPath();x.arc(lx+8,974,8,0,7);x.fill();x.fillStyle='#b8c7d6';x.fillText(TIER[t],lx+22,982);lx+=ws[i]+gp})}
+  x.textAlign='center';x.fillStyle='#8fa6bd';x.font=F(400,30);x.fillText('Krillion daily dive · tracked with Trackrill',W/2,1045)}
+
+/* ---------- daily score chart: lines to show, drag to zoom ---------- */
+const TR_KEY=KEY+'-trend',LONG=30,LONG_GATE=45;
+let trOn=(()=>{const d={d:1,a7:1,a30:0,avg:0};try{const s=JSON.parse(localStorage.getItem(TR_KEY));if(s&&typeof s==='object')for(const k in d)if(k in s)d[k]=s[k]?1:0}catch(_){}return d})();
+// trHist: the ranges you zoomed in from, so Zoom out goes back one step
+let trTools=false,trZoom=null,trHist=[],trSel=null,trDays=[];
+function trGo(z){if(z)trHist.push(trZoom);else trHist=[];trZoom=z;renderTrend(sorted())}
+function trBack(){trZoom=trHist.pop()||null;if(!trZoom)trHist=[];renderTrend(sorted())}
+function renderTrend(days){
+  const N=days.length,T=$('trendTools'),O=$('trOpt');
+  if(!gate('gTrend',N,GATE.trend,'The score trend')){[T,O,$('trInfo'),$('trOut')].forEach(e=>e.classList.add('hidden'));$('trendSub').textContent='';if(charts.cTrend){charts.cTrend.destroy();delete charts.cTrend}return}
+  const tot=days.map(d=>d.total),sub=css('--sub'),grid=css('--line'),acc=css('--acc'),acc2=css('--acc2'),avgC=css('--good');
+  let sum=0;const avail={d:1,a7:N>=GATE.avg7,a30:N>=LONG_GATE,avg:N>=GATE.avg7},on=k=>avail[k]&&trOn[k];
+  const L={d:{label:'Daily score',data:tot,borderColor:acc,backgroundColor:acc,borderWidth:1.5,tension:0},
+    a7:{label:'7-day average',data:tot.map((_,i)=>r0(mean(tot.slice(Math.max(0,i-6),i+1)))),borderColor:acc2,backgroundColor:acc2,borderWidth:2.5,pointRadius:0,borderDash:[6,4],tension:.3},
+    a30:{label:`${LONG}-dive average`,data:tot.map((_,i)=>i<LONG-1?null:r0(mean(tot.slice(i-LONG+1,i+1)))),borderColor:'#9877ff',backgroundColor:'#9877ff',borderWidth:2.5,pointRadius:0,tension:.3},
+    avg:{label:'Average so far',data:tot.map((t,i)=>{sum+=t;return r0(sum/(i+1))}),borderColor:avgC,backgroundColor:avgC,borderWidth:2,pointRadius:0,borderDash:[2,3],tension:.3}};
+  let show=Object.keys(L).filter(on);if(!show.length)show=['d'];
+  let lo=0,hi=N-1;
+  if(trZoom){lo=days.findIndex(d=>d.day>=trZoom[0]);hi=days.findLastIndex?days.findLastIndex(d=>d.day<=trZoom[1]):days.reduce((a,d,i)=>d.day<=trZoom[1]?i:a,-1);if(lo<0||hi-lo<2){trZoom=null;trHist=[];lo=0;hi=N-1}}
+  const vis=trDays=days.slice(lo,hi+1);
+  $('trendSub').textContent=show.length===1?(show[0]==='d'?'':`: ${L[show[0]].label}`):show[0]==='d'&&show.length===2?` and ${L[show[1]].label}`:'';
+  O.classList.toggle('hidden',N<GATE.avg7);T.classList.toggle('hidden',N<GATE.avg7||!trTools);O.setAttribute('aria-expanded',trTools);$('trInfo').classList.toggle('hidden',!!trZoom||!trTools);$('trOut').classList.toggle('hidden',!trZoom);
+  $('trLines').innerHTML=Object.keys(L).filter(k=>avail[k]).map(k=>`<button class="tg${show.includes(k)?' on':''}" data-l="${k}" aria-pressed="${show.includes(k)}"><i style="background:${L[k].borderColor}"></i>${L[k].label}</button>`).join('');
+  const Z=[[30,'Last 30'],[90,'Last 90']].filter(([n])=>N>n),cur=!trZoom?'all':hi===N-1&&Z.some(([n])=>n===vis.length)?String(vis.length):'';
+  $('trZoom').innerHTML=(Z.length?[['all','All'],...Z.map(([n,t])=>[String(n),t]).reverse()].map(([v,t])=>`<button data-z="${v}" class="${v===cur?'on':''}" aria-pressed="${v===cur}">${t}</button>`).join(''):'');$('trZoom').classList.toggle('hidden',!Z.length);
+  $('trInfo').textContent=`Drag ${TOUCH?'sideways ':''}across the chart to zoom in.`;
+  $('trOut').innerHTML=trZoom?`<div class="t"><span>${dShort(vis[0].day)} – ${dShort(vis.at(-1).day)}</span>, <span>average <b>${r0(mean(vis.map(d=>d.total)))}</b></span></div>${trHist.some(Boolean)?'<button class="o" data-z="out">Zoom out</button>':''}<button class="b" data-z="all">Show all</button>`:'';
+  const ds=show.map(k=>({...L[k],data:L[k].data.slice(lo,hi+1),...(k==='d'?{pointRadius:vis.length>60?1.5:2.5}:{})})),W=$('cTrend').parentNode.clientWidth;
+  const bands={id:'bands',beforeDatasetsDraw(c){const {ctx,chartArea:a,scales:{y}}=c;ctx.save();BEAR.forEach(b=>{const y1=y.getPixelForValue(Math.min(b.hi+1,700)),y0=y.getPixelForValue(b.lo);ctx.fillStyle=TC[b.t]+'14';ctx.fillRect(a.left,y1,a.right-a.left,y0-y1);ctx.fillStyle=TC[b.t];ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(b.n==='One in a krillion'?'1 in a krillion':b.n,a.right+6,(y0+Math.max(y1,a.top))/2);ctx.globalAlpha=1});ctx.restore()},
+    afterDraw(c){if(!trSel||Math.abs(trSel[1]-trSel[0])<4)return;const {ctx,chartArea:a}=c,x0=Math.max(a.left,Math.min(...trSel)),x1=Math.min(a.right,Math.max(...trSel));ctx.save();ctx.fillStyle=acc+'33';ctx.strokeStyle=acc;ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top);ctx.strokeRect(x0,a.top,x1-x0,a.bottom-a.top);ctx.restore()}};
+  chart('cTrend',{type:'line',plugins:[bands],data:{labels:vis.map(d=>dShort(d.day)),datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    layout:{padding:{right:92,top:trZoom?50:0}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>{const d=vis[it[0].dataIndex];return `Day #${d.day} · ${fmtDate(d.day)}`},afterTitle:it=>bearing(vis[it[0].dataIndex].total).n}}},
+    scales:{x:{ticks:{color:sub,maxTicksLimit:W<480?6:14},grid:{display:false}},y:{min:0,max:700,ticks:{color:sub,stepSize:100},grid:{color:grid}}}}})}
+$('trLines').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,live=[...$('trLines').children].filter(x=>x.classList.contains('on'));
+  if(b.classList.contains('on')&&live.length===1)return; // one line always stays
+  trOn[k]=b.classList.contains('on')?0:1;if(!DEMO)lsSet(TR_KEY,JSON.stringify(trOn));renderTrend(sorted());$('trLines').querySelector(`[data-l="${k}"]`).focus()};
+$('trOpt').onclick=()=>{trTools=!trTools;renderTrend(sorted())};
+$('gTrend').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const ds=sorted(),z=b.dataset.z;if(z==='out')trBack();else trGo(z==='all'?null:[ds.at(-(+z)).day,ds.at(-1).day])});
+if(!TOUCH)$('cTrend').addEventListener('dblclick',()=>{if(trZoom)trGo(null)});
+{const cv=$('cTrend'),X=e=>e.clientX-cv.getBoundingClientRect().left;cv.style.touchAction='pan-y';let pid=null;
+  const stop=()=>{pid=null;trSel=null;if(charts.cTrend)charts.cTrend.draw()};
+  cv.addEventListener('pointerdown',e=>{if(e.button||!charts.cTrend||trDays.length<4)return;pid=e.pointerId;trSel=[X(e),X(e)];try{cv.setPointerCapture(pid)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(pid!==e.pointerId||!trSel)return;trSel[1]=X(e);if(charts.cTrend)charts.cTrend.draw()});
+  cv.addEventListener('pointercancel',stop);
+  cv.addEventListener('pointerup',e=>{if(pid!==e.pointerId||!trSel)return;const [a,b]=[Math.min(...trSel),Math.max(...trSel)],c=charts.cTrend;stop();if(b-a<16||!c)return;
+    const at=v=>Math.max(0,Math.min(trDays.length-1,c.scales.x.getValueForPixel(Math.max(c.chartArea.left,Math.min(c.chartArea.right,v))))),i=at(a),j=at(b);
+    if(j-i<2)return;trGo([trDays[i].day,trDays[j].day])})}
+
+/* ---------- Explore tab ---------- */
+let exTab='q',exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:'new'},exOpen=new Set(),exMax={};
+const EX=[['q','Questions'],['range','Compare periods'],['build','Stat builder'],['reused','Reused answers']],EX_STEP=60;
+$('exSeg').innerHTML=EX.map(([k,t])=>`<button data-x="${k}">${t}</button>`).join('');
+$('exSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.x!==exTab){exTab=b.dataset.x;segOn(b);morph($('exBody'),renderExplore)}};
+function openExplore(tab){exTab=tab;showView('explore')}
+function renderExplore(){const days=sorted(),full=days.filter(isFull);
+  $('exSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.x===exTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  EX.forEach(([k])=>$('ex-'+k).classList.toggle('hidden',k!==exTab||!full.length));$('exEmpty').classList.toggle('hidden',!!full.length);
+  if(!full.length)return;
+  ({q:exQuestions,range:exRange,build:exBuild,reused:exReused})[exTab](days,full);requestAnimationFrame(tableHints)}
+
+// every question, grouped by category
+$('xTier').innerHTML+=[100,85,60,30,10,0].map(x=>`<option value="${x}">${TIER[x]} (${x})</option>`).join('');
+$('xCat').innerHTML+=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('xFmt').innerHTML+=[...FMTS.map(f=>f[1]),NOFMT].map(t=>`<option>${esc(t)}</option>`).join('');
+const exSorted=a=>exF.sort==='hi'?a.sort((x,y)=>y.p-x.p||y.day-x.day):exF.sort==='lo'?a.sort((x,y)=>x.p-y.p||y.day-x.day):a.reverse();
+let exGroups={};
+const exRows=c=>{const a=exGroups[c],m=exMax[c]||EX_STEP;return a.slice(0,m).map(r=>qRow(r)).join('')+(a.length>m?`<button class="o" data-more="${esc(c)}" style="margin-top:8px">Show ${Math.min(EX_STEP,a.length-m)} more of ${a.length-m}</button>`:'')+`<p style="margin:10px 0 4px"><button class="lnk" data-cat="${esc(c)}">${esc(c)} page</button></p>`};
+function exQuestions(days,full){const f=exF,q=f.q.trim().toLowerCase(),R=allRounds(full),active=!!(q||f.tier!==''||f.cat||f.fmt||f.pl);
+  $('xSearch').value!==f.q&&($('xSearch').value=f.q);$('xTier').value=f.tier;$('xCat').value=f.cat;$('xFmt').value=f.fmt;$('xPl').checked=f.pl;$('xSort').value=f.sort;$('xReset').classList.toggle('hidden',!active);
+  const hit=R.filter(r=>(!q||(r.q+' '+r.a).toLowerCase().includes(q))&&(f.tier===''||r.p===+f.tier)&&(!f.cat||r.cat===f.cat)&&(!f.fmt||fmtsOf(r.q).includes(f.fmt))&&(!f.pl||r.pl));
+  exGroups={};CATS.forEach(c=>{const a=hit.filter(r=>r.cat===c);if(a.length)exGroups[c]=exSorted(a)});
+  $('xCount').textContent=active?`${hit.length} of ${R.length} questions${hit.length?`, ${r0(mean(hit.map(r=>r.p)))} points on average`:''}`:`${R.length} questions, ${r0(mean(R.map(r=>r.p)))} points on average`;
+  const auto=active&&hit.length<=40||!!f.cat;
+  $('xList').innerHTML=hit.length?Object.entries(exGroups).map(([c,a])=>{const o=auto||exOpen.has(c);return `<details data-c="${esc(c)}"${o?' open':''}><summary><b>${esc(c)}</b><span class="muted" style="margin-left:auto;white-space:nowrap">${a.length} · ${r0(mean(a.map(r=>r.p)))} avg</span></summary><div class="xb">${o?exRows(c):''}</div></details>`}).join(''):'<p class="muted">No questions match these filters.</p>'}
+$('xList').addEventListener('toggle',e=>{const d=e.target,c=d.dataset&&d.dataset.c;if(!c||!exGroups[c])return;const b=d.querySelector('.xb');if(d.open){exOpen.add(c);if(!b.innerHTML)b.innerHTML=exRows(c)}else exOpen.delete(c)},true);
+const exChange=()=>{exF={q:$('xSearch').value,tier:$('xTier').value,cat:$('xCat').value,fmt:$('xFmt').value,pl:$('xPl').checked,sort:$('xSort').value};exMax={};renderExplore()};
+['xTier','xCat','xFmt','xPl','xSort'].forEach(id=>$(id).onchange=exChange);
+let exT=null;$('xSearch').oninput=()=>{clearTimeout(exT);exT=setTimeout(exChange,150)};
+$('xReset').onclick=()=>{clearTimeout(exT);exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:exF.sort};exOpen.clear();exMax={};renderExplore()};
+$('v-explore').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)return openDay(+d.dataset.day);const c=e.target.closest('[data-cat]');if(c)return openCat(c.dataset.cat);
+  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_STEP)+EX_STEP;m.closest('.xb').innerHTML=exRows(k)}});
+
+// periods, shared by Compare periods and the stat builder: the last 7, 30 or 90 dives, all time, or two dates
+const PERS=[['7','Last 7'],['30','Last 30'],['90','Last 90'],['all','All time'],['custom','From–to']],perOk=(v,N)=>!(+v>=N);
+function perDraw(id,cur,N){const had=$(id).contains(document.activeElement);$(id).innerHTML=PERS.map(([v,t])=>`<button class="tg${v===cur?' on':''}" data-p="${v}" aria-pressed="${v===cur}"${perOk(v,N)?'':` disabled title="Opens after more than ${v} dives"`}>${t}</button>`).join('');if(had)$(id).querySelector('.on').focus({preventScroll:true})}
+// the dives of a period; o holds the two dates, k and c name the date boxes, def is the range they start on
+function perPick(v,o,days,k,c,def){const cust=v==='custom',F=$(k+'From'+c),L=$(k+'To'+c);$(k+'Dates'+c).classList.toggle('hidden',!cust);
+  if(!cust)return {list:v==='all'?days:days.slice(-v),msg:''};
+  if(!o.from)o.from=isoOf(def[0].day);if(!o.to)o.to=isoOf(def.at(-1).day);
+  [[F,o.from],[L,o.to]].forEach(([e,x])=>{e.min=isoOf(days[0].day);e.max=isoOf(days.at(-1).day);if(e.value!==x)e.value=x});
+  const f=dayOfIso(o.from),l=dayOfIso(o.to),msg=f==null||l==null?'Pick both dates.':f>l?'The first date is after the second one.':'',list=msg?[]:days.filter(d=>d.day>=f&&d.day<=l);
+  return {list,msg:msg||(list.length?'':'No dives logged between these dates.')}}
+const isoOf=n=>dateOf(n).toISOString().slice(0,10),dayOfIso=s=>{const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)?BASE_DAY+Math.round((t-BASE_DATE)/864e5):null};
+
+// one period next to another
+let rg={a:'30',b:'all',A:{},B:{}};const RG_MIN=10;
+function exRange(days){const N=days.length,ok=N>=RG_MIN;$('rgBody').classList.toggle('hidden',!ok);$('rgLock').innerHTML=ok?'':lockHtml(N,RG_MIN,'Comparing periods');if(!ok)return;
+  if(!perOk(rg.a,N))rg.a='7';const all=rg.a==='all',B=[['all','All time'],['before','The dives just before it'],['custom','From–to']];
+  perDraw('rgA',rg.a,N);$('rgB').innerHTML=opts(B,rg.b);$('rgWith').classList.toggle('hidden',all);
+  const pa=perPick(rg.a,rg.A,days,'rg','',days.slice(-14)),list=pa.list,at=list.length?days.indexOf(list[0]):0,prev=days.slice(Math.max(0,at-list.length),at);
+  const pb=all||rg.b!=='custom'?(perPick('all',rg.B,days,'rg','2'),{list:all?[]:rg.b==='all'?days:prev,msg:''}):perPick('custom',rg.B,days,'rg','2',prev.length?prev:days);
+  const msg=pa.msg||(pb.msg&&`Compare with: ${pb.msg}`),other=pb.list,nameA=rg.a==='custom'?'These dates':PERS.find(p=>p[0]===rg.a)[1];
+  const kill=()=>['cRgSpread','cRgCatch','cRgWeb'].forEach(id=>{if(charts[id]){charts[id].destroy();delete charts[id]}});
+  $('rgOut').classList.toggle('hidden',!!msg);$('rgMsg').textContent=msg;if(msg){kill();return}
+  const a=setStats(list),none=!other.length,b=setStats(other),nameB=rg.b==='all'?'All time':rg.b==='before'?'Dives before':'Other dates',fd=x=>`${fmtDate(x[0].day)} – ${fmtDate(x.at(-1).day)} (#${x[0].day}–#${x.at(-1).day})`;
+  $('rgSpan').textContent=`${nameA}: ${fd(list)}${none?all?'':'. There are no dives before it to compare with.':rg.b==='all'?'':`. Compared with ${fd(other)}.`}`;
+  $('rgTable').innerHTML=none?`<table class="mt"><tr><th></th><th class="n">${esc(nameA)}</th></tr>${[['Dives',a.n],['Average',r0(a.avg)],['Best day',a.best],['Deep cuts or better',a.dc==null?'–':r0(a.dc)+'%'],['Misses',a.miss==null?'–':r0(a.miss)+'%'],['Best category',a.top?esc(a.top.c):'–'],['Weakest category',a.low?esc(a.low.c):'–']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>`:cmpTable(nameA,a,rg.b==='before'?'Before':nameB,b,true);
+  $('rgNote').classList.toggle('hidden',Math.min(a.n,none?a.n:b.n)>=14);$('rgNote').textContent='With this few dives, one good or bad day moves the numbers a lot.';
+  const sub=css('--sub'),grid=css('--line'),acc=css('--acc'),acc2=css('--acc2'),T=[0,10,30,60,85,100],sh=(s,t)=>s.R.length?s.R.filter(r=>r.p===t).length/s.R.length*100:0;
+  const spr=x=>BEAR.map(z=>x.filter(d=>bearing(d.total)===z).length),na=spr(list),nb=spr(other),mx=Math.max(...na),mst=BEAR.filter((_,i)=>na[i]===mx).map(z=>z.n);
+  chart('cRgSpread',{type:'bar',data:{labels:BEAR.map(z=>[...(z.t===100?['One in a','krillion']:[z.n]),`${z.lo}${z.hi<700?'–'+z.hi:'+'}`]),datasets:[{label:nameA,data:na.map(v=>v/list.length*100),backgroundColor:BEAR.map(z=>TC[z.t]),borderRadius:3},...(none?[]:[{label:nameB,data:nb.map(v=>v/other.length*100),backgroundColor:BEAR.map(z=>TC[z.t]+'55'),borderRadius:3}])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>BEAR[it[0].dataIndex].n,label:c=>`${c.dataset.label}: ${(c.datasetIndex?nb:na)[c.dataIndex]} of ${(c.datasetIndex?other:list).length} dives (${pctTxt(c.raw)})`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,font:{size:innerWidth<480?10:12}},grid:{display:false}},y:{ticks:{color:sub,callback:v=>v+'%'},grid:{color:grid}}}}});
+  $('spTxt').textContent=`${mst.length===1?`Most dives land in ${mst[0]}: ${mx} of ${list.length}`:`Most dives land in ${mst.slice(0,-1).join(', ')} and ${mst.at(-1)}: ${mx} each, of ${list.length}`}.${none?'':` Paler bars: ${nameB.toLowerCase()}.`}`;
+  $('rgCatchBox').classList.toggle('hidden',!a.R.length);$('rgWebBox').classList.toggle('hidden',!a.R.length);if(!a.R.length){['cRgCatch','cRgWeb'].forEach(id=>{if(charts[id]){charts[id].destroy();delete charts[id]}});return}
+  const two=!none&&b.R.length>0;
+  chart('cRgCatch',{type:'bar',data:{labels:T.map(t=>t===100?['One in a','krillion']:TIER[t]),datasets:[{label:nameA,data:T.map(t=>sh(a,t)),backgroundColor:acc,borderRadius:3},...(two?[{label:nameB,data:T.map(t=>sh(b,t)),backgroundColor:acc2,borderRadius:3}]:[])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'x',intersect:false},plugins:{legend:{display:two,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>`${TIER[T[it[0].dataIndex]]} (${T[it[0].dataIndex]} pts)`,label:c=>`${c.dataset.label}: ${pctTxt(c.raw)} of answers`}}},scales:{x:{ticks:{color:sub,maxRotation:0,autoSkip:false,callback:function(v,i){return this.chart.width<480?String(T[i]):this.chart.data.labels[i]}},grid:{display:false}},y:{ticks:{color:sub,callback:v=>v+'%'},grid:{color:grid}}}}});
+  const NARROW=innerWidth<480,val=(s,i)=>s.cats[i].n>=4?r0(s.cats[i].avg):null,TK=[10,30,60,85,100],top=Math.max(60,...CATS.map((_,i)=>Math.max(val(a,i)||0,two?val(b,i)||0:0))),rmax=TK.find(v=>v>=top)||100;
+  chart('cRgWeb',{type:'radar',data:{labels:a.cats.map((x,i)=>[...(NARROW&&x.c.includes(' & ')?x.c.replace(' & ',' &\n').split('\n'):[x.c]),x.n>=4?`${val(a,i)}${two&&val(b,i)!=null?` (${val(b,i)})`:''}`:'too few']),datasets:[{label:nameA,data:CATS.map((_,i)=>val(a,i)),spanGaps:true,borderColor:acc,backgroundColor:acc+'26',borderWidth:2,pointBackgroundColor:acc,pointRadius:3,pointHitRadius:12},...(two?[{label:nameB,data:CATS.map((_,i)=>val(b,i)),spanGaps:true,borderColor:acc2,backgroundColor:'transparent',borderDash:[5,4],borderWidth:2,pointBackgroundColor:acc2,pointRadius:3,pointHitRadius:12}]:[])]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},plugins:{legend:{display:two,labels:{color:sub,boxWidth:14}},tooltip:{callbacks:{title:it=>CATS[it[0].dataIndex],label:c=>`${c.dataset.label}: ${c.raw} avg · ${(c.datasetIndex?b:a).cats[c.dataIndex].n} answers`}}},
+      scales:{r:{min:0,max:rmax,afterBuildTicks:s=>{s.ticks=TK.filter(v=>v<=rmax).map(v=>({value:v}))},ticks:{backdropColor:'transparent',color:sub,font:{size:10}},grid:{color:grid},angleLines:{color:grid},pointLabels:{color:sub,font:{size:NARROW?11:12}}}}}})}
+const rgGo=()=>morph($('rgOut'),renderExplore);
+$('rgA').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.p!==rg.a){rg.a=b.dataset.p;segOn(b);rgGo()}};$('rgB').onchange=()=>{rg.b=$('rgB').value;rgGo()};
+[['rgFrom','A','from'],['rgTo','A','to'],['rgFrom2','B','from'],['rgTo2','B','to']].forEach(([id,k,f])=>$(id).onchange=()=>{rg[k][f]=$(id).value||' ';renderExplore()});
+
+// stat builder: a measure, a split and filters
+const BM=[['avg','Average points',a=>mean(a.map(r=>r.p)),v=>String(r0(v)),100],['dc','Deep-cut rate (85+)',a=>a.filter(r=>r.p>=85).length/a.length*100,pctTxt,0],['rare','Rare-or-better rate (60+)',a=>a.filter(r=>r.p>=60).length/a.length*100,pctTxt,0],['miss','Miss rate (0 points)',a=>a.filter(r=>r.p===0).length/a.length*100,pctTxt,0]];
+const WDN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const BS=[['cat','Category',r=>[r.cat]],['sub','Sub-topic',r=>{const v=subsOf(r.q),o=SUBS.filter((_,i)=>v[i]).map(s=>s[0]);return o.length?o:['No sub-topic']}],['fmt','Question format',r=>fmtsOf(r.q)],['month','Month',r=>[ymOf(r.day)]],['wd','Weekday',r=>[(dateOf(r.day).getUTCDay()+6)%7]]];
+const B0={m:'avg',s:'cat',cat:'',pl:'',per:'all'},BD_HIDE=4,BD_FEW=10;let bd={...B0},bdD={};
+function exBuild(days,full){const ok=full.length>=GATE.sw;$('bdBody').classList.toggle('hidden',!ok);$('bdLock').innerHTML=ok?'':lockHtml(full.length,GATE.sw,'The stat builder');if(!ok)return;
+  if(!perOk(bd.per,days.length))bd.per='all';const pp=perPick(bd.per,bdD,days,'bd','',days.slice(-14));if(bd.s==='cat')bd.cat='';
+  $('bdM').innerHTML=opts(BM,bd.m);$('bdS').innerHTML=opts(BS,bd.s);$('bdCat').innerHTML=opts([['','All categories'],...CATS.map(c=>[c,c])],bd.cat);$('bdCat').disabled=bd.s==='cat';
+  $('bdPl').innerHTML=opts([['','All answers'],['1','Polish answers only'],['0','Without Polish answers']],bd.pl);perDraw('bdPer',bd.per,days.length);
+  // ready-made examples; the category one uses your weakest category with enough questions
+  const all=allRounds(full),low=CATS.map(c=>{const a=all.filter(r=>r.cat===c);return {c,n:a.length,v:mean(a.map(r=>r.p))}}).filter(x=>x.n>=12).sort((a,b)=>a.v-b.v)[0],nPl=all.filter(r=>r.pl).length;
+  const E=[['Where do I miss most?',{m:'miss'}],['Which topics go deep?',{m:'dc',s:'sub'}],...(low&&monthsOf(full).size>1?[[`Am I improving at ${low.c}?`,{s:'month',cat:low.c}]]:[]),...(nPl>=20?[['Where do Polish answers pay off?',{pl:'1'}]]:[])];
+  $('bdEx').innerHTML=E.map(([t,o],i)=>`<button class="tg${JSON.stringify({...B0,...o})===JSON.stringify(bd)?' on':''}" data-i="${i}">${esc(t)}</button>`).join('');
+  $('bdEx').onclick=e=>{const b=e.target.closest('button');if(b){bd={...B0,...E[+b.dataset.i][1]};morph($('bdOut'),renderExplore)}};
+  const R=allRounds(pp.list.filter(isFull)).filter(r=>(!bd.cat||r.cat===bd.cat)&&(bd.pl===''||!!r.pl===(bd.pl==='1')));
+  const M=BM.find(x=>x[0]===bd.m),S=BS.find(x=>x[0]===bd.s),out=$('bdOut');
+  if(pp.msg){out.innerHTML=`<p class="err" style="margin:0">${pp.msg}</p>`;return}
+  if(!R.length){out.innerHTML='<p class="muted">No answers match these filters.</p>';return}
+  if(bd.m==='miss'&&bd.pl==='1'){out.innerHTML='<p class="muted">Only accepted answers can be tagged Polish, so a miss never counts as one. Pick another measure to see how your Polish answers do.</p>';return}
+  const g=new Map();R.forEach(r=>S[2](r).forEach(k=>{if(!g.has(k))g.set(k,[]);g.get(k).push(r)}));
+  const nm=k=>bd.s==='month'?monYear(k):bd.s==='wd'?WDN[k]:k;
+  let rows=[...g].map(([k,a])=>({k,n:a.length,v:a.length>=BD_HIDE?M[2](a):null}));
+  rows.sort(bd.s==='month'||bd.s==='wd'?(a,b)=>a.k-b.k:(a,b)=>(b.v!=null)-(a.v!=null)||b.v-a.v||b.n-a.n);
+  const base=M[2](R),mx=M[4]||Math.max(10,base,...rows.map(x=>x.v||0)),few=rows.some(x=>x.n<BD_FEW),multi=bd.s==='sub'||bd.s==='fmt';
+  out.innerHTML=`<p style="margin:0 0 10px"><b>${esc(M[1])} by ${esc(S[1].toLowerCase())}</b><br><span class="muted">Overall: <b style="color:var(--ink)">${M[3](base)}</b> across ${R.length.toLocaleString('en')} answers, marked by the line.</span></p>
+    <table class="bt"><tr><th>${esc(S[1])}</th><th class="bc"></th><th class="n">${bd.m==='avg'?'Average':'Rate'}</th><th class="n">Answers</th></tr>${rows.map(x=>`<tr class="${x.n<BD_FEW?'few':''}"><td>${esc(nm(x.k))}</td><td class="bc"><div class="bb"><i style="width:${x.v==null?0:Math.min(100,x.v/mx*100)}%"></i><u style="left:${Math.min(100,base/mx*100)}%"></u></div></td><td class="n"><b>${x.v==null?'–':M[3](x.v)}</b></td><td class="n">${x.n}</td></tr>`).join('')}</table>
+    ${few?`<p class="muted" style="margin:8px 0 0">Faded rows have fewer than ${BD_FEW} answers, so they can swing a lot with one more dive${rows.some(x=>x.v==null)?`; under ${BD_HIDE} there’s no figure`:''}.</p>`:''}${multi?`<p class="muted" style="margin:8px 0 0">A question can count in more than one row.</p>`:''}`}
+[['bdM','m'],['bdS','s'],['bdCat','cat'],['bdPl','pl']].forEach(([id,k])=>$(id).onchange=()=>{bd[k]=$(id).value;morph($('bdOut'),renderExplore)});
+
+$('bdPer').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.p!==bd.per){bd.per=b.dataset.p;segOn(b);morph($('bdOut'),renderExplore)}};
+[['bdFrom','from'],['bdTo','to']].forEach(([id,f])=>$(id).onchange=()=>{bdD[f]=$(id).value||' ';renderExplore()});
+
+// all reused answers
+let ruSort='n';
+function reusedOf(R){const g=new Map();R.forEach(r=>{if(r.un)return;const k=r.a.trim().toLowerCase();if(!g.has(k))g.set(k,[]);g.get(k).push(r)});return [...g.values()].filter(a=>a.length>1)}
+function exReused(days,full){const a=reusedOf(allRounds(full)),el=$('ruList');$('ruSort').value=ruSort;$('ruTop').classList.toggle('hidden',!a.length);
+  if(!a.length){el.innerHTML='<p class="muted" style="margin:0">No answer used twice yet. They’ll show up here with every question they answered.</p>';return}
+  a.sort(ruSort==='n'?(x,y)=>y.length-x.length||y.at(-1).day-x.at(-1).day:ruSort==='new'?(x,y)=>y.at(-1).day-x.at(-1).day:(x,y)=>mean(y.map(r=>r.p))-mean(x.map(r=>r.p))||y.length-x.length);
+  $('ruCount').textContent=`${a.length} answer${a.length>1?'s':''} used more than once`;
+  el.innerHTML=a.map(x=>`<div class="ru"><div><b>${esc(x.at(-1).a)}</b> <span class="muted">×${x.length} · ${r0(mean(x.map(r=>r.p)))} avg</span></div>${x.map(r=>`<div class="rq"><span>${esc(r.q)}</span><b style="color:${TC[r.p]}">${r.p}</b>${dLink(r.day)}</div>`).join('')}</div>`).join('')}
+$('ruSort').onchange=()=>{ruSort=$('ruSort').value;renderExplore()};
+$('curio').addEventListener('click',e=>{if(e.target.closest('[data-go="reused"]'))openExplore('reused')});
+
+/* ---------- category page ---------- */
+let catOpen=CATS[0],catBack='dash';const viewY={};
+const curView=()=>views.find(v=>!$('v-'+v).classList.contains('hidden'));
+function openCat(c){const cur=curView();if(cur!=='cat'&&cur!=='day'){catBack=cur||'dash';viewY[catBack]=scrollY}catOpen=c;showView('cat')}
+function backTo(v){showView(v);window.scrollTo(0,viewY[v]||0)}
+$('catBack').onclick=()=>backTo(catBack);
+$('catPick').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');$('catPick').onchange=()=>{catOpen=$('catPick').value;morph($('catBody'),renderCat)};
+function renderCat(){const full=sorted().filter(isFull),R=allRounds(full),a=R.filter(r=>r.cat===catOpen),n=a.length,el=$('catBody');$('catPick').value=catOpen;
+  const kill=()=>{if(charts.cCat){charts.cCat.destroy();delete charts.cCat}};
+  if(!n){kill();el.innerHTML='<p class="muted">No questions in this category yet.</p>';return}
+  const avg=mean(a.map(r=>r.p)),hi=a.filter(r=>r.p>=85).length,z=a.filter(r=>r.p===0),ranked=CATS.map(c=>{const x=R.filter(r=>r.cat===c);return {c,n:x.length,v:mean(x.map(r=>r.p))}}).filter(x=>x.n>=4).sort((x,y)=>y.v-x.v),pos=ranked.findIndex(x=>x.c===catOpen)+1;
+  const k=[['Average',r0(avg),pos&&ranked.length>1?`${ordinal(pos)} of your ${ranked.length} categories`:'points per answer'],['Questions',n,`${pc(n,R.length)} of all`],['Deep cuts or better',pc(hi,n),`${hi} answer${hi===1?'':'s'}`],['Misses',pc(z.length,n),`${z.length} question${z.length===1?'':'s'}`]];
+  const best=a.filter(r=>r.p>=60).sort((x,y)=>y.p-x.p||y.day-x.day),subs=SUBS.map(([s],i)=>{const x=a.filter(r=>subsOf(r.q)[i]);return {s,n:x.length,v:mean(x.map(r=>r.p)),hi:x.filter(r=>r.p>=85).length}}).filter(x=>x.n>=4).sort((x,y)=>y.v-x.v),CAP=5;
+  const list=(t,x,none)=>`<h3 class="bkh">${t}</h3>${x.length?x.slice(0,CAP).map(r=>qRow(r)).join('')+(x.length>CAP?`<details class="more"><summary class="lnk">Show ${x.length-CAP} more</summary>${x.slice(CAP).map(r=>qRow(r)).join('')}</details>`:''):`<p class="muted" style="margin:0">${none}</p>`}`;
+  el.innerHTML=`<div class="grid kpis">${k.map(([l,v,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>
+    <h3 class="bkh">Trend</h3>${n>=5?`<div class="chart" style="height:220px"><canvas id="cCat"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:13px">Each dot is one answer, in its tier colour.${n>=12?' The line is the average of the last 10.':''}</p>`:`<p class="muted" style="margin:0">Shows from 5 questions in this category.</p>`}
+    ${list('Best catches',best,'No answer at 60 or more here yet.')}
+    ${list('Questions that got away',z.slice().reverse(),'No misses in this category.')}
+    ${subs.length?`<h3 class="bkh">Sub-topics</h3><table><tr><th>Sub-topic</th><th class="n">Questions</th><th class="n">Avg</th><th class="n">85+</th></tr>${subs.map(x=>`<tr><td>${esc(x.s)}</td><td class="n">${x.n}</td><td class="n">${r0(x.v)}</td><td class="n">${pc(x.hi,x.n)}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:13px">From 4 questions. A question can count in more than one.</p>`:''}
+    <p style="margin:16px 0 0"><button class="o" id="catAll">See all ${n} question${n===1?'':'s'}</button></p>`;
+  $('catAll').onclick=()=>{exF={q:'',tier:'',cat:catOpen,fmt:'',pl:false,sort:'new'};exMax={};openExplore('q')};
+  if(n<5){kill();return}
+  const sub=css('--sub'),grid=css('--line'),p=a.map(r=>r.p),acc=css('--acc');
+  chart('cCat',{type:'line',data:{labels:a.map(r=>dShort(r.day)),datasets:[...(n>=12?[{label:'Average of the last 10',data:p.map((_,i)=>i<9?null:r0(mean(p.slice(i-9,i+1)))),borderColor:acc,backgroundColor:acc,borderWidth:2.5,pointRadius:0,tension:.3}]:[]),{label:'Points',data:p,showLine:false,clip:false,borderColor:p.map(x=>TC[x]),backgroundColor:p.map(x=>TC[x]),pointRadius:n>120?2:4}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`Day #${a[it[0].dataIndex].day} · ${fmtDate(a[it[0].dataIndex].day)}`,label:c=>c.dataset.label==='Points'?`${isBlank(a[c.dataIndex])?'nothing typed':a[c.dataIndex].a}: ${c.raw} (${TIER[c.raw]})`:`${c.dataset.label}: ${c.raw}`}}},
+      scales:{x:{ticks:{color:sub,maxTicksLimit:innerWidth<480?6:12,maxRotation:0},grid:{display:false}},y:{min:0,max:105,afterBuildTicks:s=>{s.ticks=[0,30,60,85,100].map(v=>({value:v}))},ticks:{color:sub},grid:{color:grid}}}}})}
+$('catBody').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)openDay(+d.dataset.day)});
+$('catTable').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c)openCat(c.dataset.cat)});
+
 /* ---------- nav ---------- */
 // page slide: the page you leave moves out one way while the new one comes in from the other, by the tabs' order;
 // pages without a tab sit just after the tab they open from; a new tap finishes any slide still running; off with reduced motion
@@ -1172,24 +1481,25 @@ function slideRun(v,s){const old=s.old,el=$('v-'+v);old.classList.remove('slidel
   old.style.top=s.r.top+'px';old.style.left=s.r.left+'px';old.style.width=s.r.width+'px';old.inert=true;old.classList.add('vout',s.dir>0?'outl':'outr');
   viewOut={el:old,tm:setTimeout(endViewOut,450)};old.addEventListener('animationend',e=>{if(e.target===old)endViewOut()},{once:true});
   el.classList.remove('viewin','slidel','slider');void el.offsetWidth;el.classList.add(s.dir>0?'slider':'slidel')}
-const views=['dash','add','hist','data','day','badges'];
+const views=['dash','add','hist','explore','data','day','badges','cat'];
 {const sv0=showView;showView=function(v){const s=slideStart(v);sv0(v);if(s)slideRun(v,s);else $('v-'+v).classList.remove('slidel','slider')}}
 $('goDash').onclick=()=>showView('dash');
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(DEMO)exitDemo(true);
+  // the example dives can be explored too; any other tab, or Dashboard pressed on the dashboard itself, closes the example
+  if(DEMO&&!(b.dataset.v==='explore'||(b.dataset.v==='dash'&&curView()!=='dash')))exitDemo(true);
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
   showView(b.dataset.v);};
 function showView(v){if(v==='data'){renderBackupInfo();}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='badges'){renderBadgePage();document.querySelector('#nav button[data-v=dash]').classList.add('on')} window.scrollTo(0,0)}
+  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='badges'){renderBadgePage();document.querySelector('#nav button[data-v=dash]').classList.add('on')} window.scrollTo(0,0)}
 function renderHdr(){const d=sorted(),N=d.length;$('hdr').textContent=DEMO?'Example · made-up dives':N?`${N} day${N>1?'s':''} · #${d[0].day}–#${d.at(-1).day}`:''}
 // after a change, redraw only the view on screen; the others redraw when opened
-function renderAll(){renderHdr();const v=views.find(x=>!$('v-'+x).classList.contains('hidden'))||'dash';if(v==='dash')renderDash();if(v==='hist')renderHist();if(v==='day')renderDay();if(v==='badges')renderBadgePage()}
+function renderAll(){renderHdr();const v=views.find(x=>!$('v-'+x).classList.contains('hidden'))||'dash';if(v==='dash')renderDash();if(v==='hist')renderHist();if(v==='day')renderDay();if(v==='explore')renderExplore();if(v==='cat')renderCat();if(v==='badges')renderBadgePage()}
 const THEME_KEY='krillion-theme';
 function themeMode(){try{return localStorage.getItem(THEME_KEY)||'auto'}catch(_){return 'auto'}}
 function applyTheme(){const m=themeMode(),root=document.documentElement,v=root.dataset.theme;
   const eff=m!=='auto'?m:(v==='dark'||v==='light'?v:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-  if(root.dataset.mode!==eff){root.dataset.mode=eff;if(document.readyState!=='loading'&&typeof renderDash==='function')renderDash()}
+  if(root.dataset.mode!==eff){root.dataset.mode=eff;if(document.readyState!=='loading'&&typeof renderDash==='function'){renderDash();const cv=curView();if(cv==='explore')renderExplore();if(cv==='cat')renderCat()}}
   $('themeSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.t===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('themeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(THEME_KEY,b.dataset.t)}catch(_){}applyTheme()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(_){}
@@ -1289,9 +1599,15 @@ function pasteDiag(t){t=String(t||'');
 
 // practice dive for the tutorial: read like a real one, never saved
 let sampleMode=false;
-function sampleText(){const tn=todayNum()??BASE_DAY+60;let n=tn;const have=new Set(store.days.map(d=>d.day));while(have.has(n)&&n>1)n--;
-  const R=[['Name a country in South America','Uruguay',60,412],['Name a brand of sneakers','Asics',30,1893],['Name a famous painter','Caravaggio',85,96],['Name an animal that lives in the ocean','Sea cucumber',85,71],['Name a fruit that is red','Strawberry',10,5210],['Name a sport played with a racket','Padel',60,388],['Name a European capital','Ljubljana',60,301]];
-  return `KRILLION\nDive #${n} complete\n390\n-3,900m\nbetter than 71% of today's players\nthe catch\ntap a round for every answer\n`+R.map(([q,a,p,k],i)=>`\n${i+1}\n\n${q}\n\n${a}\n\n${k} other players chose this\n\n${p}\n+\n`).join('')+'logbook\n'}
+const SAMPLES=[
+  {pct:71,r:[['Name a country in South America','Uruguay',60,412],['Name a brand of sneakers','Asics',30,1893],['Name a famous painter','Caravaggio',85,96],['Name an animal that lives in the ocean','Sea cucumber',85,71],['Name a fruit that is red','Strawberry',10,5210],['Name a sport played with a racket','Padel',60,388],['Name a European capital','Ljubljana',60,301]]},
+  {pct:44,r:[['Name a movie with a ghost in it','Beetlejuice',60,420],['Name a car brand','Lancia',85,102],['Name a vegetable that grows underground','Carrot',10,6120],['Name an Olympic sport','Fencing',30,1540],['Name a country in Africa','Eritrea',60,377],['Name a chemical element','"Unobtainium"',0,null],['Name a job that needs a uniform','Pilot',30,2011]]},
+  {pct:89,r:[['Name an island in the Mediterranean','Gozo',85,88],['Name a type of pasta','Orecchiette',60,455],['Name a video game character','Geralt',60,512],['Name a bird that cannot fly','Kakapo',85,64],['Name a supermarket chain','Lidl',30,1720],['Name a Roman god','Janus',60,346],['Name a tennis player','Hubert Hurkacz',85,59]]},
+  {pct:23,r:[['Name a song by The Beatles','Yesterday',10,4890],['Name a dessert','Tiramisu',30,2240],['Name a city in Italy','Rome',10,7012],['Name an app you use every day','Shazam',60,298],['Name a sport played on ice','Curling',30,1985],['Name a mammal that lays eggs','Echidna',60,403],['Name a famous queen','—',0,null]]}];
+const SAMPLE_KEY='trackrill-practice';
+function sampleText(){const si=(+lsGet(SAMPLE_KEY)||0)%SAMPLES.length;lsSet(SAMPLE_KEY,String(si+1));const {pct,r:R}=SAMPLES[si],sum=R.reduce((x,r)=>x+r[2],0);
+  const tn=todayNum()??BASE_DAY+60;let n=tn;const have=new Set(store.days.map(d=>d.day));while(have.has(n)&&n>1)n--;
+  return `KRILLION\nDive #${n} complete\n${sum}\n-${(sum*10).toLocaleString('en')}m\nbetter than ${pct}% of today's players\nthe catch\ntap a round for every answer\n`+R.map(([q,a,p,k],i)=>`\n${i+1}\n\n${q}\n\n${a}${k==null?'':`\n\n${k} other players chose this`}\n\n${p}\n+\n`).join('')+'logbook\n'}
 let SAMPLE_TXT='';
 
 // tutorial

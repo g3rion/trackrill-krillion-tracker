@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.7.0 (22 December 2026)
+
+Look back: ways to browse everything you've logged.
+
+- **Explore tab: Questions.** Every question you've had, grouped by category, with your answer and points. Search, and filter by tier, question format or Polish answers.
+- **Explore tab: Compare periods.** Stats for your last 7, 30 or 90 dives, all time or any two dates, next to another period, including how your scores spread across the bearings.
+- **Explore tab: Stat builder.** Pick what to measure (average points, deep-cut rate or miss rate), how to split it, and which answers to count. You get a chart and a table. Rows with under 10 answers are faded.
+- **Explore tab: Reused answers.** Every answer you've given more than once, with the questions each one answered.
+- **Category pages.** Tap a category in the skill web or the table.
+- **Month recap.** Switch the Recap card from last week to a month. It can be shared as an image: a side without questions or answers, and one with the month's 7 best catches.
+- **Month vs month** compares any two months.
+- **Daily score chart.** Drag across it to zoom in. **Zoom out** goes back one step and **Show all** returns to every dive. Pick the lines under Options, including a new 30-dive average.
+- **20 new secret badges**, 28 in all. Each has its own pixel icon, shown once you earn it; until then it stays a question mark.
+- **Badge count.** Badges and their levels are counted separately, e.g. "12 of 53 badges · 20 of 200 levels". Latest earned now includes secrets.
+- **Tutorial.** Four practice dives instead of one.
+- **Smoother switching inside a page.** Moving between the parts of Explore, last week and month in the Recap, list and calendar in History, or two categories stretches the card and fades the old content into the new. Off when your device asks for less motion.
+- Fixed: restarting the tutorial right after finishing it could make it disappear.
+
 ## 1.6.5 (22 December 2026)
 
 - **Full page slides.** On a wide window, the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing.
