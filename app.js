@@ -36,7 +36,7 @@ const ruleCat=q=>{for(const [c,r] of RULES) if(r.test(q)) return c; return null}
 const STOPW=new Set(['name','something','type','types','that','with','from','have','your','like','count','only','word','words','what','which','they','their','this','there','than','more','most','other','also','over','under','into','used','uses','does','dont','don’t','doesn','isn','aren','named','name’s','called','known','thing','things','someone','anything','each','every','least','some']);
 const qWords=q=>[...new Set((q.toLowerCase().match(/\p{L}{4,}/gu)||[]).filter(w=>!STOPW.has(w)))];
 // learns from saved days: same question -> same category; words from questions whose category you changed; answers you tagged Polish
-function learnIdx(){const q=new Map(),a=new Map(),w={},all={};
+function learnIdx(){const q=new Map(),a=new Map(),w=Object.create(null),all=Object.create(null);
   for(const d of sorted())for(const r of d.rounds||[]){if(r.chk)continue;q.set(r.q.trim().toLowerCase(),r.cat);
     if(!r.un&&r.a)a.set(r.a.trim().toLowerCase(),!!r.pl);
     const ws=qWords(r.q);ws.forEach(x=>{(all[x]=all[x]||{})[r.cat]=(all[x][r.cat]||0)+1});
@@ -65,10 +65,14 @@ const CHANGELOG=[['1.8.0','22 Dec 2026','New Friends tab; friend cards: send fri
  ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
  ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
  ['1.0.0','6 Dec 2026','First version: paste the day’s results (or just the score), dashboard with score trend, skill web, tiers, categories and fun stats, history with search, backup and CSV export']];
-function normDay(d){if(!d||typeof d.day!=='number'||!isFinite(d.day)||typeof d.total!=='number'||!isFinite(d.total))return null;
-  const rounds=Array.isArray(d.rounds)?d.rounds.filter(r=>r&&typeof r==='object').map(r=>({q:String(r.q??''),a:String(r.a??''),p:[0,10,30,60,85,100].includes(+r.p)?+r.p:0,picks:Number.isFinite(r.picks)?r.picks:null,un:!!r.un,cat:CATS.includes(r.cat)?r.cat:guessCat(String(r.q??'')),pl:!!r.pl,...(r.chk?{chk:true}:{})})):[];
+// limits for anything read from outside; real dives are far below them
+const DAY_MAX=999999, TXT_MAX=500, PICKS_MAX=1e9, FILE_MAX=20*1024*1024;
+const txt=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,TXT_MAX):'';
+const inRange=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
+function normDay(d){if(!d||!inRange(d.day,0.5,DAY_MAX)||typeof d.total!=='number'||!isFinite(d.total))return null;
+  const rounds=Array.isArray(d.rounds)?d.rounds.filter(r=>r&&typeof r==='object').map(r=>({q:txt(r.q),a:txt(r.a),p:[0,10,30,60,85,100].includes(+r.p)?+r.p:0,picks:inRange(r.picks,0,PICKS_MAX)?r.picks:null,un:!!r.un,cat:CATS.includes(r.cat)?r.cat:guessCat(txt(r.q)),pl:!!r.pl,...(r.chk?{chk:true}:{})})):[];
   const note=typeof d.note==='string'?d.note.trim().slice(0,NOTE_MAX):'';
-  return {day:Math.round(d.day),total:Math.max(0,Math.round(d.total)),pct:Number.isFinite(d.pct)?d.pct:null,rounds:rounds.length===7?rounds:[],...(note?{note}:{})}}
+  return {day:Math.round(d.day),total:Math.min(700,Math.max(0,Math.round(d.total))),pct:inRange(d.pct,0,100)?d.pct:null,rounds:rounds.length===7?rounds:[],...(note?{note}:{})}}
 const NOTE_MAX=300;
 
 let DEMO=false,realStore=null;
@@ -88,15 +92,17 @@ function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWid
 function alertMsg(id,t,bad){const el=$(id);el.textContent=t;el.className='msg '+(bad?'err':'ok');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 
 /* ---------- parsing ---------- */
+const tidy=(t,max=3e6,line=1000)=>String(t).slice(0,max).split(/[\r\n]+/).map(s=>s.slice(0,line*2).trim().slice(0,line)).filter(Boolean).join('\n');
+const isLink=v=>v.length<5000&&/^\S*https?:\/\/\S+$/.test(v);
 function parseText(t){
-  t=t.replace(/\r/g,'');
+  t=tidy(t);
   const blocks=t.split(/(?=KRILLION\s*(?:⟲\s*)?(?:Day|Dive)\s*#\d+)/).filter(b=>/^(KRILLION)/.test(b.trim()));
   const out=[],problems=[],LX=learnIdx();
   for(const blk of blocks){
     const m=blk.match(/(?:Day|Dive)\s*#(\d+)/); if(!m) continue;
-    const day=+m[1];
-    const tm=blk.match(/\n\s*(\d+)(?:\/700)?\s*-[\d,]+m/);
-    const pm=blk.match(/better than (\d+)%/);
+    const day=+m[1];if(!inRange(day,1,DAY_MAX)){problems.push('A day number that can’t be right, skipped');continue}
+    const tf=blk.match(/\n\s*(\d+)(?:\/700)?\s*-[\d,]+m/), tm=tf&&+tf[1]<=700?tf:null;
+    const pf=blk.match(/better than (\d+)%/), pm=pf&&+pf[1]<=100?pf:null;
     const parts=blk.split('tap a round for every answer');
     const rounds=[];
     if(parts[1]){
@@ -105,13 +111,13 @@ function parseText(t){
       while(i<L.length && rounds.length<7 && /^[1-7]$/.test(L[i])){
         const q=L[i+1], a=L[i+2]; let j=i+3, picks=null;
         const pk=(L[j]||'').match(/^([\d\s  ]+) other players? chose this$/);
-        if(pk){picks=+pk[1].replace(/\D/g,'');j++}
+        if(pk){picks=+pk[1].replace(/\D/g,'');if(picks>PICKS_MAX)picks=null;j++}
         const pts=parseInt((L[j]||'').replace(/\D/g,''),10);
         if(q===undefined||a===undefined||isNaN(pts)) break;
         const un=/^".*"$/.test(a)||a==='—'||a==='-';
         const ans=a.replace(/^"(.*)"$/,'$1');
         const gi=guessCatInfo(q,LX),ak=ans.trim().toLowerCase(),known=LX.a.get(ak),pl=!un&&(known===true||(known!==false&&(PL_CHARS.test(ans)||PL_WORD.test(ans)||PL_WORD.test(q))));
-        rounds.push({q,a:ans,p:[0,10,30,60,85,100].includes(pts)?pts:0,picks,un,cat:gi.cat,pl,...(gi.sure?{}:{chk:true}),...(!pl&&!un&&known===undefined&&PL_MAYBE.test(ans)&&!NOT_PL.test(ans)?{plq:true}:{})});
+        rounds.push({q:txt(q),a:txt(ans),p:[0,10,30,60,85,100].includes(pts)?pts:0,picks,un,cat:gi.cat,pl,...(gi.sure?{}:{chk:true}),...(!pl&&!un&&known===undefined&&PL_MAYBE.test(ans)&&!NOT_PL.test(ans)?{plq:true}:{})});
         i=j+1;
       }
     }
@@ -422,12 +428,12 @@ function renderDash(){
   add('nevermiss','cat',F>=10,10,()=>{const ok=CATS.map(c=>stat(c,R.filter(r=>r.cat===c))).filter(x=>x.n>=8&&x.z===0).sort((a,b)=>b.n-a.n);return ok.length?`Never missed: ${ok.map(x=>`${esc(x.c)} (${x.n} questions)`).join(', ')}. Every one got at least 10.`:''});
 
   // questions and answers
-  add('rematch','q',F>=3,3,()=>{const g={};R.forEach(r=>{const k=r.q.trim().toLowerCase();(g[k]=g[k]||[]).push(r)});const a=Object.values(g).filter(x=>x.length>1);if(!a.length)return '';
+  add('rematch','q',F>=3,3,()=>{const g=Object.create(null);R.forEach(r=>{const k=r.q.trim().toLowerCase();(g[k]=g[k]||[]).push(r)});const a=Object.values(g).filter(x=>x.length>1);if(!a.length)return '';
     const x=seededShuffle(a,P3)[0],f=x[0].p,l=x.at(-1).p;return `Rematch: you've had “${esc(x[0].q)}” ${x.length} times. ${f} the first time, ${l} the latest${l>f?', an upgrade':l<f?', a step down':''}.`});
   add('fmtmonth','q',mR.length>=21,null,()=>{const fm=[['questions with an example (“like X”)',r=>/\(like |like the |like an? /i.test(r.q)],['letter and word rules',r=>LETTER.test(r.q)],['questions with a number threshold',r=>/\d/.test(r.q)]]
       .map(([n,f])=>({n,a:mR.filter(f)})).filter(x=>x.a.length>=4).map(x=>({n:x.n,v:mean(x.a.map(r=>r.p))})).sort((a,b)=>b.v-a.v);
     return fm.length>=2&&r0(fm[0].v)>r0(fm.at(-1).v)?`This month you score best on ${fm[0].n} (${r0(fm[0].v)} avg) and lowest on ${fm.at(-1).n} (${r0(fm.at(-1).v)}).`:''});
-  add('reused','ans',F>=3,3,()=>{const rep={};R.filter(r=>!r.un).forEach(r=>{const k3=r.a.trim().toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
+  add('reused','ans',F>=3,3,()=>{const rep=Object.create(null);R.filter(r=>!r.un).forEach(r=>{const k3=r.a.trim().toLowerCase();(rep[k3]=rep[k3]||[]).push(r)});const a=Object.values(rep).filter(x=>x.length>1).sort((x,y)=>y.length-x.length);
     if(!a.length)return '';const pick=a.length>4?seededShuffle(a,P3).slice(0,4).sort((x,y)=>y.length-x.length):a;return `Answers you've reused: ${a.length} different ones. For example ${pick.map(x=>`${esc(x[0].a)} ×${x.length} (${x.map(r=>r.p).join('/')})`).join(', ')}. <button class="lnk" data-go="reused">See all</button>`});
   add('archive','ans',F>=5,5,()=>{const d=R.filter(r=>r.p>=85);if(d.length<3)return '';const g=seededShuffle(d,P3)[0];return `From your archive: “${esc(g.a)}” for “${esc(g.q)}”, ${g.p} points on #${g.day}. One of your ${d.length} deep cuts so far.`});
   add('letters','ans',F>=10,10,()=>{const c={};R.filter(r=>!r.un).forEach(r=>{const l=r.a.trim()[0];if(l&&/\p{L}/u.test(l)){const k=l.toUpperCase();c[k]=(c[k]||0)+1}});const s=Object.entries(c).sort((a,b)=>b[1]-a[1]);return s.length>=2?`Your answers most often start with “${esc(s[0][0])}” (${s[0][1]} times), then “${esc(s[1][0])}”.`:''});
@@ -501,7 +507,7 @@ $('btnParse').onclick=()=>{showGains([]);
   if(!days.some(d=>d.rounds.length)&&isBoard($('paste').value)){const v=$('paste').value;pending=[];$('preview').innerHTML='';alertMsg('parseMsg','That looks like the friends leaderboard, not your own results.',true);
     $('pasteHelp').innerHTML='<button class="b" id="toFriends" style="margin-top:8px">Make a friends summary</button>';$('toFriends').onclick=()=>{$('btnClear').click();openSummary(v)};return}
   if(!days.length&&problems.length){alertMsg('parseMsg',problems.join('; ')+'.',true);$('preview').innerHTML='';$('pasteHelp').innerHTML=pasteDiag($('paste').value);return}
-  if(!days.length){const v=$('paste').value.trim();alertMsg('parseMsg',/^\S*https?:\/\/\S+$/.test(v)?'That’s only a link, not the results text. On krillion.io, select the whole results text and share or copy that instead.':'No Krillion results found in the pasted text. Copy the whole results page, including the "KRILLION … Day #" header.',true);$('preview').innerHTML='';if(!/^\S*https?:\/\/\S+$/.test(v))$('pasteHelp').innerHTML=pasteDiag($('paste').value);return}
+  if(!days.length){const v=$('paste').value.trim();alertMsg('parseMsg',isLink(v)?'That’s only a link, not the results text. On krillion.io, select the whole results text and share or copy that instead.':'No Krillion results found in the pasted text. Copy the whole results page, including the "KRILLION … Day #" header.',true);$('preview').innerHTML='';if(!isLink(v))$('pasteHelp').innerHTML=pasteDiag($('paste').value);return}
   const have=new Set(store.days.map(d=>d.day));
   const dup=days.filter(d=>have.has(d.day)).map(d=>'#'+d.day);
   let m=`Found ${days.length} day${days.length>1?'s':''}.`;
@@ -556,7 +562,7 @@ $('qDay').oninput=()=>{const n=+$('qDay').value;const ok=$('qDay').value!==''&&N
 $('qDay').onkeydown=e=>{if(e.key==='-'||e.key==='e'||e.key==='E'||e.key==='+'||e.key==='.'||e.key===',')e.preventDefault()};
 $('btnQuick').onclick=()=>{
   const n=Number($('qDay').value), s=Number($('qScore').value);
-  if($('qDay').value===''||!Number.isInteger(n)||n<1){alertMsg('quickMsg','Enter a day number of 1 or higher.',true);return}
+  if($('qDay').value===''||!Number.isInteger(n)||n<1||n>DAY_MAX){alertMsg('quickMsg',n>DAY_MAX?'That day number is too high.':'Enter a day number of 1 or higher.',true);return}
   if($('qScore').value===''||!Number.isInteger(s)||s<0||s>700||s%5){alertMsg('quickMsg','Enter a score between 0 and 700, in steps of 5.',true);return}
   const ex=store.days.find(d=>d.day===n);
   if(ex&&ex.rounds&&ex.rounds.length){alertMsg('quickMsg',`Day #${n} already has full answers saved; not overwritten.`,true);return}
@@ -978,7 +984,7 @@ function renderEdit(d){
   $('eCancel').onclick=renderDay;
   $('eSave').onclick=()=>{
     const n=Number($('eDay').value), pv=$('ePct').value.trim(), pct=pv===''?null:Number(pv);
-    if($('eDay').value===''||!Number.isInteger(n)||n<1)return alertMsg('eMsg','Enter a day number of 1 or higher.',true);
+    if($('eDay').value===''||!Number.isInteger(n)||n<1||n>DAY_MAX)return alertMsg('eMsg',n>DAY_MAX?'That day number is too high.':'Enter a day number of 1 or higher.',true);
     if(n!==d.day&&store.days.some(x=>x.day===n))return alertMsg('eMsg',`Day #${n} is already saved. Delete that day first, or pick another number.`,true);
     if(pct!=null&&(!Number.isInteger(pct)||pct<0||pct>100))return alertMsg('eMsg','“Better than” must be a whole number from 0 to 100, or empty.',true);
     let total=d.total,rounds=d.rounds;
@@ -1015,14 +1021,16 @@ $('btnPasteRestore').onclick=()=>{try{const d=JSON.parse($('restoreText').value)
   const ok=migrate({v:d.v,days:d.days.map(normDay).filter(Boolean)}).days;if(!ok.length&&!fr)throw 0;const got=[ok.length?`${ok.length} day${ok.length===1?'':'s'}`:'',fr?friendsNote(fr):''].filter(Boolean).join(' and ');mergeIn(ok,`Restored ${got}.`,fr);
   $('restoreText').value='';alertMsg('dataMsg',`Restored ${got}, merged with what was here.`,false)}
   catch(_){alertMsg('dataMsg','That text is not a Krillion tracker backup.',true)}};
+// plain numbers are left alone; anything else starting like a formula gets a leading apostrophe
+const csvText=v=>typeof v==='string'&&/^\s*[=+\-@＝＋－＠]./.test(v)&&!/^[+\-]?[\d.,]+$/.test(v)?"'"+v:v;
 $('btnCsv').onclick=()=>{
   const rows=[['day','date','round','question','answer','points','category','polish','no_match','picks']];
-  for(const d of sorted())(d.rounds||[]).forEach((r,i)=>rows.push([d.day,dateOf(d.day).toISOString().slice(0,10),i+1,r.q,r.a,r.p,r.cat,r.pl?1:0,r.un?1:0,r.picks??'']));
+  for(const d of sorted())(d.rounds||[]).forEach((r,i)=>rows.push([d.day,dateOf(d.day).toISOString().slice(0,10),i+1,csvText(r.q),csvText(r.a),r.p,r.cat,r.pl?1:0,r.un?1:0,r.picks??'']));
   download('krillion-answers.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');
 };
 function mergeIn(list,msg,fr){const back=fr?friendsSnap():null;commit(msg,()=>{if(fr)addFriends(fr);const map=new Map(store.days.map(x=>[x.day,x]));list.forEach(x=>map.set(x.day,x));store.days=[...map.values()]},back||undefined)}
 $('fileImport').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  const f=e.target.files[0];if(!f)return;if(f.size>FILE_MAX){e.target.value='';hideModal('mgModal');badImport('That file is too big to be a Trackrill backup, so nothing was added.');return}const rd=new FileReader();
   rd.onload=()=>{e.target.value='';hideModal('mgModal');takeText(String(rd.result||''),'file')};
   rd.onerror=()=>{e.target.value='';alertMsg('dataMsg','That file couldn’t be read. Try saving it again.',true)};
   rd.readAsText(f);
@@ -1455,7 +1463,7 @@ function renderNextUnlock(N,F){const el=$('nextUnlock');const UNLOCKS=[['the sco
 
 // help when a paste can't be read
 const PASTE_EXAMPLE='KRILLION\nDive #150 complete\n390\n-3,900m\nbetter than 71% of today’s players\n…\ntap a round for every answer\n1\nName a country in South America\nUruguay\n60\n2\n…';
-function pasteDiag(t){t=String(t||'');
+function pasteDiag(t){t='\n'+tidy(t||'');
   const chk=[[/KRILLION/i.test(t)&&/(Day|Dive)\s*#\d+/i.test(t),'The header with the day number (“KRILLION”, then “Dive #…” or “Day #…”)'],
     [/\n\s*\d+(?:\/700)?\s*-[\d,]+m/.test(t),'The score and depth (for example “390” and “-3,900m”)'],
     [/tap a round for every answer/i.test(t),'The rounds, which start after “tap a round for every answer”']];
@@ -1546,12 +1554,12 @@ const SEEN_KEY='trackrill-seen-version';
 /* ---------- 1.8: friends (day summary, friend cards, rankings) ---------- */
 // The day summary is made from pasted text and never saved. Friend cards and their history hold overall numbers only, no days.
 const FR_KEY=KEY+'-friends', ME_KEY=KEY+'-me', FR_MIN=10, FR_CAT_MIN=5, NAME_MAX=24;
-const FR_ID=/^[a-z0-9]{6,10}$/, HIST_MAX=1000;
+const FR_ID={test:x=>typeof x==='string'&&/^[a-z0-9]{6,10}$/.test(x)}, notLater=at=>at>Date.now()+864e5?Date.now()-1:at, HIST_MAX=1000;
 const SITE_URL='https://g3rion.github.io/trackrill-krillion-tracker/';
 let frTab='rank', frStat='avg', frOpen=null;
 
 /* reading a pasted friends leaderboard */
-const FP_PTS=new Set([0,10,30,60,85,100]), FP_TIERS=new Set(Object.values(TIER).map(s=>s.toLowerCase()));
+const FP_MAX=200, FP_PTS=new Set([0,10,30,60,85,100]), FP_TIERS=new Set(Object.values(TIER).map(s=>s.toLowerCase()));
 const fpNoise=s=>/^[+·|•]+$/.test(s)||/^-?\s*[\d,.\s]+\s?k?m(?: deep)?$/i.test(s)||/^[\d\s.,]+ other players? chose this$/i.test(s)||/^better than \d+%/i.test(s);
 const fpLines=t=>String(t).replace(/\r/g,'').split(/[\n\t]/).map(s=>s.replace(/[\u00a0\u202f\u200b]/g,' ').trim().replace(/^[*•]\s+/,'')).filter(s=>s&&!fpNoise(s));
 const fpPoints=s=>{const m=s.match(/^\+?\(?(\d{1,3})\)?\s*(?:pts?|points)?\s*\+?$/i);return m&&FP_PTS.has(+m[1])&&String(+m[1])===m[1]?+m[1]:null};
@@ -1599,7 +1607,7 @@ function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u
     .flatMap(s=>{let m=s.match(/^(#?\d{1,3})?\s*(@\S+)(?:\s+\(?(you)\)?)?(?:\s+(\d{1,3}))?(?:\s+the catch)?$/i);if(m&&(m[1]||m[3]||m[4]))return m.slice(1).filter(Boolean);
       m=s.match(/^(Round\s*[1-7])\s+(\S.*)$/i);if(m)return [m[1],m[2]];m=s.match(/^(.*\S)\s+(\d{1,3}\s*points?)$/i);return m?[m[1],m[2]]:[s]}),P=[],warn=[];let you=null,day=null;
   const dt=String(txt).match(/(\d{4}-\d\d-\d\d)\s*[·•|-]\s*Resets/i);if(dt)day=dayOfIso(dt[1]);
-  const at=[];L.forEach((s,i)=>{if(/^#?\d{1,3}$/.test(s)&&/^@\S+$/.test(L[i+1]||''))at.push(i)});
+  const at=[];L.forEach((s,i)=>{if(/^#?\d{1,3}$/.test(s)&&/^@\S+$/.test(L[i+1]||'')&&at.length<FP_MAX)at.push(i)});
   at.forEach((i,k)=>{let end=at[k+1]??L.length;for(let j=i+2;j<end;j++)if(/^[—–-]$/.test(L[j])&&/^@\S+$/.test(L[j+1]||'')||/^Your friends\b/i.test(L[j])){end=j;break}
     const name=L[i+1].slice(1),B=L.slice(i+2,end),si=B.findIndex(s=>/^\d{1,3}$/.test(s));if(si<0||!fpScore(+B[si])||P.some(p=>low(p.name)===low(name)))return;
     if(B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s)))you=name;
@@ -1610,10 +1618,10 @@ function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u
     if(!okR&&(rs.length||bad))warn.push(`${name}’s answers couldn’t be read, so only the score is used`);
     P.push({name,score,rounds:okR?rs:null})});
   if(!P.length)return null;const w=P.find(p=>p.rounds);P.sort((a,b)=>b.score-a.score);return {players:P,questions:w?w.rounds.map(r=>r.q):[],day,warn,you,page:true}}
-function parseFriends(txt){const page=parsePage(txt);if(page)return page;
+function parseFriends(txt){txt=tidy(String(txt).replace(/\t/g,'\n'),2e5,300);const page=parsePage(txt);if(page)return page;
   const L=fpLines(txt),players=[],warn=[],seen=new Map();
   const dm=String(txt).match(/(?:Day|Dive)\s*#(\d+)/i);
-  const put=(n,s,r)=>{const k=n.toLowerCase();if(!seen.has(k)){seen.set(k,1);players.push({name:n,score:s,rounds:r})}};
+  const put=(n,s,r)=>{const k=n.toLowerCase();if(!seen.has(k)&&players.length<FP_MAX){seen.set(k,1);players.push({name:n,score:s,rounds:r})}};
   // 1. one player after another
   // the whole page is read in each layout, and the one that finds the most players wins
   let best=[];for(const mode of ['sep','pre','glue']){const got=[];
@@ -1746,7 +1754,7 @@ function unpackCard(h){const p=String(h).split('.');if(p[0]!=='1')throw new Erro
   const sum=p.pop();if(p.length!==12+CATS.length*2||cardSum(p.join('.'))!==sum)throw new Error('cut');
   const v=p.slice(3).map(x=>x===''?null:parseInt(x,36)),t=x=>x==null?null:x/10,c={id:p[1],name:'',at:v[0],n:v[1],avg:t(v[2]),best:v[3],m:v[4],k:v[5],dc:t(v[6]),miss:t(v[7]),pct:v[8],cats:CATS.map((_,i)=>[t(v[9+i*2])??0,v[10+i*2]??0])};
   try{c.name=cleanName(new TextDecoder('utf-8',{fatal:true}).decode(unb64u(p[2])))}catch(_){throw new Error('bad')}
-  if(!cardOk(c))throw new Error('bad');return c}
+  if(!cardOk(c)||c.at>cardToday()+2)throw new Error('bad');return c}
 // history: one entry per card a friend sent, {on: day it was added, c: their numbers, me: yours that day}, numbers in one flat list
 const cardNums=c=>[c.at,c.n,c.avg,c.best,c.m,c.k,c.dc,c.miss,c.pct,...c.cats.flat()];
 function numsCard(v){if(!Array.isArray(v)||v.length!==9+CATS.length*2)return null;const c={id:'history0',name:'x',at:v[0],n:v[1],avg:v[2],best:v[3],m:v[4],k:v[5],dc:v[6],miss:v[7],pct:v[8],cats:CATS.map((_,i)=>[v[9+i*2],v[10+i*2]])};return cardOk(c)?c:null}
@@ -1755,7 +1763,7 @@ const histSort=h=>h.sort((a,b)=>a.c[0]-b.c[0]).slice(-HIST_MAX);
 const frName=c=>c.alias||c.name;
 // reads one stored or restored friend; anything damaged is dropped, never guessed
 function normFriend(c){if(!cardOk(c))return null;const o={id:c.id,name:cleanName(c.name),at:c.at,n:c.n,avg:c.avg,best:c.best,m:c.m,k:c.k,dc:c.dc??null,miss:c.miss??null,pct:c.pct??null,cats:c.cats.map(x=>[x[0],x[1]])};
-  const a=typeof c.alias==='string'?cleanName(c.alias):'';if(a)o.alias=a;if(Number.isFinite(c.aliasAt)&&c.aliasAt>0)o.aliasAt=c.aliasAt;
+  const a=typeof c.alias==='string'?cleanName(c.alias):'';if(a)o.alias=a;if(Number.isFinite(c.aliasAt)&&c.aliasAt>0)o.aliasAt=notLater(c.aliasAt);
   const h=(Array.isArray(c.hist)?c.hist:[]).filter(e=>e&&Number.isInteger(e.on)&&e.on>=0&&e.on<=73000&&numsCard(e.c)).map(e=>({on:e.on,c:e.c,me:numsCard(e.me)?e.me:null}));
   if(!h.some(e=>e.c[0]===o.at))h.push({on:o.at,c:cardNums(o),me:null});
   o.hist=histSort(h);return o}
@@ -1780,7 +1788,7 @@ addEventListener('hashchange',checkFriendLink);
 /* hidden players: out of rankings and summaries, now and later, until shown again. Nothing changes on Krillion */
 // {id: friend card (if hidden from there), names, at: when, off: shown again}; switched-off ones stay, so joining devices knows the latest choice
 const HID_KEY=KEY+'-hidden', low=s=>String(s).trim().toLowerCase(), hidId=x=>x.id||'~'+low(x.names[0]);
-const normHid=a=>(Array.isArray(a)?a:[]).filter(x=>x&&Array.isArray(x.names)&&(x.id===undefined||FR_ID.test(x.id))&&Number.isFinite(x.at)).map(x=>({...(x.id?{id:x.id}:{}),names:x.names.filter(n=>typeof n==='string').map(n=>n.trim().slice(0,40)).filter(Boolean).slice(0,3),at:x.at,...(x.off?{off:true}:{})})).filter(x=>x.names.length).slice(0,500);
+const normHid=a=>(Array.isArray(a)?a:[]).filter(x=>x&&Array.isArray(x.names)&&(x.id===undefined||FR_ID.test(x.id))&&Number.isFinite(x.at)).map(x=>({...(x.id?{id:x.id}:{}),names:x.names.filter(n=>typeof n==='string').map(n=>n.trim().slice(0,40)).filter(Boolean).slice(0,3),at:notLater(x.at),...(x.off?{off:true}:{})})).filter(x=>x.names.length).slice(0,500);
 function hidAll(){try{return normHid(JSON.parse(localStorage.getItem(HID_KEY)))}catch(_){return []}}
 const hidOn=()=>hidAll().filter(x=>!x.off);
 function hidPut(v){try{v==null?localStorage.removeItem(HID_KEY):localStorage.setItem(HID_KEY,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
@@ -1800,7 +1808,7 @@ $('frHidL').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const 
 // saved: {day, n: their name, s:[you,them], w:[rounds you won, they won], st:[style points], at}; {day,at,off} marks a deleted one
 const DU_KEY=KEY+'-duels', DUM_KEY=KEY+'-rival-mode', two=(v,hi)=>Array.isArray(v)&&v.length===2&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=hi);
 const normDu=a=>{const m=new Map();for(const x of Array.isArray(a)?a:[]){if(!x||!Number.isInteger(x.day)||x.day<1||x.day>99999||!Number.isFinite(x.at))continue;let y=null;
-  if(x.off)y={day:x.day,at:x.at,off:true};else if(typeof x.n==='string'&&x.n.trim()&&two(x.s,700))y={day:x.day,n:x.n.trim().slice(0,40),s:x.s,w:two(x.w,7)?x.w:null,st:two(x.st,14)?x.st:null,at:x.at};
+  const at=notLater(x.at);if(x.off)y={day:x.day,at,off:true};else if(typeof x.n==='string'&&x.n.trim()&&two(x.s,700))y={day:x.day,n:x.n.trim().slice(0,40),s:x.s,w:two(x.w,7)?x.w:null,st:two(x.st,14)?x.st:null,at};
   if(y&&(!m.has(y.day)||y.at>m.get(y.day).at))m.set(y.day,y)}return [...m.values()].sort((p,q)=>p.day-q.day)};
 function duAll(){try{return normDu(JSON.parse(localStorage.getItem(DU_KEY)))}catch(_){return []}}
 const duOn=()=>duAll().filter(x=>!x.off);
@@ -2027,14 +2035,17 @@ function mvParse(t){const L=t.split('\n');if(L[0]!=='T1')throw new Error('bad');
     else if(cur&&l){const [c,q,a,pk]=l.split('\t'),k=parseInt(c,36),f=Math.floor(k/6)%8;
       cur.rounds.push({q:mvUn(q??''),a:mvUn(a??''),p:MV_P[k%6]??0,picks:pk?parseInt(pk,36):null,un:!!(f&1),pl:!!(f&2),...(f&4?{chk:true}:{}),cat:CATS[Math.floor(k/48)]||'Everyday & general'})}}
   days.forEach(d=>{if(d.total==null)d.total=d.rounds.reduce((x,r)=>x+r.p,0)});return days}
-const zip=async(u,dir)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(dir?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'))).arrayBuffer());
+// unpacking stops at max bytes, so a small link can't fill the memory
+const zip=async(u,dir,max=Infinity)=>{const r=new Blob([u]).stream().pipeThrough(dir?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw')).getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel().catch(()=>{});throw new Error('bad')}parts.push(value)}
+  const out=new Uint8Array(n);let i=0;for(const p of parts){out.set(p,i);i+=p.length}return out};
 async function packMove(days){let u=new TextEncoder().encode(mvText(days)),tag='t';
   if(window.CompressionStream){try{u=await zip(u,true);tag='c'}catch(_){}}
   const body=b64u(u);return location.origin+location.pathname+'#move='+(tag==='c'?'d'+body.length.toString(36)+'.':tag)+body}
 async function unpackMove(h){if(h[0]==='d'){const i=h.indexOf('.'),want=parseInt(h.slice(1,i),36),got=h.length-i-1;
     if(i<0||!(want>0))throw new Error('bad');if(got<want){const e=new Error('cut');e.pct=Math.max(1,Math.floor(got/want*100));throw e}h='c'+h.slice(i+1,i+1+want)}
   const tag=h[0],u=unb64u(h.slice(1));let days;
-  if(tag==='c'||tag==='z'){if(!window.DecompressionStream)throw new Error('old');const txt=new TextDecoder().decode(await zip(u,false));days=tag==='c'?mvParse(txt):JSON.parse(txt).days}
+  if(tag==='c'||tag==='z'){if(!window.DecompressionStream)throw new Error('old');const txt=new TextDecoder().decode(await zip(u,false,FILE_MAX));days=tag==='c'?mvParse(txt):JSON.parse(txt).days}
   else if(tag==='t')days=mvParse(new TextDecoder().decode(u));
   else if(tag==='j')days=JSON.parse(new TextDecoder().decode(u)).days;else throw new Error('bad');
   if(!Array.isArray(days))throw new Error('bad');const ok=migrate({v:DATA_V,days:days.map(normDay).filter(Boolean)}).days;if(!ok.length)throw new Error('bad');return ok}
@@ -2044,9 +2055,10 @@ async function packSee(d,o){const day={...d};delete day.note;const head=o?['B',o
   return location.origin+location.pathname+'#see='+body.length.toString(36)+'.'+body}
 async function unpackSee(h){const i=h.indexOf('.'),want=parseInt(h.slice(0,i),36),got=h.length-i-1;if(i<0||!(want>0))throw new Error('bad');
   if(got<want){const e=new Error('cut');e.pct=Math.max(1,Math.floor(got/want*100));throw e}if(!window.DecompressionStream)throw new Error('old');
-  const txt=new TextDecoder().decode(await zip(unb64u(h.slice(i+1,i+1+want)),false)),L=txt.split('\n');if(L[0]!=='S1')throw new Error('bad');
+  const txt=new TextDecoder().decode(await zip(unb64u(h.slice(i+1,i+1+want)),false,2e5)),L=txt.split('\n');if(L[0]!=='S1')throw new Error('bad');
   const d=migrate({v:DATA_V,days:mvParse(L.slice(2).join('\n')).map(normDay).filter(Boolean)}).days[0];if(!full(d))throw new Error('bad');
-  let o=null;if(L[1]){const [k,n,c,l,tx]=L[1].split('\t').map(mvUn);if(k==='B')o={n,c:c||null,l:+l||0,txt:tx,day:d.day}}return {d,o}}
+  let o=null;if(L[1]){const [k,n,c,l]=L[1].split('\t').map(mvUn);if(k==='B')o=seeBadge(n,c,+l,d.day)}return {d,o}}
+function seeBadge(n,c,l,day){if(!c){const s=SECRETS.find(x=>x.n===n);return s?{n,c:null,l:0,txt:s.d,day}:null}const b=BADGES.find(x=>x.n===n);return b&&CRE[l-1]===c?{n,c,l,txt:b.f(b.L[l-1]),day}:null}
 let seeSt=null;
 async function checkSeeLink(){const h=location.hash;if(!h.startsWith('#see='))return;let r;
   try{r=await unpackSee(h.slice(5))}catch(e){$('seeTitle').textContent='This link didn’t open';$('seeCanvas').style.display='none';$('seeBtns').classList.add('hidden');$('seeList').classList.add('hidden');

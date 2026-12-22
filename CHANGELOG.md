@@ -14,6 +14,7 @@ Friends: compare with others and summarise the day.
 - **Day summary.** Paste the friends leaderboard from krillion.io and get a text summary for your group: questions, results with points, and remarks. Pick the remarks, add your own and edit the text before copying. The text and the answers aren't saved.
 - **Rival of the day.** From the pasted leaderboard, Trackrill picks one player to compare you with: the closest score, or the liveliest match (the one you traded the most rounds with). You can pick someone else. It shows the rounds side by side, rounds won, biggest swing, lead changes, and style points: 1 for each scoring answer nobody else on the leaderboard gave and 1 for each round won. Scores, rounds won and style points are saved, so a record against each rival builds up.
 - A friends leaderboard shared to Trackrill, or pasted into Add day by mistake, goes to Day summary.
+- **Stricter checks** on pasted text, links and backup files.
 
 ## 1.7.0 (21 December 2026)
 
