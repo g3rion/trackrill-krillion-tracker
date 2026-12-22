@@ -30,8 +30,12 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 .banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin-bottom:16px;border:1px solid var(--acc);border-radius:10px;background:var(--chip)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:70px 12px 20px;z-index:30;overflow:auto}
 .modal.hidden{display:none}
+/* above badge pop-ups, Undo, the update bar, tabs and date boxes */
+#wnModal{z-index:80}
 /* motion: short fades, off when the system asks for reduced motion */
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.96)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes slideL{from{transform:translateX(-100vw)}to{transform:none}}
@@ -58,10 +62,14 @@ nav button,button.o,button.b,label.b,.seg button,.lnk,.brow .bri b,summary,.cal 
 #dnTip.hidden{display:block!important;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s}
 #dnTip{transition:opacity .12s ease,transform .12s ease,visibility 0s}
 @media (prefers-reduced-motion:no-preference){
+ /* browsers without interpolate-size only fade */
+ :root{interpolate-size:allow-keywords}
+ details::details-content{height:0;opacity:0;overflow:clip;transition:height .26s cubic-bezier(.3,.7,.2,1),opacity .2s ease-out,content-visibility .26s allow-discrete}
+ details[open]::details-content{height:auto;opacity:1}
  .banner,.msg:not(:empty){animation:fadeUp .22s ease-out}
  .modal{animation:fadeIn .18s ease-out}.modal .modal-box{animation:popIn .22s ease-out}
- .modal.closing{animation:fadeIn .15s ease-in reverse forwards}.modal.closing .modal-box{animation:popIn .15s ease-in reverse forwards}
- .fading{animation:fadeIn .15s ease-in reverse forwards}
+ .modal.closing{animation:fadeOut .24s ease-in forwards;pointer-events:none}.modal.closing .modal-box{animation:popOut .22s ease-in forwards}
+ .fading{animation:fadeOut .15s ease-in forwards}
  .viewin{animation:fadeIn .16s ease-out}
  .slidel{animation:slideL .32s cubic-bezier(.25,.8,.3,1)}.slider{animation:slideR .32s cubic-bezier(.25,.8,.3,1)}
  .outl{animation:outL .32s cubic-bezier(.25,.8,.3,1) forwards}.outr{animation:outR .32s cubic-bezier(.25,.8,.3,1) forwards}
@@ -161,7 +169,7 @@ table.pv td{overflow-wrap:anywhere}.catc{display:flex;flex-wrap:wrap;gap:4px;ali
 .diag pre{margin:6px 0 0;padding:8px 10px;background:var(--chip);border-radius:8px;font-size:12px;white-space:pre-wrap;max-height:180px;overflow:auto}
 .welcome{max-width:560px;margin:0 auto;text-align:left}
 button:disabled{opacity:.45;cursor:default}
-.cl details:last-child{border-bottom:0}.cl summary{padding:4px 0}.cl summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--sub);transition:transform .15s}.cl details[open] summary::after{transform:rotate(90deg)}.cl ul{margin:4px 0 8px;padding-left:20px}.cl .tag{font-size:12px;color:var(--sub);font-weight:400}
+.cl details:last-child{border-bottom:0}.cl summary{padding:4px 0}.cl summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--sub);transition:transform .15s}.cl details[open]>summary::after{transform:rotate(90deg)}.cl ul{margin:4px 0 8px;padding-left:20px}.cln{padding-left:14px;margin:0 0 6px;border-left:2px solid var(--line)}.bhx{margin-top:12px}.bhx summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 0}#bhBody{display:flow-root}.bhd{font-size:13px;margin:2px 0 4px}.bha{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.bhq{grid-column:1/-1;font-size:12px;color:var(--sub)}.bhr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.bhp{font-weight:600}.bhnav{justify-content:space-between;margin-top:10px}.bhnav button{padding:6px 12px;font-size:13px}.cl .tag{font-size:12px;color:var(--sub);font-weight:400}
 .lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
 .mg h3{font-size:15px;margin:14px 0 4px}.mg ol{margin:0 0 6px;padding-left:20px}.mg li{margin:3px 0}.mg .muted{font-size:14px}
 .modal-box.tall{max-height:88vh;overflow:auto}
@@ -191,7 +199,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
 #trOut{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;gap:8px}#trOut.hidden{display:none}#trOut .t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--sub)}#trOut .t span{white-space:nowrap}#trOut button{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
 #frBody,#frList,#duOut,#frcOut,#exBody,#bdOut,#rcBody,#mrBody,#histBody,#catBody{display:flow-root}
-.pers{gap:6px;margin-bottom:10px}.pers .tg{padding:7px 12px}.pers .tg:disabled{opacity:.45;cursor:default}#rgWith{max-width:320px}#rgOut{display:flow-root}#rgOut.hidden,#rgWith.hidden{display:none}
+.pers{gap:6px;margin-bottom:10px}.pers .tg{padding:7px 12px}.pers .tg:disabled{opacity:.45;cursor:default}#rgHead{font-size:18px;line-height:1.4;margin:6px 0 8px}#rgHead p{margin:0}#rgHead p+p{font-size:14px;color:var(--sub);margin-top:2px}.swt{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}#rgOut{display:flow-root}#rgOut.hidden,#rgWith.hidden{display:none}
 #trendTools{gap:8px;margin-bottom:8px}#trLines{gap:6px}#trZoom button{padding:4px 10px}
 #cTrend{cursor:crosshair}
 .hsel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hsel h2{margin:0}.hsel select{font-size:13px;padding:4px 6px;max-width:100%}
@@ -359,14 +367,15 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <p class="muted" id="xCount" style="margin:0 0 6px"></p><div id="xList"></div>
     </div>
     <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
-      <p class="muted" style="margin:0 0 8px">Pick a period and see how it differs from another: scores, catches and categories.</p>
+      <p class="muted" style="margin:0 0 6px">Period</p>
       <div class="row pers" id="rgA" role="group" aria-label="Period"></div>
       <div class="xf hidden" id="rgDates"><label>From<input type="date" id="rgFrom"></label><label>To<input type="date" id="rgTo"></label></div>
-      <div class="xf" id="rgWith"><label>Compare with<select id="rgB"></select></label></div>
+      <div id="rgWith"><p class="muted" style="margin:0 0 6px">Compared with</p><div class="row pers" id="rgB" role="group" aria-label="Compared with"></div></div>
       <div class="xf hidden" id="rgDates2"><label>From<input type="date" id="rgFrom2"></label><label>To<input type="date" id="rgTo2"></label></div>
       <p class="err" id="rgMsg" style="margin:0"></p>
-      <div id="rgOut"><p class="muted" id="rgSpan" style="margin:0 0 8px"></p><div class="tscroll" id="rgTable"></div><p class="muted" id="rgNote" style="margin:8px 0 0"></p>
-        <div class="grid two" id="rgCharts" style="margin-top:16px"><div><h3 class="bkh">Score spread, share of dives</h3><div class="chart" style="height:240px"><canvas id="cRgSpread"></canvas></div><p class="muted" id="spTxt" style="margin:8px 0 0"></p></div><div id="rgCatchBox"><h3 class="bkh">Your catch, share of answers</h3><div class="chart" style="height:240px"><canvas id="cRgCatch"></canvas></div></div><div id="rgWebBox"><h3 class="bkh">Skill web, average points</h3><div class="chart"><canvas id="cRgWeb"></canvas></div></div></div></div>
+      <div id="rgOut"><div id="rgHead"></div><p class="muted" id="rgSpan" style="margin:0 0 4px"></p><p class="muted" id="rgNote" style="margin:0 0 4px"></p>
+        <div class="grid two" style="margin-top:12px"><div><h3 class="bkh">Totals</h3><div class="tscroll" id="rgTable"></div></div><div id="rgCatBox"><h3 class="bkh">Average points by category</h3><div class="tscroll" id="rgCats"></div></div>
+        <div><h3 class="bkh">Score spread, share of dives</h3><div class="chart" style="height:240px"><canvas id="cRgSpread"></canvas></div><p class="muted" id="spTxt" style="margin:8px 0 0"></p></div><div id="rgCatchBox"><h3 class="bkh">Your catch, share of answers</h3><div class="chart" style="height:240px"><canvas id="cRgCatch"></canvas></div></div></div></div>
     </div></div>
     <div id="ex-build" class="hidden"><div id="bdLock"></div><div id="bdBody">
       <p class="muted" style="margin:0 0 8px">Pick what to measure and how to split it, or start from an example.</p>

@@ -16,7 +16,16 @@ Friends: compare with others and summarise the day.
 - **Style points**, Trackrill's own second score for the rival of the day: 1 for each round won and 1 for each scoring answer nobody else on the leaderboard gave. Bonuses: 1 extra for winning a hard round (the leaderboard averages under 40 points), 1 for winning right after a lost round, and 1 for a dive with no misses. A "?" next to them explains the rules and shows where each point came from.
 - A friends leaderboard shared to Trackrill, or pasted into Add day by mistake, goes to Day summary.
 - **Stricter checks** on pasted text, links and backup files.
-- **Fixed:** updating within about 10 minutes of the previous update or first visit could keep showing the old version until the next release.
+- **What's new stays on top.** Nothing shows above the window until you close it, and windows now fade out when they close.
+
+## 1.7.1 (22 December 2026)
+
+- **Badges show the answers behind them.** Open a badge to see which answers earned it, with their questions and points. The latest dive comes first; **Earlier** and **Later** step through the others.
+- **Compare periods makes sense.** It now compares with the dives before the period. It used to compare with all dives, which already included the ones picked, so real changes looked smaller. The result is said in one sentence at the top, categories are sorted by what changed most, and tables and charts share one order and two colours.
+- **Shorter version history.** Versions are grouped, and older ones fold away.
+- **Folding is animated.** Version history, badge answers, question lists, History days and dashboard cards on a phone slide open and closed. Off when your device asks for less motion.
+- Fixed: picking another month could empty the Recap card when last week had no dives.
+- Fixed: an update released minutes after the previous one could keep some old files.
 
 ## 1.7.0 (22 December 2026)
 
