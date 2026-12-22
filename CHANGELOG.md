@@ -11,7 +11,7 @@ Look back: ways to browse everything you've logged.
 - **Category pages.** Tap a category in the skill web or the table.
 - **Month recap.** Switch the Recap card from last week to a month. It can be shared as an image: a side without questions or answers, and one with the month's 7 best catches.
 - **Month vs month** compares any two months.
-- **Daily score chart.** Drag across it to zoom in. Pick the lines under Options, including a new 30-dive average.
+- **Daily score chart.** Drag across it to zoom in. **Zoom out** goes back one step and **Show all** returns to every dive. Pick the lines under Options, including a new 30-dive average.
 - **Tutorial.** Four practice dives instead of one.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
 
