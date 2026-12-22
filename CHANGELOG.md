@@ -5,7 +5,7 @@
 Look back: ways to browse everything you've logged.
 
 - **Explore tab: Questions.** Every question you've had, grouped by category, with your answer and points. Search, and filter by tier, question format or Polish answers.
-- **Explore tab: Date range.** Stats for any period, compared with another one, including how your scores spread across the bearings.
+- **Explore tab: Compare periods.** Stats for the last 7, 30 or 90 dives, a month or dates you pick, next to another period, including how your scores spread across the bearings.
 - **Explore tab: Stat builder.** Pick what to measure (average points, deep-cut rate or miss rate), how to split it, and which answers to count. You get a chart and a table. Rows with under 10 answers are faded.
 - **Explore tab: Reused answers.** Every answer you've given more than once, with the questions each one answered.
 - **Category pages.** Tap a category in the skill web or the table.
@@ -13,6 +13,7 @@ Look back: ways to browse everything you've logged.
 - **Month vs month** compares any two months.
 - **Daily score chart.** Drag across it to zoom in. **Zoom out** goes back one step and **Show all** returns to every dive. Pick the lines under Options, including a new 30-dive average.
 - **Tutorial.** Four practice dives instead of one.
+- **Smoother switching inside a page.** Moving between the parts of Explore, last week and month in the Recap, list and calendar in History, or two categories stretches the card and fades the old content into the new. Off when your device asks for less motion.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
 
 ## 1.6.5 (22 December 2026)

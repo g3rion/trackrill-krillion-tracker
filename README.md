@@ -29,7 +29,7 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **Questions that got away:** rounds that scored 0, split into "nothing typed" and "typed but not accepted".
 - **Month vs month** (any two months) and **average by weekday**.
 - **Fun stats** that rotate: total depth with landmarks you've passed (Eiffel Tower, Mount Everest, the Mariana Trench and beyond), reused answers, most improved category and more.
-- **Explore:** browse every question by category with search and filters, get stats for any date range, build your own stat, and see every answer you've reused.
+- **Explore:** browse every question by category with search and filters, compare any two periods, build your own stat, and see every answer you've reused.
 - **History** as a list (with search and filters) or a calendar, with a full view of any day. Edit or delete a day (with Undo), and add a short note to it.
 - Stats unlock as you add more days, so nothing shows up before there's enough data to mean something.
 
