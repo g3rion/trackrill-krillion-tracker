@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 (21 December 2026)
+## 1.7.0 (22 December 2026)
 
 Look back: ways to browse everything you've logged.
 
@@ -14,6 +14,17 @@ Look back: ways to browse everything you've logged.
 - **Daily score chart.** Drag across it to zoom in. Pick the lines under Options, including a new 30-dive average.
 - **Tutorial.** Four practice dives instead of one.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
+
+## 1.6.3 (22 December 2026)
+
+- **Two windows at once.** With Trackrill open in two tabs or windows, a dive saved in one shows up in the other and is no longer lost when you save there. Undo takes back only its own change.
+- **Clashing days ask first.** When a paste or a backup has a different or shorter copy of a day you already saved, Trackrill says what is wrong, shows both copies and what each choice does. The saved copy stays unless you pick the other one, and your note stays unless the chosen copy has its own.
+- **Backups include your goals** and which dashboard cards you keep open.
+- **What's new covers skipped versions.** The newest version is open and up to 6 skipped ones are folded under it. It scrolls inside the window, so it always fits the screen, and it never shows to new players.
+- **Dates next to dive numbers** on the dashboard and the badges page, for example "#142 · 4 Dec".
+- **Shorter dashboard on phones.** Latest dive, your catch, the daily score and the recap stay open. The other cards are folded; tap the title or the arrow to open one, and Trackrill remembers it.
+- Delete all data also deletes your goals. Undo brings them back.
+- Download image works even if you press it right after opening or flipping a card.
 
 ## 1.6.2 (21 December 2026)
 
