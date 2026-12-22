@@ -15,6 +15,13 @@ Look back: ways to browse everything you've logged.
 - **Tutorial.** Four practice dives instead of one.
 - Fixed: restarting the tutorial right after finishing it could make it disappear.
 
+## 1.6.5 (22 December 2026)
+
+- **Full page slides.** On a wide window, the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing.
+- **Hover fades.** Tabs, buttons, links and badge rows fade into their hover colour and back instead of switching at once, and the selected tab fades in too.
+- **Easier fun facts.** Fun facts and the weekly recap show dates instead of dive numbers, e.g. "Best 3 dives in a row: **477** average (4–6 Dec)". Hover, or press and hold on a phone, to see the dive numbers. Underlines are lighter.
+- **Fading date box.** The box with a dive's date fades in and out instead of popping up.
+
 ## 1.6.4 (22 December 2026)
 
 - **Badge pop-ups.** New badges pop up at the bottom of the screen after you save, one after another half a second apart, each new one above the last. They fade after a few seconds; hovering keeps them on screen, and tapping one opens your badges. More than four at once end with a "+N more" line.
