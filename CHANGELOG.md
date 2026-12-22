@@ -2,7 +2,10 @@
 
 ## 1.6.5 (22 December 2026)
 
-- Switching tabs on a wide window: the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing. Both pages move by the full screen width, so this works the same on phones, laptops and wide monitors.
+- **Full page slides.** On a wide window, the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing.
+- **Hover fades.** Tabs, buttons, links and badge rows fade into their hover colour and back instead of switching at once, and the selected tab fades in too.
+- **Easier fun facts.** Fun facts and the weekly recap show dates instead of dive numbers, e.g. "Best 3 dives in a row: **477** average (4–6 Dec)". Hover, or press and hold on a phone, to see the dive numbers. Underlines are lighter.
+- **Fading date box.** The box with a dive's date fades in and out instead of popping up.
 
 ## 1.6.4 (22 December 2026)
 
