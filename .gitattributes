@@ -1,0 +1,4 @@
+# count app.js as source (its long lines make GitHub take it for minified code)
+app.js linguist-generated=false
+# third-party library
+chart.umd.js linguist-vendored
