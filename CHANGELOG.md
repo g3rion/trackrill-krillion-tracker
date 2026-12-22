@@ -5,6 +5,7 @@
 - **Badges show the answers behind them.** Open a badge to see which answers earned it, with their questions and points. The latest dive comes first; **Earlier** and **Later** step through the others.
 - **Compare periods makes sense.** It now compares with the dives before the period. It used to compare with all dives, which already included the ones picked, so real changes looked smaller. The result is said in one sentence at the top, categories are sorted by what changed most, and tables and charts share one order and two colours.
 - **Shorter version history.** Versions are grouped, and older ones fold away.
+- **Folding is animated.** Version history, badge answers, question lists, History days and dashboard cards on a phone slide open and closed. Off when your device asks for less motion.
 - Fixed: picking another month could empty the Recap card when last week had no dives.
 - Fixed: an update released minutes after the previous one could keep some old files.
 
