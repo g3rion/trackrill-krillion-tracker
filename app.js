@@ -1601,20 +1601,27 @@ function fpRounds(L,i,mode,want){const r=[];let texts=[],pend=null;
   return {rounds:r,next:i}}
 const FP_Q=/^(?:R?[1-7][.):]?\s+)?(name (?:an?|any|the|some|something|someone|one|two|your)\b.*)$/i;
 // krillion.io's own page: "#1", "@name", ("you"), score, then "Round1", question, answer, "60points" seven times.
+// On a computer the first parts are glued ("#1@nameyou470", "—@nameYet to dive") and lines can carry list numbers ("1. #1@name470").
 // Friends without a score ("Yet to dive"), the friends list and the invite link are skipped without a word.
-function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u202f\u200b]/g,' ').split(/[\n\t]/).map(s=>s.trim()).filter(Boolean)
+function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u202f\u200b]/g,' ').split(/[\n\t]/).map(s=>s.trim().replace(/^\d{1,3}[.)]\s*(?=#\d|[—–-]\s*@|Round\s*[1-7]\b)/i,'').replace(/^(#\d{1,3}\s*@\S*\d)the catch$/i,'$1')).filter(Boolean)
     // the same parts on one line, as a wider screen may copy them
     .flatMap(s=>{let m=s.match(/^(#?\d{1,3})?\s*(@\S+)(?:\s+\(?(you)\)?)?(?:\s+(\d{1,3}))?(?:\s+the catch)?$/i);if(m&&(m[1]||m[3]||m[4]))return m.slice(1).filter(Boolean);
       m=s.match(/^(Round\s*[1-7])\s+(\S.*)$/i);if(m)return [m[1],m[2]];m=s.match(/^(.*\S)\s+(\d{1,3}\s*points?)$/i);return m?[m[1],m[2]]:[s]}),P=[],warn=[];let you=null,day=null;
+  // names the page gives on their own: yours under the "Friends" title, and the list of friends
+  const fi=L.findIndex((s,i)=>/^Friends$/i.test(s)&&/^@\S+$/.test(L[i+1]||'')),mine=fi<0?'':low(L[fi+1].slice(1)),known=new Set(L.map(s=>s.match(/^(?:[*•-]\s*)?(?:Manage\s*)?@(\S+)$/i)).filter(Boolean).map(m=>low(m[1])));
+  const isYou=n=>/.you$/i.test(n)&&(low(n.slice(0,-3))===mine||!known.has(low(n))&&(known.has(low(n.slice(0,-3)))||!mine));
+  // "nameyou470": every split into name and score; the points decide, then the names on the page, then the longest score
+  const unglue=(s,sum)=>{const o=[];for(let k=3;k>=1;k--){const m=s.match(new RegExp(`^(\\S*?)(\\d{${k}})$`));if(!m||!m[1]||k>1&&m[2][0]==='0'||!fpScore(+m[2]))continue;const y=isYou(m[1]),n=y?m[1].slice(0,-3):m[1];o.push({name:n,score:+m[2],y,w:(+m[2]===sum?2:0)+(known.has(low(n))?1:0)})}return o.sort((a,b)=>b.w-a.w)[0]||null};
   const dt=String(txt).match(/(\d{4}-\d\d-\d\d)\s*[·•|-]\s*Resets/i);if(dt)day=dayOfIso(dt[1]);
   const at=[];L.forEach((s,i)=>{if(/^#?\d{1,3}$/.test(s)&&/^@\S+$/.test(L[i+1]||'')&&at.length<FP_MAX)at.push(i)});
-  at.forEach((i,k)=>{let end=at[k+1]??L.length;for(let j=i+2;j<end;j++)if(/^[—–-]$/.test(L[j])&&/^@\S+$/.test(L[j+1]||'')||/^Your friends\b/i.test(L[j])){end=j;break}
-    const name=L[i+1].slice(1),B=L.slice(i+2,end),si=B.findIndex(s=>/^\d{1,3}$/.test(s));if(si<0||!fpScore(+B[si])||P.some(p=>low(p.name)===low(name)))return;
-    if(B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s)))you=name;
-    const rs=[];let bad=false;for(let j=si+1;j<B.length;j++){if(!new RegExp(`^Round\\s*${rs.length+1}$`,'i').test(B[j]))continue;
+  at.forEach((i,k)=>{let end=at[k+1]??L.length;for(let j=i+2;j<end;j++)if(/^[—–-]\s*@\S/.test(L[j])||/^[—–-]$/.test(L[j])&&/^@\S+$/.test(L[j+1]||'')||/^Your friends\b/i.test(L[j])){end=j;break}
+    const B=L.slice(i+2,end),r1=B.findIndex(s=>/^Round\s*1$/i.test(s)),si=B.findIndex((s,x)=>/^\d{1,3}$/.test(s)&&(r1<0||x<r1));
+    const rs=[];let bad=false;for(let j=Math.max(si+1,0);j<B.length;j++){if(!new RegExp(`^Round\\s*${rs.length+1}$`,'i').test(B[j]))continue;
       const e=B.findIndex((s,x)=>x>j&&/^\d{1,3}\s*points?$/i.test(s));if(e<0){bad=true;break}const p=parseInt(B[e],10),x=B.slice(j+1,e);if(!FP_PTS.has(p)||!x.length){bad=true;break}
       rs.push({q:x[0],a:x[1]||'—',p});j=e}
-    const score=+B[si],okR=!bad&&rs.length===7&&rs.reduce((a,r)=>a+r.p,0)===score;
+    const sum=rs.reduce((a,r)=>a+r.p,0),full=!bad&&rs.length===7;let name=L[i+1].slice(1),score=+B[si],y=si>=0&&B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s));
+    if(si<0){const g=unglue(name,full?sum:-1);if(!g)return;({name,score,y}=g)}
+    if(!fpScore(score)||P.some(p=>low(p.name)===low(name)))return;if(y)you=name;const okR=full&&sum===score;
     if(!okR&&(rs.length||bad))warn.push(`${name}’s answers couldn’t be read, so only the score is used`);
     P.push({name,score,rounds:okR?rs:null})});
   if(!P.length)return null;const w=P.find(p=>p.rounds);P.sort((a,b)=>b.score-a.score);return {players:P,questions:w?w.rounds.map(r=>r.q):[],day,warn,you,page:true}}
