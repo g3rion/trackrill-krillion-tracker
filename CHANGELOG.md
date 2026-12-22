@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0 (22 December 2026)
+
+Bigger screens and accessibility.
+
+- **Tablets and computers.** The dashboard uses two columns from about 750 px and three from about 1,300 px.
+- **Choose and arrange dashboard cards** in Settings, or with the button under the last card. Kept on this device.
+- **Text size:** small, normal or large, on top of the device's own setting. Charts follow it.
+- **Wide day view.** On screens from 1,080 px the rounds sit next to the score and stats.
+- **Keyboard shortcuts** on computers: A adds a day, arrow keys step through days in the day view, / searches History, and D, H, E, F and S open the tabs. They're listed in Settings, where you can turn them off.
+- **Contrast.** Tier names and points use darker shades on the light theme, and buttons, links and small print are stronger. Charts and dots keep the game's colours.
+- **Screen readers.** Every chart is described in words, the current tab is announced, and there's a "Skip to content" link.
+- **Cleaner files.** The site's styles are in `styles.css` and its code in a readable `app.js`, with only markup in `index.html`.
+- **Pop-ups from the keyboard.** Focus stays inside, Esc closes every one, and focus goes back to where you were.
+
 ## 1.8.0 (22 December 2026)
 
 Friends: compare with others and summarise the day.

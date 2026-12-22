@@ -39,7 +39,9 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **New here?** The empty dashboard offers a short tutorial (with practice dives that aren't saved) and an example dashboard with made-up dives.
 - **Install it:** Chrome, Edge and Samsung Internet show an **Install app** button. Firefox for Android: menu, then **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. After your first save, Trackrill shows the steps for your browser.
 - **Works offline** after the first visit.
-- **Light and dark themes** (in Settings), and a layout that works on phones.
+- **Light and dark themes** and three text sizes (in Settings), and a layout for phones, tablets and computers.
+- **Your dashboard:** hide cards or change their order in Settings.
+- **Keyboard shortcuts** on computers (press ? to see them), and charts described in words for screen readers.
 - **Shortcuts:** long-press the app icon for "Add today's dive" or "Calendar" (Chrome on Android).
 - Updates arrive automatically. When a new version is ready, a **Reload now** prompt appears, and after updating a short "What's new" note.
 
