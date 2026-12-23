@@ -59,13 +59,92 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.8.0';
-const CHANGELOG=[['1.8.0','22 Dec 2026','New Friends tab; friend cards: send friends a link with your overall numbers, and add theirs; rankings: see who leads on average, best dive, deep cuts, total depth and every category; tap a friend to compare side by side; rivalry history: every card a friend sends is kept next to your own numbers from that day, so you can see who was ahead and when the lead changed; give friends your own names for them; hide a player from rankings and summaries without removing them on Krillion; rival of the day: paste the friends leaderboard and Trackrill picks someone to compare with, by closest score or liveliest match, or you choose; see rounds won and the biggest swing, and build up a record against each rival; style points: a second score for how you played, with bonuses for hard rounds, answering back and no misses (tap the ? for the rules); backups include friends and your history, with a switch in Settings to leave them out; day summary: paste the friends leaderboard and get a text summary for your group; pick which remarks go in, add your own, and edit the text before you copy it; The What’s new window stays on top of everything until you close it, and windows fade out when they close; Clicking a new badge pop-up takes you straight to that badge and highlights it'],
- ['1.7.1','22 Dec 2026','Badges show the answers that earned them, the latest dive first, with buttons for earlier ones; Compare periods now compares with the dives before, not with all dives, which already included the ones you picked; The result is said in one sentence at the top; Average points per category, sorted by what changed most, replace the skill web there; Both charts and tables use the same order and the same two colours; Fixed: picking another month could empty the Recap card when last week had no dives; Folding sections, lists and dashboard cards slide open and closed; Shorter version history: versions are grouped, and older ones fold away; Updates that come out minutes apart always load the newest files'],
- ['1.7.0','22 Dec 2026','New Explore tab: browse every question you’ve had by category, with search and filters; Compare periods: your last 7, 30 or 90 dives, all time or any two dates, next to another period, including how your scores spread across the bearings; Stat builder: pick what to measure, how to split it and which answers to count; Reused answers: the full list, with the questions each one answered; 20 new secret badges to find; Every secret badge has its own icon, shown once you earn it; Badges and their levels are counted separately; Category pages: tap a category in the skill web or the table; Month recap: switch the Recap card from last week to a month, and share it as an image, with your best catches on the other side; Month vs month: compare any two months; Daily score chart: drag across it to zoom in, with Zoom out and Show all buttons on the chart, and pick the lines under Options, including a 30-dive average; Tutorial: four practice dives instead of one; Switching inside a page, like the parts of Explore, last week and month, or list and calendar, stretches the card and fades the old content into the new'],['1.6.5','22 Dec 2026','Switching tabs on a wide window: the page you leave now slides all the way off the screen, side by side with the new one, instead of stopping partway and vanishing; tabs, buttons, links and badge rows fade into their hover colour and back instead of switching at once, and the selected tab fades in too; fun facts and other sentences show dates instead of dive numbers (hover, or press and hold on a phone, to see the dive number), with lighter underlines; the date box over a dive number fades in and out'],['1.6.4','22 Dec 2026','New badges pop up at the bottom after you save, one after another, and fade after a few seconds (hover to keep them, tap to open your badges); saving your newest dive slides straight to the dashboard; after saving older or several days, Back to dashboard and Open the saved day buttons; switching tabs slides the pages: the one you leave moves out as the new one comes in, following the order of the tabs (off when your device asks for less motion)'],['1.6.3','22 Dec 2026','Trackrill open in two windows at once: a dive saved in one is no longer lost when you save in the other; when a paste or a backup clashes with a day you already saved, Trackrill shows both copies and lets you choose, and the saved one stays unless you say otherwise; backups include your goals and which dashboard cards you keep open; What’s new also lists the versions you skipped; dive numbers on the dashboard and the badges page show their date; shorter dashboard on phones: the lower cards are folded, and a tap on the title or the arrow opens them; Delete all data also deletes your goals; Download image works even if you press it right after opening or flipping a card'],['1.6.2','21 Dec 2026','Share cards have two sides: a spoiler-free front and a side with the questions, answers and points (tap the card or use the switch to flip it); the badge card’s answers side shows the dive that earned the badge; sharing the spoiler-free side can add a link to the answers: it opens a spoiler-free card first and shows the answers only when tapped, and never changes the opener’s own dives; depth landmarks say what is being compared: “Your total depth just passed the height of Mount Everest (8,849 m)”; landmark figures checked again: corrected the Challenger Deep, the ISS, the Po, the Loire, the Fraser, the Limpopo, the Orinoco, the Amu Darya, the Zambezi, the Paraguay River and the Mediterranean; the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris are replaced by the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon; hovering a dive number in the calendar now shows its date'],['1.6.1','21 Dec 2026','What’s new and the version history list one change per line; badges take less room: the dashboard shows your latest badges and what’s next, and All badges opens a full list that’s easier to read; creatures sit centred in their squares; hover over any dive number to see its date (on phones, press and hold)'],['1.6.0','20 Dec 2026','Badges: 25 badges, each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log; 8 secret badges that stay hidden until you earn them; tap a badge to see its levels and the dive that earned each one, and share it as an image; new badges show right after you save a dive; your goals: set your own targets, such as a month’s average or a dive of a set score (off until you add one); depth journey card with the landmarks you’ve passed and the next one; personal records keep your top 3, each linked to its dive; the latest dive card says when a dive makes a top 3'],['1.5.4','14 Dec 2026','“Copy as text” is removed from Backup; save a backup with Send backup or Download backup file (Paste copied backup still restores older copies)'],['1.5.3','13 Dec 2026','Moving dives is now done only with a backup file: the “send a link” option is gone (links sent earlier still open, and say when one arrived cut short); opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question; on phones that can share files, Back up now on the backup reminder opens the send sheet straight away'],['1.5.2','13 Dec 2026','“Open backup file” is now called “Import backup”; picking a backup file no longer asks for microphone or camera access on Android; Backup and restore is split into Save a backup, Restore and Your answers, so it’s clear which buttons save and which load'],['1.5.1','13 Dec 2026','Version history in Settings is now a short list of versions: open one to see what changed; buttons and tips say “tap” on phones and “click” on computers; new depth landmarks about a month apart for the first few years, each with a line saying what it is: from the wiring in a Tesla and the Nürburgring to the Wall in Game of Thrones, the Proclaimers’ 500 miles and the Great Barrier Reef, plus great rivers; the Statue of Liberty and the Eiffel Tower are gone; skill web names no longer cut off on narrow phones; buttons you can’t use right now look faded; wide tables fade at the edge while there’s more to scroll to; the calendar no longer marks days you didn’t log'],['1.5.0','13 Dec 2026','Step-by-step tutorial for adding a day, with a practice dive that isn’t saved (replay it from Settings); example dashboard with made-up dives; after your first save, a tip on installing Trackrill that matches your browser; clearer update prompt, and a “What’s new” note after each update; move to a new phone with a backup file: Send backup on the old one, then share the file straight into Trackrill (Android, installed) or use Import backup, with a step-by-step “Move your dives here” guide; send your dives with one link (all of them, or only recent ones); “Next unlock” line on the dashboard; a paste that can’t be read now shows what’s missing; total depth instead of a streak under Days played'],['1.4.0','13 Dec 2026','Share the results text straight into the installed app (Android); edit or delete a saved day (delete asks to confirm, and can be undone); notes on a day, searchable in History; long-press shortcuts on the app icon; Settings tab with the theme switch; calendar moved into History as a List / Calendar switch; clearer Add day instructions, and text pasted from the keyboard’s clipboard is read straight away; better-than-% chart removed; faster History with long logs; changelog without dates'],['1.3.2','13 Dec 2026','Fix: “Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date'],['1.3.1','12 Dec 2026','Fixes: month and week stats follow today’s date; calendar reaches the current month; clearer “Your catch” pop-up that opens over the whole column, with decimals under 1%; gentle fade animations (off with reduced motion)'],['1.3.0','12 Dec 2026','Share card; better-than-% chart; last-week recap; personal records; backup reminders and share-sheet backup; iPhone storage note; paste preview with Save first and aligned columns; bottom tabs on phones; new fun stats with up and down wording, “since you last checked”, and fresher sets that mix themes and skip zero results; new “People & society” category (older data moves over automatically); categories and Polish tags learned from your own corrections; “Polish?” suggestion; skill web with a last-30-days line and tier rings'],['1.2.0','12 Dec 2026','Trackrill: now a website you can install as an app (GitHub Pages), works offline, updates itself; a Paste from clipboard button and instant reading when you paste; phone-friendly results reading; category check “✓ OK” button'],
- ['1.1.0','7 Dec 2026','Calendar behind the calendar icon, with a full day view (also from Latest dive and History); month-vs-month card; history filters; category check after pasting; “not logged yet” reminder; phone layout; theme switch; game colours and day bearing; depth landmarks; richer latest dive card; more fun stats; version and changelog'],
- ['1.0.1','6 Dec 2026','Latest dive card; first-run guide; stats unlock as you add days; rotating fun stats; copy and restore backup'],
- ['1.0.0','6 Dec 2026','First version: paste the day’s results (or just the score), dashboard with score trend, skill web, tiers, categories and fun stats, history with search, backup and CSV export']];
+const APP_VERSION='1.8.1';
+const CHANGELOG=[
+['1.8.1','23 Dec 2026',[
+ ['New','Friends',['Rankings from pasted leaderboards:|every player’s score is kept, and your friends don’t need Trackrill','Your record against each player:|days won, rounds won and averages on the days you both played','History:|every leaderboard you pasted, day by day','One friend’s result:|under History, for comparing an older dive with one person']],
+ ['Changed','Pasting',['One paste box|reads your results, the friends leaderboard, or both at once','The leaderboard alone|is enough: your own dive is saved from it too','Pasting a day again|adds anyone who played later and keeps the rival you picked','Cut-off copies|are pointed out, with what’s missing and how to fix it']],
+ ['Changed','',['Friend cards|are optional and have their own part','Backups|include the leaderboards you pasted','Version notes|are sorted into new, changed and fixed']],
+ ['Fixed','',['Correcting the day of a pasted leaderboard could delete the rival result saved for the first day']]]],
+['1.8.0','22 Dec 2026',[
+ ['New','Friends: rankings',['Friend cards:|send friends a link with your overall numbers, and add theirs','Rankings:|see who leads on average, best dive, deep cuts, total depth and every category; tap a friend to compare side by side','Rivalry history:|every card a friend sends is kept next to your numbers from that day, so you can see when the lead changed','Names and hiding:|give friends your own names, or hide a player without removing them on Krillion']],
+ ['New','Friends: day summary',['Day summary:|paste the friends leaderboard and get a text for your group; pick the remarks, add your own and edit it before copying','Rival of the day:|Trackrill picks someone to compare with, by closest score or liveliest match, or you choose','Record against each rival:|rounds won and the biggest swing, saved day by day','Style points:|a second score for how you played, with bonuses for hard rounds, answering back and no misses; the ? explains the rules']],
+ ['Changed','',['Backups|include friends and your history, with a switch in Settings to leave them out','Badge pop-ups|take you straight to that badge and highlight it','What’s new|stays on top of everything until you close it','Windows|fade out when they close']]]],
+['1.7.1','22 Dec 2026',[
+ ['New','',['Answers behind badges:|open a badge to see which answers earned it, the latest dive first']],
+ ['Changed','Compare periods',['Fairer comparison|with the dives before, not with all dives, which already included the ones you picked','Result in one sentence|at the top','Average points per category|sorted by what changed most, replace the skill web there','Charts and tables|use the same order and the same two colours']],
+ ['Changed','Everywhere',['Folding|sections, lists and dashboard cards slide open and closed','Version history|is shorter: versions are grouped, and older ones fold away']],
+ ['Fixed','',['Picking another month could empty the Recap card when last week had no dives','Updates that come out minutes apart always load the newest files']]]],
+['1.7.0','22 Dec 2026',[
+ ['New','Explore tab',['Questions:|every question you’ve had by category, with search and filters','Compare periods:|your last 7, 30 or 90 dives, all time or any two dates, next to another period','Stat builder:|pick what to measure, how to split it and which answers to count','Reused answers:|the full list, with the questions each one answered']],
+ ['New','Dashboard',['Category pages:|tap a category in the skill web or the table','Month recap:|switch the Recap card from last week to a month, and share it as an image','Month vs month:|compare any two months','Daily score chart:|drag across it to zoom in, and pick the lines under Options, including a 30-dive average']],
+ ['New','Badges',['20 new secret badges|to find','Own icons|for every secret badge, shown once you earn it']],
+ ['Changed','',['Badge count|badges and their levels are counted separately','Tutorial|has four practice dives instead of one','Switching inside a page|stretches the card and fades the old content into the new']],
+ ['Fixed','',['Restarting the tutorial right after finishing it could make it disappear']]]],
+['1.6.5','22 Dec 2026',[
+ ['Changed','',['Switching tabs|on a wide window slides the old page all the way off the screen','Hover colours|on tabs, buttons, links and badge rows fade in and out','Fun facts|show dates instead of dive numbers; hover, or press and hold on a phone, to see the number','Date box|over a dive number fades in and out']]]],
+['1.6.4','22 Dec 2026',[
+ ['New','',['Badge pop-ups:|new badges appear at the bottom after you save, one after another','Buttons after saving:|Back to dashboard and Open the saved day, when you add older or several days']],
+ ['Changed','',['Saving your newest dive|slides straight to the dashboard','Switching tabs|slides the pages in the order of the tabs, unless your device asks for less motion']]]],
+['1.6.3','22 Dec 2026',[
+ ['New','',['Clashing days|when a paste or a backup differs from a day you saved, Trackrill shows both copies and lets you choose']],
+ ['Changed','',['Backups|include your goals and which dashboard cards you keep open','What’s new|also lists the versions you skipped','Dive numbers|on the dashboard and the badges page show their date','Shorter dashboard on phones|the lower cards are folded; tap the title or the arrow to open one']],
+ ['Fixed','',['With Trackrill open in two windows, a dive saved in one is no longer lost when you save in the other','Delete all data also deletes your goals','Download image works right after opening or flipping a card']]]],
+['1.6.2','21 Dec 2026',[
+ ['New','Share cards',['Two sides:|a spoiler-free front, and a side with the questions, answers and points','Badge cards:|the answers side shows the dive that earned the badge','Answers link:|sent with the spoiler-free side; it shows the answers only when tapped, and never changes the opener’s own dives']],
+ ['Changed','',['Depth landmarks|say what is being compared: “Your total depth just passed the height of Mount Everest (8,849 m)”','New landmarks:|the Golden Gate Bridge, the Seine, Warsaw to Brussels, the Rhine, the Don, the Columbia and Warsaw to Lisbon replace the Tesla wiring, the length of Italy, the Elbe, the Platte and the Tigris']],
+ ['Fixed','',['Landmark figures:|corrected for the Challenger Deep, the ISS, the Po, the Loire, the Fraser, the Limpopo, the Orinoco, the Amu Darya, the Zambezi, the Paraguay River and the Mediterranean','Hovering a dive number in the calendar shows its date']]]],
+['1.6.1','21 Dec 2026',[
+ ['New','',['Dates on dive numbers:|hover over any dive number to see its date; on phones, press and hold']],
+ ['Changed','',['Badges take less room|the dashboard shows your latest badges and what’s next, and All badges opens the full list','Creatures|sit centred in their squares','What’s new and the version history|list one change per line']]]],
+['1.6.0','20 Dec 2026',[
+ ['New','Badges',['25 badges|each growing through 8 pixel creatures from Krill to Leviathan, counting your whole log','8 secret badges|stay hidden until you earn them','Badge details:|tap a badge to see its levels and the dive that earned each one, and share it as an image','After saving:|new badges show right away']],
+ ['New','Goals and records',['Your goals:|set your own targets, such as a month’s average or a dive of a set score','Depth journey:|a card with the landmarks you’ve passed and the next one','Personal records|keep your top 3, each linked to its dive','Latest dive|says when a dive makes a top 3']]]],
+['1.5.4','14 Dec 2026',[
+ ['Changed','',['“Copy as text” is gone|from Backup; use Send backup or Download backup file (Paste copied backup still restores older copies)']]]],
+['1.5.3','13 Dec 2026',[
+ ['Changed','',['Moving dives|now works only with a backup file; the “send a link” option is gone, and links sent earlier still open','Back up now|on the reminder opens the send sheet straight away, on phones that can share files']],
+ ['Fixed','',['Opening a move link on a device that never had Trackrill no longer loses the “Add dives?” question']]]],
+['1.5.2','13 Dec 2026',[
+ ['Changed','',['Import backup|is the new name of “Open backup file”','Backup and restore|is split into Save a backup, Restore and Your answers']],
+ ['Fixed','',['Picking a backup file no longer asks for microphone or camera access on Android']]]],
+['1.5.1','13 Dec 2026',[
+ ['Changed','',['Version history|is a short list of versions: open one to see what changed','Buttons and tips|say “tap” on phones and “click” on computers','Depth landmarks|come about a month apart for the first few years, each with a line saying what it is']],
+ ['Fixed','',['Skill web names no longer cut off on narrow phones','Buttons you can’t use right now look faded','Wide tables fade at the edge while there’s more to scroll to','The calendar no longer marks days you didn’t log']]]],
+['1.5.0','13 Dec 2026',[
+ ['New','Getting started',['Tutorial:|step by step, with a practice dive that isn’t saved; replay it from Settings','Example dashboard|with made-up dives','Install tip|after your first save, matched to your browser','Next unlock:|a line on the dashboard']],
+ ['New','Moving to a new phone',['Backup file:|send it from the old phone, then share it into Trackrill or use Import backup','Move your dives here:|a step-by-step guide','One link|with all your dives, or only recent ones']],
+ ['Changed','',['Updates|have a clearer prompt, and a “What’s new” note after each one','Unreadable pastes|show what’s missing','Days played|shows total depth instead of a streak']]]],
+['1.4.0','13 Dec 2026',[
+ ['New','',['Share into Trackrill:|send the results text straight to the installed app (Android)','Edit or delete a saved day:|deleting asks first and can be undone','Notes|on a day, searchable in History','App icon shortcuts:|press and hold the icon']],
+ ['Changed','Tabs',['Settings tab|with the theme switch','Calendar|moved into History as a List / Calendar switch']],
+ ['Changed','Everywhere',['Add day|has clearer steps, and reads text from the keyboard’s clipboard straight away','Faster History|with long logs','Better-than-% chart:|removed','Changelog|has no dates']]]],
+['1.3.2','13 Dec 2026',[
+ ['Fixed','',['“Last backup” counts calendar days, so a backup from last night shows as yesterday, not today; it also shows the date']]]],
+['1.3.1','12 Dec 2026',[
+ ['Changed','',['“Your catch” pop-up|is clearer, opens over the whole column and shows decimals under 1%','Fade animations|unless your device asks for less motion']],
+ ['Fixed','',['Month and week stats follow today’s date','The calendar reaches the current month']]]],
+['1.3.0','12 Dec 2026',[
+ ['New','Dashboard',['Share card:|a spoiler-free image of any dive','New cards:|better-than-% chart, last-week recap and personal records','Fun stats:|new ones, “since you last checked”, and fresher sets that skip zero results','Skill web|has a last-30-days line and tier rings']],
+ ['New','Backup',['Backup reminders|and saving through the share sheet','iPhone storage note|about Safari’s limit']],
+ ['New','Categories',['People & society:|a new category; older data moves over by itself','Learns from you:|categories and Polish tags follow your own corrections','“Polish?”:|a one-tap suggestion']],
+ ['Changed','',['Paste preview|has Save first and aligned columns','Phones|have the tabs at the bottom']]]],
+['1.2.0','12 Dec 2026',[
+ ['New','',['Trackrill website:|you can install it as an app; it works offline and updates itself','Paste from clipboard:|a button, and pasted text is read straight away','“✓ OK” button|keeps a guessed category']],
+ ['Changed','',['Results copied on a phone|are read too']]]],
+['1.1.0','7 Dec 2026',[
+ ['New','Days',['Calendar|with a full view of any day','History filters|by tier, category and Polish answers','Category check|after pasting','Reminder|when today’s dive isn’t logged yet']],
+ ['New','Dashboard',['Month vs month:|a new card','Depth landmarks|on the way down','More fun stats|and a richer latest dive card']],
+ ['New','Look',['Phone layout|and a theme switch','Game colours|and day bearing','Version number|and changelog']]]],
+['1.0.1','6 Dec 2026',[
+ ['New','',['Latest dive card','First-run guide','Stats that unlock as you add days','Rotating fun stats','Copy and restore a backup']]]],
+['1.0.0','6 Dec 2026',[
+ ['New','',['Add a day:|paste the results, or just the score','Dashboard:|score trend, skill web, tiers, categories and fun stats','History|with search','Backup|and CSV export']]]]
+];
+// each version: number, date (not shown), groups of [kind, part of the app or '', entries]; "Name|text" puts the name in bold
+// a version's notes: New, Changed and Fixed, split by part of the app where there are many
+function verNotes(e){let last='';return `<div class="vn">${e[2].map(([kind,part,L])=>{const h=kind===last?'':`<h3 class="vk ${kind.toLowerCase()}">${kind}</h3>`;last=kind;
+  return `${h}${part?`<h4>${esc(part)}</h4>`:''}<ul class="tight">${L.map(x=>{const [a,b]=x.split('|');return `<li>${b?`<b>${esc(a)}</b> ${esc(b)}`:esc(a)}</li>`}).join('')}</ul>`}).join('')}</div>`}
 // limits for anything read from outside; real dives are far below them
 const DAY_MAX=999999, TXT_MAX=500, PICKS_MAX=1e9, FILE_MAX=20*1024*1024;
 const txt=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,TXT_MAX):'';
@@ -522,13 +601,19 @@ const roundCols='<colgroup><col class="c1"><col class="c2"><col class="c3"><col 
 const roundHead=roundCols+`<tr><th class="n">#</th><th>Question</th><th>Answer</th><th class="n">Pts</th><th>Category</th><th>PL</th></tr>`;
 $('btnParse').onclick=()=>{showGains([]);
   pasteLen=$('paste').value.length;
-  syncStore();const {days,problems}=parseText($('paste').value),found={};problems.forEach(p=>{const m=p.match(/^Day #(\d+): found (\d) of 7/);if(m)found[m[1]]=+m[2]});
+  syncStore();const raw=$('paste').value,{days,problems}=parseText(raw),found={},bds=boardsIn(raw,days.some(d=>d.rounds.length)),bd=bds.at(-1)||null,twice=[];
+  // the same day more than once in one paste: the fullest copy counts, then the last one
+  for(let i=0;i<days.length;i++){const k=days.findIndex((d,j)=>j>i&&d.day===days[i].day);if(k<0)continue;const a=days[i],b=days[k],A=fullDay(a),B=fullDay(b),same=A&&B?a.rounds.every((r,x)=>r.p===b.rounds[x].p&&low(r.a)===low(b.rounds[x].a)):A!==B||a.total===b.total;if(!same)twice.push(a.day);days[k]=mergeDay(a,b);days.splice(i--,1);
+    if(fullDay(days[k-1]))for(let x=problems.length-1;x>=0;x--)if(/: found \d of 7/.test(problems[x])&&problems[x].startsWith(`Day #${a.day}:`))problems.splice(x,1)}
+  twice.forEach(n=>problems.push(`Day #${n} is in there twice with different results, so the last copy is used`));
+  for(const bOwn of bds.map(boardOwn))if(bOwn&&!days.some(d=>d.day===bOwn.day&&d.rounds.length)){const i=days.findIndex(d=>d.day===bOwn.day);if(i>=0)days.splice(i,1);for(let k=problems.length-1;k>=0;k--)if(problems[k].startsWith(`Day #${bOwn.day}:`))problems.splice(k,1);days.push(bOwn)}
+  problems.forEach(p=>{const m=p.match(/^Day #(\d+): found (\d) of 7/);if(m)found[m[1]]=+m[2]});
   const clash=clashes(days,n=>found[n]??null),cutN=new Set(clash.filter(c=>c.why==='cut').map(c=>c.day));
   for(let i=problems.length-1;i>=0;i--){const m=problems[i].match(/^Day #(\d+): found/);if(m&&cutN.has(+m[1]))problems.splice(i,1)}
   pending=days;
   sampleMode=$('paste').value===SAMPLE_TXT;$('pasteHelp').innerHTML='';
-  if(!days.some(d=>d.rounds.length)&&isBoard($('paste').value)){const v=$('paste').value;pending=[];$('preview').innerHTML='';alertMsg('parseMsg','That looks like the friends leaderboard, not your own results.',true);
-    $('pasteHelp').innerHTML='<button class="b" id="toFriends" style="margin-top:8px">Make a friends summary</button>';$('toFriends').onclick=()=>{$('btnClear').click();openSummary(v)};return}
+  if(bd&&!days.length){$('btnClear').click();openSummary(raw);if(problems.length&&bd.page)$('fsHelp').insertAdjacentHTML('afterbegin',`<div class="diag warnbox" role="alert"><b>Your own results couldn’t be read</b><ul>${problems.map(x=>`<li>${esc(x)}.</li>`).join('')}</ul><div class="muted">The leaderboard is fine. Copy your results page again, all of it, and paste it here or in Add day.</div></div>`);return}
+  if(!days.length&&!problems.length&&/friends leaderboard/i.test(raw)){$('preview').innerHTML='';alertMsg('parseMsg','That’s the friends leaderboard, but no scores were found on it. Copy it again once someone has played.',true);return}
   if(!days.length&&problems.length){alertMsg('parseMsg',problems.join('; ')+'.',true);$('preview').innerHTML='';$('pasteHelp').innerHTML=pasteDiag($('paste').value);return}
   if(!days.length){const v=$('paste').value.trim();alertMsg('parseMsg',isLink(v)?'That’s only a link, not the results text. On krillion.io, select the whole results text and share or copy that instead.':'No Krillion results found in the pasted text. Copy the whole results page, including the "KRILLION … Day #" header.',true);$('preview').innerHTML='';if(!isLink(v))$('pasteHelp').innerHTML=pasteDiag($('paste').value);return}
   const have=new Set(store.days.map(d=>d.day));
@@ -536,6 +621,7 @@ $('btnParse').onclick=()=>{showGains([]);
   let m=`Found ${days.length} day${days.length>1?'s':''}.`;
   if(dup.length) m+=` Already saved (will be replaced): ${dup.join(', ')}.`;
   if(clash.length) m+=` ${clash.length===1?'One day clashes':`${clash.length} days clash`} with what you’ve saved; compare them below.`;
+  if(bd)m+=' '+(bds.length>1?`Leaderboards of ${bds.length} days are in there too.`:`The friends leaderboard is in there too, with ${bd.players.length} player${bd.players.length>1?'s':''}.`);
   if(problems.length) m+=' Check: '+problems.join('; ')+'.';
   const nchk=days.reduce((a,d)=>a+d.rounds.filter(r=>r.chk).length,0);
   if(nchk) m+=` ${nchk} question${nchk>1?'s':''} matched no category keyword and got “Everyday & general”; they're marked “check” below.`;
@@ -543,23 +629,26 @@ $('btnParse').onclick=()=>{showGains([]);
   alertMsg('parseMsg',m,problems.length+clash.length>0);
   if(days.some(d=>!d.rounds.length))$('pasteHelp').innerHTML=pasteDiag($('paste').value);
   if(tourStep==='copy'||tourStep==='paste')setTour('check');
-  $('preview').innerHTML=`<div class="row savebar"><button class="b" id="btnSave">Save ${days.length} day${days.length>1?'s':''}</button><button class="o" id="btnDiscard">Discard</button></div>${clashHtml(clash,'this paste')}`+days.map((d,di)=>`<div style="margin-top:16px"><div class="row"><b>Day #${d.day}</b><span class="muted">${fmtDate(d.day)} · ${d.total} points${d.pct!=null?` · better than ${d.pct}%`:''}</span></div>
+  if(bd)$('pasteHelp').innerHTML+=bds.map(r=>issueHtml(boardIssues(r))).join('');
+  const lbTxt=bds.length>1?'the leaderboards':'the leaderboard',saveTxt=n=>n?`Save ${n} day${n>1?'s':''}${bd?' and '+lbTxt:''}`:bd?'Save '+lbTxt:'Keep what’s saved';
+  $('preview').innerHTML=`<div class="row savebar"><button class="b" id="btnSave">${saveTxt(days.length)}</button><button class="o" id="btnDiscard">Discard</button></div>${clashHtml(clash,'this paste')}`+days.map((d,di)=>`<div style="margin-top:16px"><div class="row"><b>Day #${d.day}</b><span class="muted">${fmtDate(d.day)} · ${d.total} points${d.pct!=null?` · better than ${d.pct}%`:''}</span></div>
     <div class="tscroll">${d.rounds.length?`<table class="pv" style="margin-top:6px">${roundHead}${d.rounds.map((r,ri)=>roundRow(r,di,ri,'p')).join('')}</table>`:'<p class="muted" style="margin:6px 0 0">Score only: the answers were incomplete.</p>'}</div></div>`).join('');
   const willSave=()=>pending.filter(d=>pickOf(clash)(d.day)!=='old');
-  clashWire($('preview'),clash,()=>{const n=willSave().length;$('btnSave').textContent=n?`Save ${n} day${n>1?'s':''}`:'Keep what’s saved'});
+  clashWire($('preview'),clash,()=>{const n=willSave().length;$('btnSave').textContent=saveTxt(n)});
   $('btnDiscard').onclick=()=>$('btnClear').click();
   $('preview').scrollIntoView({block:'start',behavior:'smooth'});
   $('btnSave').onclick=()=>{
     if(sampleMode){pending=[];$('preview').innerHTML='';$('paste').value='';pasteLen=0;sampleMode=false;alertMsg('parseMsg','That was the practice dive, so it wasn’t saved. Your log is unchanged.',false);if(tourStep)setTour('done',{sample:true});return}
-    const list=willSave(),n=list.length;if(!n){$('btnClear').click();alertMsg('parseMsg','Nothing changed. The saved copy stays.',false);return}
-    const picked=pickOf(clash),first=!store.days.length,pre=badgeEval(sorted());
-    commit(`Saved ${n} day${n>1?'s':''}.`,()=>{for(const d of list){d.rounds.forEach(r=>delete r.plq);const old=store.days.find(x=>x.day===d.day);store.days=store.days.filter(x=>x.day!==d.day);store.days.push(mergeDay(old,d,picked(d.day)))}});
-    if(IS_SITE)askPersist();alertMsg('parseMsg',`Saved ${n} day${n>1?'s':''}.`,false);
-    pending=[];$('preview').innerHTML='';$('paste').value='';prefillQuick();
+    const list=willSave(),n=list.length;if(!n&&bd){$('btnClear').click();openSummary(raw);return}if(!n){$('btnClear').click();alertMsg('parseMsg','Nothing changed. The saved copy stays.',false);return}
+    const wasB=lsGet(BD_KEY),wasD=lsGet(DU_KEY),picked=pickOf(clash),first=!store.days.length,pre=badgeEval(sorted());
+    commit(`Saved ${n} day${n>1?'s':''}${bd&&!DEMO?' and '+lbTxt:''}.`,()=>{for(const d of list){d.rounds.forEach(r=>delete r.plq);const old=store.days.find(x=>x.day===d.day);store.days=store.days.filter(x=>x.day!==d.day);store.days.push(mergeDay(old,d,picked(d.day)))}},bd&&(()=>{bdPut(wasB);duPut(wasD);$('fsClear').click();renderFriends()}));
+    const toSum=bd&&!DEMO;if(toSum){frTab='sum';$('fsPaste').value=raw;frRead()}
+    if(IS_SITE)askPersist();alertMsg('parseMsg',`Saved ${n} day${n>1?'s':''}${toSum?' and '+lbTxt:''}.`,false);
+    pending=[];$('preview').innerHTML='';$('paste').value='';pasteLen=0;prefillQuick();
     showGains(badgeGains(pre,badgeEval(sorted())));
     const svLast=Math.max(...list.map(d=>d.day)),svNewest=svLast>=Math.max(...store.days.map(d=>d.day));
-    if(n===1&&svNewest&&!first&&!tourStep&&!DEMO){$('savedNext').classList.add('hidden');setTimeout(()=>{if(!$('v-add').classList.contains('hidden'))showView('dash')},350)}
-    else{$('savedNext').classList.remove('hidden');replay($('savedNext'),'savednext');$('goSavedDay').textContent=n>1?`Open day #${svLast}`:'Open the saved day';$('goSavedDay').onclick=()=>openDay(svLast)}
+    if((toSum||n===1&&svNewest)&&!first&&!tourStep&&!DEMO){$('savedNext').classList.add('hidden');setTimeout(()=>{if(!$('v-add').classList.contains('hidden'))showView(toSum?'friends':'dash')},350)}
+    else{$('savedNext').classList.remove('hidden');replay($('savedNext'),'savednext');$('goSavedDay').textContent=toSum?'Open the friends summary':n>1?`Open day #${svLast}`:'Open the saved day';$('goSavedDay').onclick=()=>toSum?showView('friends'):openDay(svLast)}
     afterFirstSave(first);
   };
 };
@@ -567,7 +656,7 @@ $('paste').addEventListener('paste',()=>setTimeout(()=>{if($('paste').value.trim
 // keyboards like Gboard insert clipboard text without a paste event: read any big insert that looks like a results page
 let pasteLen=0;$('paste').addEventListener('input',e=>{const v=$('paste').value,grew=v.length-pasteLen;pasteLen=v.length;
   if(e.inputType==='insertFromPaste')return;
-  if(grew>=40&&/KRILLION/i.test(v)&&/(Day|Dive)\s*#\d+/i.test(v))setTimeout(()=>$('btnParse').click(),0)});
+  if(grew>=40&&(/KRILLION/i.test(v)&&/(Day|Dive)\s*#\d+/i.test(v)||/friends leaderboard/i.test(v)))setTimeout(()=>$('btnParse').click(),0)});
 $('btnClear').onclick=()=>{showGains([]);$('paste').value='';pasteLen=0;$('preview').innerHTML='';$('parseMsg').textContent='';$('pasteHelp').innerHTML='';pending=[];sampleMode=false};
 document.addEventListener('change',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.k)return;
@@ -1531,7 +1620,36 @@ $('catBody').addEventListener('click',e=>{const d=e.target.closest('[data-day]')
 $('catTable').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c)openCat(c.dataset.cat)});
 
 /* ---------- nav ---------- */
-const isBoard=t=>parseFriends(t).players.filter(p=>p.rounds).length>=2;
+// the friends leaderboards in a pasted text, oldest day first; own = the text also has your results page
+// one entry per leaderboard in the text: split at each page's date line, and copies of the same day joined
+function readBoards(t){t=String(t);const at=[...t.matchAll(/\d{4}-\d\d-\d\d\s*[·•|-]\s*Resets/gi)].map(m=>m.index);if(at.length<2)return [parseFriends(t)];
+  const cut=at.slice(1).map((e,k)=>{const s=t.slice(at[k]+10,e),h=Math.max(s.search(/BETTER WITH COMPANY(?![\s\S]*BETTER WITH COMPANY)/i),-1),f=h>=0?h:s.search(/(?:^|\n)\s*Friends\s*\n(?![\s\S]*\n\s*Friends\s*\n)/);return at[k]+10+(f>=0?f:s.length)}),m=new Map();
+  [0,...cut].map((s,k)=>parseFriends(t.slice(s,cut[k]))).forEach(r=>{const o=m.get(r.day);m.set(r.day,o?joinCopies(o,r):r)});
+  const R=[...m.values()].filter(r=>r.players.length).sort((a,b)=>(a.day??0)-(b.day??0));return R.length?R:[parseFriends(t)]}
+// two copies of one day: everyone on either; the later copy decides, but keeps answers only the earlier one has
+function joinCopies(a,b){const ok=r=>!r.miss&&!r.noEnd&&!r.lost.length&&!r.warn.length;if(!a.players.length)return b;if(!b.players.length)return a;
+  const old=new Map(a.players.map(p=>[low(p.name),p])),P=b.players.map(p=>{const o=old.get(low(p.name));old.delete(low(p.name));return !p.rounds&&o&&o.rounds&&o.score===p.score?o:p}).concat([...old.values()]).sort((x,y)=>y.score-x.score),fine=n=>P.some(p=>p.rounds&&n.startsWith(p.name+'’s '));
+  const g=[a,b].find(ok),has=n=>P.some(p=>low(p.name)===low(n));return {...b,you:b.you||a.you,questions:b.questions.length===7?b.questions:a.questions,players:P,warn:[...new Set([...a.warn,...b.warn])].filter(w=>!fine(w)),lost:g?[]:[...new Set([...a.lost,...b.lost])].filter(n=>!has(n)),miss:g?0:Math.min(a.miss,b.miss),noEnd:!g&&a.noEnd&&b.noEnd}}
+// what looks cut off or doesn't match what's saved for that day, in words; [] when all is well
+function boardIssues(r,day=r.day){const S=[],d=day==null?null:duDay(day),cur=day==null?null:bdOn().find(x=>x.day===day),names=a=>{const n=a.map(x=>duName(x));return n.length>3?`${n.slice(0,3).join(', ')} and ${n.length-3} more`:n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]};
+  if(!r.page)return S;
+  if(r.lost.length)S.push(`${names(r.lost)}: no full score in this copy, so not added.`);
+  if(r.miss)S.push(`${r.miss} player${r.miss>1?'s are':' is'} missing from this copy.`);else if(r.noEnd)S.push('The end of the page isn’t in this copy, so players at the bottom may be missing.');
+  r.warn.forEach(w=>S.push(w+'.'));const me=r.you&&r.players.find(p=>low(p.name)===low(r.you));
+  if(me&&!me.rounds&&r.warn.some(w=>w.startsWith(me.name+'’s '))&&!store.days.some(x=>x.day===day))S.push('That’s you, so your own dive isn’t added from it.');
+  if(cur){const P=new Map(r.players.map(p=>[low(p.name),p])),gone=cur.p.filter(o=>!P.has(low(o.n))),diff=cur.p.filter(o=>P.has(low(o.n))&&P.get(low(o.n)).score!==o.s),cut=cur.p.filter(o=>{const p=P.get(low(o.n));return o.r&&p&&!p.rounds&&p.score===o.s});
+    if(gone.length)S.push(`${names(gone.map(o=>o.n))} ${gone.length>1?'are':'is'} saved for ${d} but not in this copy. Nothing saved is removed.`);
+    if(cut.length)S.push(`${names(cut.map(o=>o.n))}: the answers aren’t in this copy, so the saved points per round stay.`);
+    if(diff.length&&!bdCovers(cur,r.players))S.push(`Different score from the one saved for ${d}: ${diff.slice(0,3).map(o=>`${duName(o.n)} ${P.get(low(o.n)).score}, saved ${o.s}`).join('; ')}. The saved scores stay unless you choose “replace it” under the comparison.`)}
+  return S}
+const issueHtml=S=>S.length?`<div class="diag warnbox" role="alert"><b>Something may be missing</b><ul>${S.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="muted">To fix it, copy the whole leaderboard page again and paste it here. On a phone: press and hold the text, tap <b>Select all</b>, then <b>Copy</b>. On a computer: Ctrl+A, then Ctrl+C.</div></div>`:'';
+// a newer copy with everyone who's saved for that day, and all their answers, replaces it
+const bdCovers=(cur,P)=>cur.p.every(o=>P.some(p=>low(p.name)===low(o.n)&&(p.rounds||!o.r)));
+function boardsIn(t,own){return readBoards(t).filter(r=>r.players.length&&(r.page||!own&&r.players.filter(p=>p.rounds).length>=2))}
+// your own dive as the leaderboard shows it, when your answers are there and that day isn't saved with answers yet
+function boardOwn(r){const nm=low(r.you||meGet().lb||''),p=r.day!=null&&nm?r.players.find(p=>p.rounds&&low(p.name)===nm):null,old=store.days.find(d=>d.day===r.day);if(!p||old&&fullDay(old))return null;
+  return parseText(`KRILLION\nDive #${r.day} complete\ntap a round for every answer\n`+p.rounds.map((x,i)=>`${i+1}\n${x.q}\n${x.p?x.a:`"${x.a}"`}\n${x.p}`).join('\n')).days.find(d=>d.rounds.length)||null}
+function openAdd(t){showView('add');$('paste').value=t;$('btnParse').click()}
 function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$('fsPaste').value=t;frRead()}
 // page slide: the page you leave moves out one way while the new one comes in from the other, by the tabs' order;
 // pages without a tab sit just after the tab they open from; a new tap finishes any slide still running; off with reduced motion
@@ -1572,7 +1690,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTh
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 applyTheme();
 document.querySelectorAll('.tw').forEach(e=>{e.textContent=/^T/.test(e.textContent)?Tap:tap});
-$('verNo').textContent=APP_VERSION;{const one=([v,dt,txt])=>`<details data-v="${v}"><summary><b>${v}</b>${v===APP_VERSION?'<span class="tag">this version</span>':''}</summary><ul class="tight muted">${txt.split(/;\s*/).map(t=>`<li>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</li>`).join('')}</ul></details>`,G=[];
+$('verNo').textContent=APP_VERSION;{const one=e=>{const v=e[0];return `<details data-v="${v}"><summary><b>${v}</b>${v===APP_VERSION?'<span class="tag">this version</span>':''}</summary>${verNotes(e)}</details>`},G=[];
   CHANGELOG.forEach(e=>{const g=e[0].split('.').slice(0,2).join('.');if(!G.length||G.at(-1).g!==g)G.push({g,L:[]});G.at(-1).L.push(e)});
   const grp=x=>x.L.length<2?one(x.L[0]):`<details data-g="${x.g}"><summary><b>${x.g}</b><span class="tag">${x.L.length} versions${x.L.some(e=>e[0]===APP_VERSION)?', this one included':''}</span></summary><div class="cln">${x.L.map(one).join('')}</div></details>`;
   $('changelog').innerHTML=G.slice(0,3).map(grp).join('')+(G.length>3?`<details data-g="old"><summary><b>Older</b><span class="tag">${G.at(-1).g} to ${G[3].g}</span></summary><div class="cln">${G.slice(3).map(grp).join('')}</div></details>`:'')}
@@ -1582,7 +1700,8 @@ if(navigator.clipboard&&typeof navigator.clipboard.readText==='function'&&naviga
   bc.onclick=async()=>{let txt='';
     try{txt=await navigator.clipboard.readText()}catch(_){alertMsg('parseMsg','The browser blocked clipboard access. Paste into the box above instead (Ctrl+V, or long-press and Paste).',true);return}
     if(!txt.trim()){alertMsg('parseMsg','The clipboard is empty. Copy the whole results page first.',true);return}
-    $('paste').value=txt;$('btnParse').click();
+    const had=$('paste').value,hasB=s=>!!boardsIn(s,parseText(s).days.some(d=>d.rounds.length)).length;
+    $('paste').value=pending.length&&!sampleMode&&!had.includes(txt.trim())&&hasB(had)!==hasB(txt)?had+'\n'+txt:txt;$('btnParse').click();
     if(!pending.length)$('paste').value='';};
 }
 // Installable app (only in the hosted build, which has a manifest).
@@ -1613,11 +1732,11 @@ if(IS_SITE){
 function renderAddHelp(){const clip=!$('btnClip').classList.contains('hidden');
   const standalone=matchMedia('(display-mode: standalone)').matches, android=/Android/i.test(navigator.userAgent);
   $('addHelp').innerHTML=`<ol style="margin:0 0 10px;padding-left:20px">
-    <li>On krillion.io, copy the whole results page. On a phone: press and hold the text, tap <b>Select all</b>, then <b>Copy</b>. On a computer: Ctrl+A, then Ctrl+C.</li>
+    <li>On krillion.io, copy the whole page: your results, or the friends leaderboard. On a phone: press and hold the text, tap <b>Select all</b>, then <b>Copy</b>. On a computer: Ctrl+A, then Ctrl+C.</li>
     <li>${clip?`${Tap} <b>Paste from clipboard</b>, or paste`:'Paste it'} into the box below. It’s read straight away. If nothing shows up, ${tap} <b>Read pasted text</b>.</li>
     <li>Check the categories, fix any marked “check”, then ${tap} <b>Save</b>.</li></ol>
     ${IS_SITE&&standalone&&android?'<p style="margin:0 0 10px">Quicker: select the results text on krillion.io, tap <b>Share</b>, then <b>Trackrill</b>.</p>':''}
-    <p style="margin:0 0 10px">Several days at once are fine.</p>`}
+    <p style="margin:0 0 10px">The leaderboard has your answers too, so it’s enough on its own. Only “better than” and how many players picked each answer come from your results page. You can also paste both, one after the other, or several days at once.</p>`}
 renderAddHelp();
 renderBackupInfo();
 prefillQuick();
@@ -1632,7 +1751,7 @@ function handleLaunch(){let u;try{u=new URL(location.href)}catch(_){return null}
   if(go==='cal')return ()=>{showView('hist');setHistMode('cal')};
   return null}
 
-function pasteShared(t){if(isBoard(t)){openSummary(t);return}showView('add');$('paste').value=t;$('btnParse').click()}
+const pasteShared=t=>openAdd(t);
 // the service worker keeps what was shared (a file and/or text) in a cache until the page picks it up
 async function takeShared(){let d=null;try{const c=await caches.open('share-in'),r=await c.match('shared');if(r){d=await r.json();await c.delete('shared')}}catch(_){}
   if(!d){showView('add');return}
@@ -1748,11 +1867,11 @@ $('instGo').onclick=runInstall;$('instLater').onclick=()=>hideModal('instModal')
 const SEEN_KEY='trackrill-seen-version';
 
 /* ---------- 1.8: friends (day summary, friend cards, rankings) ---------- */
-// The day summary is made from pasted text and never saved. Friend cards and their history hold overall numbers only, no days.
+// The day summary's text and answers are never saved. Pasted leaderboards keep each player's score and points per round; friend cards hold overall numbers only, no days.
 const FR_KEY=KEY+'-friends', ME_KEY=KEY+'-me', FR_MIN=10, FR_CAT_MIN=5, NAME_MAX=24;
 const FR_ID={test:x=>typeof x==='string'&&/^[a-z0-9]{6,10}$/.test(x)}, notLater=at=>at>Date.now()+864e5?Date.now()-1:at, HIST_MAX=1000;
 const SITE_URL='https://g3rion.github.io/trackrill-krillion-tracker/';
-let frTab='rank', frStat='avg', frOpen=null;
+let frTab=null, frStat='avg', frOpen=null;
 
 /* reading a pasted friends leaderboard */
 const FP_MAX=200, FP_PTS=new Set([0,10,30,60,85,100]), FP_TIERS=new Set(Object.values(TIER).map(s=>s.toLowerCase()));
@@ -1802,7 +1921,7 @@ const FP_Q=/^(?:R?[1-7][.):]?\s+)?(name (?:an?|any|the|some|something|someone|on
 function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u202f\u200b]/g,' ').split(/[\n\t]/).map(s=>s.trim().replace(/^\d{1,3}[.)]\s*(?=#\d|[—–-]\s*@|Round\s*[1-7]\b)/i,'').replace(/^(#\d{1,3}\s*@\S*\d)the catch$/i,'$1')).filter(Boolean)
     // the same parts on one line, as a wider screen may copy them
     .flatMap(s=>{let m=s.match(/^(#?\d{1,3})?\s*(@\S+)(?:\s+\(?(you)\)?)?(?:\s+(\d{1,3}))?(?:\s+the catch)?$/i);if(m&&(m[1]||m[3]||m[4]))return m.slice(1).filter(Boolean);
-      m=s.match(/^(Round\s*[1-7])\s+(\S.*)$/i);if(m)return [m[1],m[2]];m=s.match(/^(.*\S)\s+(\d{1,3}\s*points?)$/i);return m?[m[1],m[2]]:[s]}),P=[],warn=[];let you=null,day=null;
+      m=s.match(/^(Round\s*[1-7])\s+(\S.*)$/i);if(m)return [m[1],m[2]];m=s.match(/^(.*\S)\s+(\d{1,3}\s*points?)$/i);return m?[m[1],m[2]]:[s]}),P=[],warn=[],lost=[],ranks=new Map();let you=null,day=null;
   // names the page gives on their own: yours under the "Friends" title, and the list of friends
   const fi=L.findIndex((s,i)=>/^Friends$/i.test(s)&&/^@\S+$/.test(L[i+1]||'')),mine=fi<0?'':low(L[fi+1].slice(1)),known=new Set(L.map(s=>s.match(/^(?:[*•-]\s*)?(?:Manage\s*)?@(\S+)$/i)).filter(Boolean).map(m=>low(m[1])));
   const isYou=n=>/.you$/i.test(n)&&(low(n.slice(0,-3))===mine||!known.has(low(n))&&(known.has(low(n.slice(0,-3)))||!mine));
@@ -1810,17 +1929,23 @@ function parsePage(txt){const L=String(txt).replace(/\r/g,'').replace(/[\u00a0\u
   const unglue=(s,sum)=>{const o=[];for(let k=3;k>=1;k--){const m=s.match(new RegExp(`^(\\S*?)(\\d{${k}})$`));if(!m||!m[1]||k>1&&m[2][0]==='0'||!fpScore(+m[2]))continue;const y=isYou(m[1]),n=y?m[1].slice(0,-3):m[1];o.push({name:n,score:+m[2],y,w:(+m[2]===sum?2:0)+(known.has(low(n))?1:0)})}return o.sort((a,b)=>b.w-a.w)[0]||null};
   const dt=String(txt).match(/(\d{4}-\d\d-\d\d)\s*[·•|-]\s*Resets/i);if(dt)day=dayOfIso(dt[1]);
   const at=[];L.forEach((s,i)=>{if(/^#?\d{1,3}$/.test(s)&&/^@\S+$/.test(L[i+1]||'')&&at.length<FP_MAX)at.push(i)});
+  const endOk=L.some(s=>/^Your friends\b|^Manage\s*@|Yet to dive$/i.test(s));
   at.forEach((i,k)=>{let end=at[k+1]??L.length;for(let j=i+2;j<end;j++)if(/^[—–-]\s*@\S/.test(L[j])||/^[—–-]$/.test(L[j])&&/^@\S+$/.test(L[j+1]||'')||/^Your friends\b/i.test(L[j])){end=j;break}
     const B=L.slice(i+2,end),r1=B.findIndex(s=>/^Round\s*1$/i.test(s)),si=B.findIndex((s,x)=>/^\d{1,3}$/.test(s)&&(r1<0||x<r1));
     const rs=[];let bad=false;for(let j=Math.max(si+1,0);j<B.length;j++){if(!new RegExp(`^Round\\s*${rs.length+1}$`,'i').test(B[j]))continue;
       const e=B.findIndex((s,x)=>x>j&&/^\d{1,3}\s*points?$/i.test(s));if(e<0){bad=true;break}const p=parseInt(B[e],10),x=B.slice(j+1,e);if(!FP_PTS.has(p)||!x.length){bad=true;break}
       rs.push({q:x[0],a:x[1]||'—',p});j=e}
-    const sum=rs.reduce((a,r)=>a+r.p,0),full=!bad&&rs.length===7;let name=L[i+1].slice(1),score=+B[si],y=si>=0&&B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s));
-    if(si<0){const g=unglue(name,full?sum:-1);if(!g)return;({name,score,y}=g)}
-    if(!fpScore(score)||P.some(p=>low(p.name)===low(name)))return;if(y)you=name;const okR=full&&sum===score;
-    if(!okR&&(rs.length||bad))warn.push(`${name}’s answers couldn’t be read, so only the score is used`);
+    const sum=rs.reduce((a,r)=>a+r.p,0),full=!bad&&rs.length===7,cutTail=!endOk&&k===at.length-1&&!rs.length&&!B.some(s=>/^the catch$/i.test(s));let name=L[i+1].slice(1),score=+B[si],y=si>=0&&B.slice(0,si+3).some(s=>/^\(?you\)?$/i.test(s));
+    if(si<0){const g=unglue(name,full?sum:-1);if(!g){lost.push(name);return}({name,score,y}=g)}
+    // the very last thing in a page without its end: the score itself may be cut short
+    if(cutTail){lost.push(name);return}
+    if(!fpScore(score)||P.some(p=>low(p.name)===low(name)))return;if(y)you=name;ranks.set(name,parseInt(L[i].replace('#',''),10));const okR=full&&sum===score;
+    if(!okR&&(rs.length||bad))warn.push(`${name}’s answers couldn’t be read in full, so only the score is used`);
     P.push({name,score,rounds:okR?rs:null})});
-  if(!P.length)return null;const w=P.find(p=>p.rounds);P.sort((a,b)=>b.score-a.score);return {players:P,questions:w?w.rounds.map(r=>r.q):[],day,warn,you,page:true}}
+  if(!P.length)return null;const w=P.find(p=>p.rounds);P.sort((a,b)=>b.score-a.score);
+  // players that should be there: places that skip, and names on the friends list that are nowhere on the board
+  const there=new Set([...P.map(p=>low(p.name)),...lost.map(low),low(you||mine||'')]);L.forEach((s,i)=>{const m=s.match(/^[—–-]\s*@(\S+?)(?:\s*Yet to dive)?$/i)||/^[—–-]$/.test(s)&&(L[i+1]||'').match(/^@(\S+)$/);if(m)there.add(low(m[1].replace(/Yet$/,'')))});
+  const list=L.map(s=>s.match(/^Manage\s*@(\S+)$/i)).filter(Boolean).map(m=>low(m[1])),gap=Math.max(0,...P.map(p=>(ranks.get(p.name)||0)-1-P.filter(q=>q.score>p.score).length)),miss=Math.max(gap-lost.length,list.filter(n=>!there.has(n)).length);return {players:P,questions:w?w.rounds.map(r=>r.q):[],day,warn,you,page:true,lost,miss,noEnd:!endOk}}
 function parseFriends(txt){txt=tidy(String(txt).replace(/\t/g,'\n'),2e5,300);const page=parsePage(txt);if(page)return page;
   const L=fpLines(txt),players=[],warn=[],seen=new Map();
   const dm=String(txt).match(/(?:Day|Dive)\s*#(\d+)/i);
@@ -1889,14 +2014,17 @@ function summaryText(P,Q,day,remarks,all=P){const d=dateOf(day),date=`${d.toLoca
 let fs=null; // the summary on screen; gone when the page closes
 function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;out.classList.add('hidden');$('fsHelp').innerHTML='';
   if(!t.trim()){alertMsg('fsMsg','Paste the friends leaderboard first.',true);return}
-  const r=parseFriends(t);
-  if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){const own=parseText(t).days.length;
-    alertMsg('fsMsg',own?'That looks like your own results page. It goes in Add day; here you need the friends leaderboard.':'No players found in that text.',true);
-    if(!own)$('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;return}
-  const day=r.day??todayNum()??BASE_DAY;fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);frQuestions();frPick();frFill();duStart();const hid=fs.all.length-fs.players.length;
+  const boards=readBoards(t),r=boards.at(-1),more=boards.slice(0,-1);
+  if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){if(parseText(t).days.length){$('fsClear').click();openAdd(t);return}
+    alertMsg('fsMsg','No players found in that text.',true);
+    $('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;return}
+  // several days in one paste: the older ones are saved first, the newest is the one on screen
+  const load=(r,day)=>{fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,dated:r.day,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);const S=boardIssues(r,fs.day);frQuestions();frPick();frFill();duStart();return S};const S=more.flatMap(x=>load(x,x.day??todayNum()??BASE_DAY)).concat(load(r,r.day??todayNum()??BASE_DAY));
+  $('fsHelp').innerHTML=issueHtml([...new Set(S)]);const added=fs.bdNew||0;const hid=fs.all.length-fs.players.length;
   if(!r.players.some(p=>p.rounds)&&r.page)r.warn.push('No answers in it, only scores');
-  alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}.${r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,r.warn.length>0);
-  out.classList.remove('hidden');out.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})}
+  alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}${added?`, ${added} new since you last pasted this day`:''}.${more.length?` Also saved: ${more.map(x=>duDay(x.day)).join(', ')}.`:''}${r.page&&r.day==null?' There was no date in it, so check the day below.':''}${!S.length&&r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,S.length+r.warn.length>0);
+  if(!DEMO&&(boards.some(boardOwn)||parseText(t).days.some(d=>!store.days.some(x=>x.day===d.day)))){$('fsHelp').innerHTML+='<p style="margin:8px 0 0">Your own dive is in there too, and it isn’t in your log yet. <button class="lnk" id="fsOwnDive">Add it</button></p>';$('fsOwnDive').onclick=()=>openAdd(t)}
+  out.classList.remove('hidden');(S.length?$('fsMsg'):out).scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})}
 // questions missing from the paste come from your own dive for that day
 function frQuestions(){if(!fs||fs.typed)return;const d=store.days.find(x=>x.day===fs.day);fs.questions=d&&d.rounds&&d.rounds.length===7?d.rounds.map(r=>r.q):[]}
 function frPick(){fs.players=fs.all.filter(p=>!nameHidden(p.name));fs.remarks=friendRemarks(fs.players,fs.questions,fs.all)}
@@ -1982,7 +2110,7 @@ function openFriend(code){let c;const note=h=>{$('moveTitle').textContent='Frien
   $('moveTitle').textContent=old?`Update ${frName(old)}’s card?`:`Add ${c.name} to your friends?`;
   $('moveTxt').innerHTML=`<b>${esc(c.name)}</b>: average ${r0(c.avg)}, best dive ${c.best}, ${c.n} dive${c.n===1?'':'s'}. The card has overall numbers only, no days or answers.${old?' The earlier card stays in your history.':''}`;
   $('moveGo').classList.remove('hidden');$('moveGo').textContent=old?'Update':'Add friend';$('moveNo').textContent='Cancel';
-  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);const now=friendsGet(),i=now.findIndex(x=>x.id===c.id);const e=histNow(c);if(i<0)now.push({...c,hist:[e]});else{const o=now[i];now[i]={...c,...(o.alias?{alias:o.alias}:{}),...(o.aliasAt?{aliasAt:o.aliasAt}:{}),hist:histSort([...o.hist.filter(x=>x.c[0]!==c.at),e])}}const ok=friendsSet(now);hideModal('moveModal');frTab='rank';frStat='avg';showView('friends');
+  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);const now=friendsGet(),i=now.findIndex(x=>x.id===c.id);const e=histNow(c);if(i<0)now.push({...c,hist:[e]});else{const o=now[i];now[i]={...c,...(o.alias?{alias:o.alias}:{}),...(o.aliasAt?{aliasAt:o.aliasAt}:{}),hist:histSort([...o.hist.filter(x=>x.c[0]!==c.at),e])}}const ok=friendsSet(now);hideModal('moveModal');frTab='cards';frStat='avg';showView('friends');
     showToast(ok?`${old?frName(old):c.name} ${old?'updated':'added'}.${cardHidden(now.find(x=>x.id===c.id))?' They’re still hidden; see Hidden players.':''}`:'Could not save the card in this browser.',null)};
   showModal('moveModal')}
 function checkFriendLink(){const c=location.hash.startsWith('#friend=')?findFriend(location.hash):null;if(c==null)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}openFriend(c)}
@@ -2040,17 +2168,18 @@ const duCands=()=>fs.players.filter(p=>p!==fs.duMe);
 function duPick(mode){const A=duMine(),C=duCands();if(!A||!C.length)return null;const v=C.map(p=>{const f=duFacts(A,p,fs.all);return {p,gap:Math.abs(p.score-A.score),live:f.w?Math.min(...f.w)*10+f.w[0]+f.w[1]:-1}});
   v.sort((x,y)=>mode==='lively'?y.live-x.live||x.gap-y.gap:x.gap-y.gap||y.live-x.live);return v[0].p}
 // (re)starts for the day on screen: a rival already saved for it stays, otherwise one is picked
-function duStart(keep){if(!fs)return;const A=duMine(),C=duCands(),cur=duOn().find(x=>x.day===fs.day);
+function duStart(keep){if(!fs)return;bdSave();const A=duMine(),C=duCands(),cur=duOn().find(x=>x.day===fs.day);
   if(!(keep&&C.includes(fs.duRiv)))fs.duRiv=!keep&&!fs.duPrev&&cur&&A&&cur.s[0]===A.score&&C.find(p=>low(p.name)===low(cur.n))||(C.includes(fs.duRiv)&&fs.duPrev&&!keep?fs.duRiv:duPick(duMode()));
   duSave();duRender()}
-function duBack(){const p=fs.duPrev;if(!p)return;fs.duPrev=null;duSet(p.day,p.rec)}
+function duBack(del){const p=fs.duPrev;if(!p)return;fs.duPrev=null;duSet(p.day,del&&p.own?null:p.rec)}
 // saves the result for the day; a different result already there is only replaced when you ask
 function duSave(force){if(!fs)return;const A=duMine(),B=fs.duRiv;fs.duAsk=null;$('duMsg').textContent='';if(fs.duPrev&&(fs.duPrev.day!==fs.day||!A||!B))duBack();if(!A||!B||fs.duNo)return;
-  const f=duFacts(A,B,fs.all),rec={day:fs.day,n:B.name,s:f.s,w:f.w,st:f.st,at:Date.now()},cur=duOn().find(x=>x.day===fs.day);if(duSame(cur,rec)){if(!fs.duPrev)fs.duPrev={day:fs.day,rec:null};return}
-  if(cur&&!fs.duPrev&&cur.s[0]!==rec.s[0]&&!force){fs.duAsk=cur;return}
-  if(!fs.duPrev)fs.duPrev={day:fs.day,rec:cur&&cur.s[0]!==rec.s[0]?cur:null};if(!duSet(fs.day,rec))alertMsg('duMsg','Could not save the result in this browser.',true)}
+  const f=duFacts(A,B,fs.all),rec={day:fs.day,n:B.name,s:f.s,w:f.w,st:f.st,at:Date.now()},cur=duOn().find(x=>x.day===fs.day);if(duSame(cur,rec)){if(!fs.duPrev)fs.duPrev={day:fs.day,rec:cur,own:true};return}
+  if(cur&&!fs.duPrev&&cur.s[0]!==rec.s[0]&&!force&&!(fs.dated===fs.day&&!fs.bdAsk&&fs.bdPrev&&fs.bdPrev.had&&bdCovers(fs.bdPrev.had,fs.all))){fs.duAsk=cur;return}
+  // a paste that disagrees, or a shorter one without the saved rival, doesn't change the saved result by itself
+  if(cur&&!force&&(fs.bdAsk||!fs.duHand&&!fs.all.some(p=>low(p.name)===low(cur.n))&&cur.s[0]===rec.s[0]))return;
+  if(!fs.duPrev)fs.duPrev={day:fs.day,rec:cur||null,own:!!cur&&cur.s[0]===rec.s[0]};if(!duSet(fs.day,rec))alertMsg('duMsg','Could not save the result in this browser.',true)}
 const duDay=n=>dateOf(n).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const duVs=f=>duOn().filter(x=>low(x.n)===low(f.name)||f.alias&&low(x.n)===low(f.alias));
 const duFriend=n=>friendsGet().find(c=>low(c.name)===low(n)||c.alias&&low(c.alias)===low(n)),duName=(n,c=duFriend(n))=>c&&c.alias||n;
 // the "?" next to style points opens a short explanation right under it
 const styleQ=id=>`<button class="q" data-q="${id}" aria-expanded="false" aria-controls="${id}" aria-label="What are style points?">?</button>`;
@@ -2067,7 +2196,7 @@ function duRender(){if(!fs)return;const A=duMine(),B=fs.duRiv,C=duCands();
   $('duMe').innerHTML=opts([['','Not on it'],...fs.all.map((p,i)=>[i,p.name])],fs.duMe?fs.all.indexOf(fs.duMe):'');
   $('duRiv').innerHTML=opts(C.map(p=>[fs.all.indexOf(p),`${duName(p.name)} (${p.score})`]),B?fs.all.indexOf(B):'');$('duRivL').classList.toggle('hidden',!A||!C.length);
   $('duSeg').classList.toggle('hidden',!A||C.length<2);$('duSeg').querySelectorAll('button').forEach(b=>{const on=!!B&&duPick(b.dataset.m)===B&&(b.dataset.m===duMode()||duPick(duMode())!==B);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  if(!A||!B){$('duBody').innerHTML=`<p class="muted" style="margin:0">${!A?'Pick which player is you, or add your own dive for this day.':'There’s nobody else to compare with.'}</p>`;$('duSaved').innerHTML='';return}
+  if(!A||!B){$('duBody').innerHTML=`<p class="muted" style="margin:0">${!A?'Pick which player is you, or add your own dive for this day.':'There’s nobody else to compare with.'}</p>`;duSavedLine();return}
   const f=duFacts(A,B,fs.all),nm=esc(duName(B.name)),win=f.s[0]===f.s[1]?0:f.s[0]>f.s[1]?1:2,b=(k,t,w=win)=>w===k?`<b>${t}</b>`:t,out=[];
   if(f.r){const lv=7-f.w[0]-f.w[1],same=f.r.map((x,i)=>x.same?`${esc(x.a.a)} (R${i+1})`:'').filter(Boolean),d=f.r.map((x,i)=>({i,v:x.a.p-x.b.p})),sw=d.reduce((p,x)=>Math.abs(x.v)>Math.abs(p.v)?x:p),
       top=Math.max(...f.r.flatMap(x=>[x.a.p,x.b.p])),best=f.r.flatMap((x,i)=>[[x.a,'you',i],[x.b,nm,i]]).filter(x=>x[0].p===top);
@@ -2079,36 +2208,130 @@ function duRender(){if(!fs)return;const A=duMine(),B=fs.duRiv,C=duCands();
     if(same.length)out.push(`Same answer: ${andList(same)}`)}
   const cell=(x,w,k,o)=>`<td>${w===k?`<b>${esc(x.a)}</b>`:esc(x.a)} <span class="muted" style="white-space:nowrap">${x.p}${o?' <span title="Nobody else on the leaderboard gave this answer">★</span>':''}</span></td>`;
   $('duBody').innerHTML=`<p class="dusc">${b(1,'You '+f.s[0])}<span class="muted"> – </span>${b(2,f.s[1]+' '+nm)}</p>${f.r?`<ul style="margin:6px 0 10px;padding-left:20px">${out.map(x=>`<li>${x}</li>`).join('')}</ul><table class="dut"><tr><th></th><th>You</th><th>${nm}</th></tr>${f.r.map((x,i)=>`<tr><td class="muted">R${i+1}${x.hard?'<br><span class="dutag">hard</span>':''}</td>${cell(x.a,x.w,1,x.oa)}${cell(x.b,x.w,2,x.ob)}</tr>`).join('')}</table><p class="muted" style="margin:8px 0 0;font-size:13px">★ Nobody else on the leaderboard gave this answer.${f.r.some(x=>x.hard)?' “Hard” rounds average under 40 points on the leaderboard.':''} Liveliest match is the player you traded the most rounds with.</p>`:'<p class="muted" style="margin:0">There are no answers to compare for this one, only the scores.</p>'}`;
-  const cur=duOn().find(x=>x.day===fs.day);
-  $('duSaved').innerHTML=fs.duAsk?`You already have a result for ${duDay(fs.day)} (you ${fs.duAsk.s[0]}, ${esc(duName(fs.duAsk.n))} ${fs.duAsk.s[1]}). Check the day above, or <button class="lnk" id="duRep">replace it</button>.`:fs.duNo?`This result isn’t saved. <button class="lnk" id="duRep">Save it</button>`:cur?`Saved for ${duDay(fs.day)}: scores and rounds won, no answers. <button class="lnk" id="duNo">Don’t save</button>`:'';
-  const q=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};q('duRep',()=>{fs.duNo=false;duSave(true);duRender()});q('duNo',()=>{fs.duNo=true;if(!fs.duPrev)fs.duPrev={day:fs.day,rec:null};duBack();duRender()})}
+  duSavedLine()}
+function duSavedLine(){const ask=fs.duAsk||fs.bdAsk,d=duDay(fs.day),on=bdOn().some(x=>x.day===fs.day);
+  $('duSaved').innerHTML=fs.duNo?'This leaderboard isn’t saved. <button class="lnk" id="duRep">Save it</button>':ask?`${fs.duAsk?`You already have a result for ${d} (you ${fs.duAsk.s[0]}, ${esc(duName(fs.duAsk.n))} ${fs.duAsk.s[1]}).`:`You already have a leaderboard for ${d} with different scores.`} Check the day above, or <button class="lnk" id="duRep">replace it</button>.`:on?`Saved for ${d}: every player’s score and points per round, no answers. <button class="lnk" id="duNo">Don’t save</button>`:'';
+  const q=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};q('duRep',()=>{fs.duNo=false;bdSave(true);duSave(true);duRender()});q('duNo',()=>{fs.duNo=true;if(!fs.duPrev&&duOn().some(x=>x.day===fs.day))fs.duPrev={day:fs.day,rec:null};duBack(true);bdBack(true);duRender()})}
 $('duSeg').innerHTML=Object.entries(DU_MODES).map(([k,n])=>`<button data-m="${k}">${n}</button>`).join('');
-$('duSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!fs)return;lsSet(DUM_KEY,b.dataset.m);fs.duRiv=duPick(b.dataset.m);duSave();segOn(b);morph($('duOut'),duRender)};
-$('duRiv').onchange=()=>{fs.duRiv=fs.all[+$('duRiv').value];duSave();morph($('duOut'),duRender)};
-$('duMe').onchange=()=>{const v=$('duMe').value;fs.duMe=v===''?null:fs.all[+v];if(fs.duMe)meSave({...meGet(),lb:fs.duMe.name});duBack();fs.duRiv=duPick(duMode());duSave();morph($('duOut'),duRender)};
+$('duSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!fs)return;lsSet(DUM_KEY,b.dataset.m);fs.duRiv=duPick(b.dataset.m);fs.duHand=true;duSave();segOn(b);morph($('duOut'),duRender)};
+$('duRiv').onchange=()=>{fs.duRiv=fs.all[+$('duRiv').value];fs.duHand=true;duSave();morph($('duOut'),duRender)};
+$('duMe').onchange=()=>{const v=$('duMe').value;fs.duMe=v===''?null:fs.all[+v];fs.meSet=true;bdSave();if(fs.duMe)meSave({...meGet(),lb:fs.duMe.name});duBack();fs.duRiv=duPick(duMode());duSave();morph($('duOut'),duRender)};
 
-// your record against each rival, in name order; every line is a day you picked them
-let rivOpen=null;
+/* pasted leaderboards: every player's score and points per round, one entry a day, no questions or answers */
+// {day, me: your name on it ('' not known, null not on it), p:[{n: name, s: score, r: 7 digits, one per round, places in BD_P}], at}; {day,at,off} marks a deleted one
+const BD_KEY=KEY+'-boards', BD_P=[0,10,30,60,85,100], BD_MAX=300;
+const bdPts=r=>[...r].map(c=>BD_P[+c]), bdCode=rounds=>rounds.map(r=>BD_P.indexOf(r.p)).join('');
+function normBoards(a){const m=new Map();for(const x of Array.isArray(a)?a:[]){if(!x||!Number.isInteger(x.day)||x.day<1||x.day>99999||!Number.isFinite(x.at))continue;const at=notLater(x.at);let y=null;
+  if(x.off)y={day:x.day,at,off:true};
+  else{const seen=new Set(),p=[];for(const q of Array.isArray(x.p)?x.p.slice(0,BD_MAX):[]){if(!q||typeof q.n!=='string'||!Number.isInteger(q.s)||q.s<0||q.s>700)continue;const n=q.n.trim().slice(0,40);if(!n||seen.has(low(n)))continue;seen.add(low(n));
+      const r=typeof q.r==='string'&&/^[0-5]{7}$/.test(q.r)&&bdPts(q.r).reduce((t,v)=>t+v,0)===q.s?q.r:'';p.push({n,s:q.s,...(r?{r}:{})})}
+    if(p.length)y={day:x.day,me:x.me===null?null:typeof x.me==='string'?x.me.trim().slice(0,40):'',p,at}}
+  if(y&&(!m.has(y.day)||y.at>m.get(y.day).at))m.set(y.day,y)}return [...m.values()].sort((p,q)=>p.day-q.day)}
+function bdAll(){try{return normBoards(JSON.parse(localStorage.getItem(BD_KEY)))}catch(_){return []}}
+const bdOn=()=>bdAll().filter(x=>!x.off);
+function bdPut(v){try{v==null?localStorage.removeItem(BD_KEY):localStorage.setItem(BD_KEY,typeof v==='string'?v:JSON.stringify(v));return true}catch(_){return false}}
+const bdSet=(day,rec)=>bdPut([...bdAll().filter(x=>x.day!==day),...(rec?[rec]:[])]);
+// two copies of one day: everyone on either stays, the newer copy decides where they differ
+const bdUnion=(old,nw)=>[...old.filter(o=>!nw.some(q=>low(q.n)===low(o.n))),...nw.map(q=>{const o=!q.r&&old.find(o=>low(o.n)===low(q.n)&&o.s===q.s&&o.r);return o?{...q,r:o.r}:q})];
+function joinBoards(a,b){const m=new Map();for(const x of [...a,...b]){const y=m.get(x.day);if(!y){m.set(x.day,x);continue}const [o,n]=x.at>y.at?[y,x]:[x,y];m.set(x.day,o.off||n.off?n:{...n,me:n.me||o.me||n.me,p:bdUnion(o.p,n.p)})}return [...m.values()]}
+// saves the leaderboard on screen. A later paste of the same day adds who's new; a paste that disagrees with a saved score asks first
+function bdSave(force){if(!fs)return;fs.bdAsk=false;if(fs.duNo)return;if(force)fs.bdForce=fs.day;if(fs.bdPrev&&fs.bdPrev.day!==fs.day)bdBack();
+  const cur=fs.bdPrev?fs.bdPrev.had:bdOn().find(x=>x.day===fs.day)||null,over=fs.bdForce===fs.day,P=fs.all.map(p=>({n:p.name.slice(0,40),s:p.score,...(p.rounds?{r:bdCode(p.rounds)}:{})}));
+  const differs=!!cur&&P.some(p=>cur.p.some(o=>low(o.n)===low(p.n)&&o.s!==p.s));if(differs&&!over&&!(fs.dated===fs.day&&bdCovers(cur,fs.all))){fs.bdAsk=true;return}
+  const p=cur&&!differs?bdUnion(cur.p,P):P,me=fs.duMe?fs.duMe.name.slice(0,40):fs.meSet?null:cur&&!differs?cur.me:'',same=!!cur&&!differs&&p.length===cur.p.length&&p.every(x=>cur.p.some(o=>o.n===x.n&&o.s===x.s&&(o.r||'')===(x.r||'')));
+  fs.bdPrev={day:fs.day,had:cur,same};fs.bdNew=cur&&!differs?p.length-cur.p.length:0;
+  if(!bdSet(fs.day,{day:fs.day,me,p,at:same&&me===cur.me?cur.at:Date.now()}))alertMsg('duMsg','Could not save the leaderboard in this browser.',true)}
+// puts back what was saved before; with del, a day that this paste didn't change is deleted
+function bdBack(del){const p=fs.bdPrev;if(!p)return;fs.bdPrev=null;bdSet(p.day,del&&p.same?{day:p.day,at:Date.now(),off:true}:p.had)}
+
+// every saved day: all players, which one is you, and the rival of the day. Days saved by 1.8.0 have only you and that rival
+function bdDays(){const own=new Map((DEMO?realStore:store).days.map(d=>[d.day,d])),lb=meGet().lb,M=new Map(bdOn().map(b=>[b.day,{day:b.day,me:b.me,p:b.p}]));
+  duOn().forEach(x=>{const b=M.get(x.day);if(b)b.du=x;else M.set(x.day,{day:x.day,me:null,p:[{n:x.n,s:x.s[1]}],du:x,part:true})});
+  return [...M.values()].sort((a,b)=>a.day-b.day).map(b=>{const nm=b.me===''?lb:b.me,on=nm?b.p.find(q=>low(q.n)===low(nm)):null,d=own.get(b.day);
+    b.mine=on||(b.part?{n:'You',s:b.du.s[0]}:d?{n:'You',s:d.total,r:d.rounds&&d.rounds.length===7?bdCode(d.rounds):''}:null);
+    b.all=b.mine&&!on?[...b.p,b.mine]:b.p;return b})}
+// one entry per player who isn't you or hidden: D = days they played, L = days you both did
+function bdPeople(days){const H=friendsGet(),hid=hidOn(),by=new Map(),skip=new Map();
+  for(const b of days)for(const q of b.all){if(q===b.mine)continue;const l=low(q.n);if(!skip.has(l)){const c=H.find(c=>low(c.name)===l||c.alias&&low(c.alias)===l);skip.set(l,nameHidden(q.n)||c&&cardHidden(c,hid)?null:{k:c?c.id:'~'+l,n:duName(q.n,c),raw:q.n,D:[],L:[]})}
+    let x=skip.get(l);if(!x)continue;if(by.has(x.k))x=by.get(x.k);else by.set(x.k,x);x.D.push({day:b.day,s:q.s,r:q.r});
+    if(b.mine){const du=b.du&&low(b.du.n)===l?b.du:null,A=b.mine.r&&bdPts(b.mine.r),B=q.r&&bdPts(q.r);
+      x.L.push({day:b.day,s:[b.mine.s,q.s],w:A&&B?[A.filter((v,i)=>v>B[i]).length,B.filter((v,i)=>v>A[i]).length]:du&&du.w,st:du&&du.st,rv:!!du})}}
+  return [...by.values()]}
 const duTally=L=>[1,2,0].map(k=>L.filter(x=>(x.s[0]>x.s[1]?1:x.s[0]<x.s[1]?2:0)===k).length);
 const duWords=(L,nm)=>{const [a,b,c]=duTally(L);return `you ${a}, ${nm} ${b}${c?`, ${c} level`:''}`};
-function renderRivals(){const by=new Map(),H=friendsGet(),hid=hidOn();duOn().forEach(x=>{const c=H.find(c=>low(c.name)===low(x.n)||c.alias&&low(c.alias)===low(x.n));if(nameHidden(x.n)||c&&cardHidden(c,hid))return;const k=c?c.id:'~'+low(x.n);if(!by.has(k))by.set(k,{k,n:duName(x.n,c),L:[]});by.get(k).L.push(x)});
-  const R=[...by.values()].sort((a,b)=>a.n.localeCompare(b.n));$('rivSec').classList.toggle('hidden',!R.length);
-  $('rivQ').innerHTML=R.some(r=>r.L.some(x=>x.st))?`Open a rival to see rounds won and style points for each day. ${styleQ('rivQb')}${styleBox('rivQb')}`:'';
-  $('rivList').innerHTML=R.map(r=>{const o=r.k===rivOpen;return `<button class="frr" data-riv="${esc(r.k)}" aria-expanded="${o}" style="grid-template-columns:minmax(0,1fr) auto"><span class="frn">${esc(r.n)}</span><span class="frv">${duTally(r.L).slice(0,2).join('–')}</span></button>${o?`<div class="rivd"><p style="margin:4px 0">Days won: ${esc(duWords(r.L,r.n))}</p>${[...r.L].reverse().map(x=>`<div class="row" style="justify-content:space-between;gap:8px;padding:3px 0;flex-wrap:nowrap"><span>${duDay(x.day)}: ${x.s[0]>x.s[1]?`<b>${x.s[0]}</b>`:x.s[0]}–${x.s[1]>x.s[0]?`<b>${x.s[1]}</b>`:x.s[1]}${x.w?` <span class="muted">· rounds ${x.w.join('–')}${x.st?` · style ${x.st.join('–')}`:''}</span>`:''}</span><button class="lnk" data-rdel="${x.day}" aria-label="Delete the result of ${duDay(x.day)}">Delete</button></div>`).join('')}</div>`:''}`}).join('')}
-$('rivList').onclick=e=>{const d=e.target.closest('[data-rdel]');if(d){const was=lsGet(DU_KEY);duSet(+d.dataset.rdel,null);renderFriends();showToast('Result deleted.','x');undoSnap={fn:()=>{duPut(was);renderFriends()}};return}
-  const b=e.target.closest('[data-riv]');if(b){rivOpen=rivOpen===b.dataset.riv?null:b.dataset.riv;const k=b.dataset.riv;renderRivals();[...$('rivList').querySelectorAll('[data-riv]')].find(x=>x.dataset.riv===k).focus({preventScroll:true})}};
+const duVs=f=>{const x=bdPeople(bdDays()).find(x=>x.k===f.id);return x?x.L:[]};
 
-/* rankings */
+/* rankings from those days */
+const LD_MIN=3, ldPts=x=>x.D.flatMap(d=>d.r?bdPts(d.r):[]), ldRate=(x,f)=>{const p=ldPts(x);return p.length?p.filter(f).length/p.length*100:null}, ldDays=n=>`${n} day${n===1?'':'s'}`;
+// name, value, how it's written, days needed, lower is better
+const LD_STATS={avg:['Average score',x=>mean(x.D.map(d=>d.s)),v=>String(r0(v)),LD_MIN],h2h:['Days won against you',x=>{const t=duTally(x.L);return x.me||!x.L.length?null:(t[1]+t[2]/2)/x.L.length*100},v=>r0(v)+'%',LD_MIN],
+  best:['Best score',x=>Math.max(...x.D.map(d=>d.s)),v=>String(v),1],dc:['Deep-cut rate (85+)',x=>ldRate(x,p=>p>=85),v=>pctTxt(v),LD_MIN],miss:['Fewest misses',x=>ldRate(x,p=>p===0),v=>pctTxt(v),LD_MIN,true]};
+let ldStat='avg';const ldOpen=new Set(),ldAll=new Set(),bdOpen=new Set();let bdShow=20;
+$('ldStat').innerHTML=opts(Object.entries(LD_STATS).map(([k,s])=>[k,s[0]]));$('ldStat').onchange=()=>{ldStat=$('ldStat').value;morph($('rivList'),renderBoards)};
+function h2hHtml(x){const {L,n}=x,nm=esc(n),all=ldAll.has(x.k),R=[...L].reverse(),show=all?R:R.slice(0,10),W=L.filter(d=>d.w);
+  if(!L.length)return `<p class="muted" style="margin:4px 0 8px">No day yet with a score for both of you.</p>`;
+  const own=mean(L.map(d=>d.s[0])),his=mean(L.map(d=>d.s[1])),last=Math.sign(R[0].s[0]-R[0].s[1]),end=R.findIndex(d=>Math.sign(d.s[0]-d.s[1])!==last),run=end<0?R.length:end;
+  const out=[`Days won: ${esc(duWords(L,n))}`,`Average on the days you both played: you ${r0(own)}, ${nm} ${r0(his)}`];
+  if(W.length)out.push(`Rounds won: you ${W.reduce((t,d)=>t+d.w[0],0)}, ${nm} ${W.reduce((t,d)=>t+d.w[1],0)}`);
+  if(last&&run>1)out.push(`${last>0?'You':nm} won the last ${run} you both played`);
+  return `<ul class="tight" style="margin:4px 0 8px">${out.map(s=>`<li>${s}</li>`).join('')}</ul>${show.map(d=>`<div class="rivl"><span>${duDay(d.day)}</span><span>${d.s[0]>d.s[1]?`<b>${d.s[0]}</b>`:d.s[0]}–${d.s[1]>d.s[0]?`<b>${d.s[1]}</b>`:d.s[1]}</span><span class="muted">${[d.w?`rounds ${d.w.join('–')}`:'',d.st?`style ${d.st.join('–')}`:'',d.rv?'rival of the day':''].filter(Boolean).join(' · ')}</span></div>`).join('')}
+    <div class="row" style="gap:14px;margin:8px 0 4px">${R.length>show.length?`<button class="lnk" data-rall="${esc(x.k)}">Show all ${R.length}</button>`:''}<button class="lnk" data-rhide="${esc(x.raw)}">Hide ${nm}</button></div>`}
+function renderBoards(){const days=bdDays(),any=days.length>0;$('ldEmpty').classList.toggle('hidden',any);$('ldBoard').classList.toggle('hidden',!any);if(!any)return;
+  const F=bdPeople(days),D=days.filter(b=>b.mine).map(b=>({day:b.day,s:b.mine.s,r:b.mine.r})),me=D.length?[{k:'me',n:'You',me:true,D,L:[]}]:[],[,get,fmt,min,low]=LD_STATS[ldStat],vs=ldStat==='h2h';
+  const base=x=>vs?x.L.length:x.D.length,V=[...(vs?[]:me),...F].map(x=>({x,v:get(x)})),sh=x=>+x.v.toFixed(low||ldStat==='dc'?1:0),ok=V.filter(o=>o.v!=null&&base(o.x)>=min).sort((a,b)=>(sh(b)-sh(a))*(low?-1:1)||a.x.n.localeCompare(b.x.n)),wait=V.filter(o=>!ok.includes(o)).sort((a,b)=>a.x.n.localeCompare(b.x.n)),top=Math.max(.001,...ok.map(o=>o.v));
+  $('ldStat').value=ldStat;$('ldHint').textContent=vs?'Counts only days with a score for both of you. Level days count as half.':`From the leaderboards you’ve pasted, so it covers only those days. ${Tap} a player to see your record against them.`;
+  $('rivQ').innerHTML=F.some(x=>x.L.some(d=>d.st))?`What are style points? ${styleQ('rivQb')}${styleBox('rivQb')}`:'';
+  const row=(o,p)=>{const x=o.x,t=duTally(x.L),cells=`<span class="frp">${p}</span><span class="frn">${esc(x.n)} <span class="muted">${ldDays(x.D.length)}${x.L.length&&!vs?` · you ${t[0]}–${t[1]}`:''}</span></span><span class="frv">${o.v==null?'–':fmt(o.v)}</span>${p==='–'?'':`<span class="frb"><i style="width:${Math.max(2,o.v/top*100)}%"></i></span>`}`;
+    return x.me?`<div class="frr me">${cells}</div>`:`<details class="ldr" data-riv="${esc(x.k)}"${ldOpen.has(x.k)?' open':''}><summary class="frr">${cells}</summary><div class="rivd">${h2hHtml(x)}</div></details>`};
+  $('rivList').innerHTML=ok.map(o=>row(o,1+ok.filter(y=>low?sh(y)<sh(o):sh(y)>sh(o)).length)).join('')+(wait.length?`<p class="muted" style="margin:12px 0 2px">Not ranked here yet (needs ${ldDays(min)}${vs?' with both of you':ldStat==='dc'||low?' with answers':''}):</p>${wait.map(o=>row(o,'–')).join('')}`:'')}
+const keepOpen=(set,key)=>e=>{const d=e.target;if(d.dataset&&d.dataset[key]!==undefined)d.open?set.add(d.dataset[key]):set.delete(d.dataset[key])};
+$('rivList').addEventListener('toggle',keepOpen(ldOpen,'riv'),true);
+$('rivList').onclick=e=>{const a=e.target.closest('[data-rall]');if(a){const d=a.closest('.rivd'),k=a.dataset.rall;ldAll.add(k);morph(d,()=>{const x=bdPeople(bdDays()).find(y=>y.k===k);if(x)d.innerHTML=h2hHtml(x)});return}
+  const h=e.target.closest('[data-rhide]');if(!h)return;const was=lsGet(HID_KEY),c=duFriend(h.dataset.rhide);hide([h.dataset.rhide,...(c?[c.name]:[])],c&&c.id);renderFriends();showToast(`${duName(h.dataset.rhide)} is hidden.`,'x');undoSnap={fn:()=>{hidPut(was);renderFriends()}}};
+$('ldGo').onclick=()=>{frTab='sum';segOn($('frSeg').querySelector('[data-f=sum]'));morph($('frBody'),renderFriends);setTimeout(()=>$('fsPaste').focus(),REDUCED()?0:420)};
+
+/* past days */
+function renderPastDays(){const H=friendsGet(),hid=hidOn(),days=bdDays().reverse(),gone=n=>{const c=duFriend(n);return nameHidden(n)||c&&cardHidden(c,hid)};$('dayNone').classList.toggle('hidden',days.length>0);$('oneNames').innerHTML=bdPeople(days).map(x=>`<option value="${esc(x.n)}"></option>`).join('');
+  $('dayList').innerHTML=days.slice(0,bdShow).map(b=>{const P=[...b.all].sort((x,y)=>y.s-x.s),S=P.filter(q=>q===b.mine||!gone(q.n)),pos=b.mine&&!b.part?placeOf(P.map(q=>({score:q.s})),{score:b.mine.s}):0,k=String(b.day),own=(DEMO?realStore:store).days.some(d=>d.day===b.day);
+    return `<details class="ldr" data-bd="${k}"${bdOpen.has(k)?' open':''}><summary class="frr"><span class="frn">${duDay(b.day)} <span class="muted">${b.part?'':`${P.length} player${P.length===1?'':'s'}`}${pos?` · you ${ordinal(pos)}`:''}</span></span><span class="frv">${b.mine?b.mine.s:'–'}</span></summary><div class="rivd">
+      <table>${S.map(q=>`<tr${q===b.mine?' class="dme"':''}><td class="muted" style="width:28px">${b.part?'':placeOf(P.map(o=>({score:o.s})),{score:q.s})}</td><td>${q===b.mine?`<b>${q.n==='You'?'You':`${esc(q.n)} (you)`}</b>`:esc(duName(q.n))}</td><td class="n">${q===b.mine?`<b>${q.s}</b>`:q.s}</td></tr>`).join('')}</table>
+      ${b.du&&!gone(b.du.n)?`<p class="muted" style="margin:6px 0">Rival of the day: ${esc(duName(b.du.n))}${b.du.w?`, rounds ${b.du.w.join('–')}`:''}${b.du.st?`, style points ${b.du.st.join('–')}`:''} (you first).</p>`:''}${b.part?'<p class="muted" style="margin:6px 0">Saved before 1.8.1, which kept only your rival. Paste that day’s leaderboard again to add everyone.</p>':''}
+      <div class="row" style="gap:14px;margin:8px 0 4px">${own?`<button class="lnk" data-bgo="${k}">Open your dive</button>`:''}<button class="lnk" data-rdel="${k}" aria-label="Delete the leaderboard of ${duDay(b.day)}">Delete this day</button></div></div></details>`}).join('')+(days.length>bdShow?`<button class="o" id="dayMore" style="margin-top:10px">Show more</button>`:'')}
+$('dayList').addEventListener('toggle',keepOpen(bdOpen,'bd'),true);
+$('dayList').onclick=e=>{if(e.target.closest('#dayMore')){bdShow+=50;renderPastDays();return}const g=e.target.closest('[data-bgo]');if(g){openDay(+g.dataset.bgo);return}
+  const d=e.target.closest('[data-rdel]');if(!d)return;const n=+d.dataset.rdel,was=lsGet(BD_KEY),wasDu=lsGet(DU_KEY);if(bdOn().some(x=>x.day===n))bdSet(n,{day:n,at:Date.now(),off:true});if(duOn().some(x=>x.day===n))duSet(n,null);renderFriends();
+  showToast(`Leaderboard of ${duDay(n)} deleted. Your own dive stays.`,'x');undoSnap={fn:()=>{bdPut(was);duPut(wasDu);renderFriends()}}};
+
+/* one friend's result for one day, for two people comparing an old dive. It joins the same days as the leaderboards */
+let oneAsk='';
+function oneRead(){const r=parseText($('oneText').value),d=r.days.length===1?r.days[0]:null;if(d){$('oneDay').value=isoOf(d.day);$('oneScore').value=d.total}return {d,n:r.days.length}}
+function oneMsg(h,bad){$('oneOut').innerHTML='';alertMsg('oneInfo',h,bad)}
+$('oneText').addEventListener('input',()=>{oneAsk='';if($('oneText').value.trim())oneRead()});
+['oneName','oneDay','oneScore'].forEach(id=>$(id).addEventListener('input',()=>{oneAsk=''}));
+$('oneAdd').onclick=()=>{const txt=$('oneText').value.trim(),{d,n:found}=txt?oneRead():{d:null,n:0},typed=$('oneName').value.replace(/^@/,'').trim().slice(0,40),c=duFriend(typed),day=dayOfIso($('oneDay').value),sv=$('oneScore').value.trim(),score=+sv,me=meGet();
+  if(!typed)return oneMsg('Type your friend’s name first.',true);if([me.lb,me.name].some(x=>x&&low(x)===low(typed)))return oneMsg('That’s your own name. Your dives go in Add day.',true);
+  if(txt&&!d)return oneMsg(found>1?'There’s more than one day in that text. Add them one at a time.':'Couldn’t read that text. Paste the friend’s whole results page, or clear the box and type the score.',true);
+  if(day==null||day<1||day>99999||todayNum()!=null&&day>todayNum())return oneMsg('Pick the day of the dive.',true);if(!sv||!Number.isInteger(score)||score<0||score>700||score%5)return oneMsg('Type a score from 0 to 700.',true);
+  const own=(DEMO?realStore:store).days.find(x=>x.day===day),full=x=>x&&x.rounds&&x.rounds.length===7,rounds=full(d)&&d.rounds.reduce((t,r)=>t+r.p,0)===score?d.rounds:null;
+  if(rounds&&full(own)&&rounds.every((r,i)=>r.p===own.rounds[i].p&&low(r.a)===low(own.rounds[i].a)))return oneMsg('That’s your own dive for this day. Paste the result your friend sent you.',true);
+  const cur=bdOn().find(x=>x.day===day),same=q=>low(q.n)===low(typed)||c&&(low(q.n)===low(c.name)||c.alias&&low(q.n)===low(c.alias)),old=cur&&cur.p.find(same),name=old?old.n:c?c.name:typed,key=day+' '+low(name)+' '+score;
+  if(old&&old.s!==score&&oneAsk!==key){oneAsk=key;return oneMsg(`You already have ${old.s} for ${duName(name)} on ${duDay(day)}. ${Tap} Add result again to replace it.`,true)}
+  const was=lsGet(BD_KEY),q={n:name,s:score,...(rounds?{r:bdCode(rounds)}:{})};oneAsk='';if(!bdSet(day,{day,me:cur?cur.me:'',p:bdUnion(cur?cur.p:[],[q]),at:Date.now()}))return oneMsg('Could not save in this browser.',true);
+  $('oneText').value=$('oneScore').value='';bdOpen.add(String(day));renderPastDays();const nm=duName(name);oneMsg(own?`Added. ${duDay(day)}: you ${own.total}, ${nm} ${score}.`:`Added. Log your own dive for ${duDay(day)} to compare.`);
+  if(rounds&&full(own))$('oneOut').innerHTML=`<table class="dut"><tr><th></th><th>You</th><th>${esc(nm)}</th></tr>${own.rounds.map((a,i)=>{const b=rounds[i],x=(r,w)=>`<td>${w?`<b>${esc(r.a)}</b>`:esc(r.a)} <span class="muted" style="white-space:nowrap">${r.p}</span></td>`;return `<tr><td class="muted">R${i+1}</td>${x(a,a.p>b.p)}${x(b,b.p>a.p)}</tr>`}).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:13px">The answers are shown only now. The score and points per round are saved.</p>`;
+  showToast('Result added.','x');undoSnap={fn:()=>{bdPut(was);$('oneOut').innerHTML=$('oneInfo').textContent='';renderFriends()}}};
+
+/* friend cards, ranked */
 const FR_STATS=[['avg','Average score',c=>c.avg,v=>String(r0(v)),FR_MIN],['best','Best dive',c=>c.best,v=>String(v),1],['dc','Deep-cut rate (85+)',c=>c.k?c.dc:null,v=>pctTxt(v),FR_MIN],['miss','Fewest misses',c=>c.k?c.miss:null,v=>pctTxt(v),FR_MIN,true],['pct','Better than (average)',c=>c.pct,v=>r0(v)+'%',FR_MIN],['m','Total depth',c=>c.m*10,v=>kmTxt(v),1],
   ...CATS.map((n,i)=>['c'+i,n,c=>c.cats[i][1]>=FR_CAT_MIN?c.cats[i][0]:null,v=>String(r0(v)),FR_MIN])];
 function rankOn(key,cards){const [,,get,fmt,min,low]=FR_STATS.find(s=>s[0]===key),v=cards.map(c=>({c,v:get(c)})),shown=x=>+(low||/dc|pct/.test(key)?x.v.toFixed(1):r0(x.v));
   const ok=v.filter(x=>x.v!=null&&x.c.n>=min).sort((a,b)=>(shown(b)-shown(a))*(low?-1:1)),wait=v.filter(x=>!ok.includes(x));
   ok.forEach(x=>{x.place=1+ok.filter(y=>low?shown(y)<shown(x):shown(y)>shown(x)).length});
   return {ok,wait,fmt,min,low}}
-function renderFriends(){
+function renderFriends(){if(!frTab)frTab=bdOn().length||duOn().length?'rank':'sum';
   $('frSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.f===frTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $('fr-rank').classList.toggle('hidden',frTab!=='rank');$('fr-sum').classList.toggle('hidden',frTab!=='sum');
-  renderHidden();if(frTab!=='rank')return;renderRivals();
+  ['rank','sum','days','cards'].forEach(k=>$('fr-'+k).classList.toggle('hidden',frTab!==k));
+  renderHidden();if(frTab==='rank')renderBoards();if(frTab==='days')renderPastDays();if(frTab!=='cards')return;
   const hidden=hidOn(),me=myCard(),F=friendsGet().filter(c=>!cardHidden(c,hidden)),has=me.n>0;
   if(document.activeElement!==$('fcName'))$('fcName').value=me.name;
   $('fcNone').classList.toggle('hidden',has);$('fcForm').classList.toggle('hidden',!has);
@@ -2137,7 +2360,7 @@ function renderPast(){const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;c
     if(R.length>1)out.push(turns?`The lead has changed ${turns===1?'once':turns===2?'twice':turns+' times'} over ${R.length} cards.`:p.length===R.length?`It was the same on all ${R.length} cards.`:'')}
   else out.push(H.some(x=>x.a!=null||x.b!=null)||!myCard().n?'There’s nothing to compare here yet.':`Not enough dives or answers for this number yet.`);
   if(f.hist.length===1)out.push(`Each newer card from ${nm} adds a line here.`);
-  const D=duVs(f);if(D.length)out.push(`As your rival of the day, days won: ${duWords(D,nm)}.`);
+  const D=duVs(f);if(D.length)out.push(`On the leaderboards you pasted, days won: ${duWords(D,nm)}.`);
   $('frcSum').textContent=out.filter(Boolean).join(' ');
   const cell=(v,b)=>v==null?'–':b?`<b>${fmt(v)}</b>`:fmt(v),L=[...H].reverse(),show=frAll?L:L.slice(0,8);
   $('frcHist').innerHTML=`<table><tr><th>Added</th><th class="n">You</th><th class="n">${esc(nm)}</th></tr>${show.map(x=>`<tr><td>${cardDate(x.on)}</td><td class="n">${cell(x.a,x.w===1)}</td><td class="n">${cell(x.b,x.w===2)}</td></tr>`).join('')}</table>${L.length>show.length?`<button class="lnk" id="frcMore" style="margin-top:8px">Show all ${L.length}</button>`:''}`;
@@ -2157,26 +2380,26 @@ $('frcSave').onclick=saveAlias;$('frcName').onkeydown=e=>{if(e.key==='Enter'){e.
 /* friends in backups */
 const BKF_KEY=KEY+'-backup-friends', bkFriends=()=>lsGet(BKF_KEY)!=='0';
 $('bkFr').checked=bkFriends();$('bkFr').onchange=()=>lsSet(BKF_KEY,$('bkFr').checked?'1':'0');
-function backupText(){const o={...store,...backupExtra()};if(bkFriends()){const me=meGet(),list=friendsGet(),hidden=hidAll(),duels=duAll();if(list.length||me.name||hidden.length||duels.length)o.friends={v:1,me,list,hidden,duels}}return JSON.stringify(o)}
+function backupText(){const o={...store,...backupExtra()};if(bkFriends()){const me=meGet(),list=friendsGet(),hidden=hidAll(),duels=duAll(),boards=bdAll();if(list.length||me.name||hidden.length||duels.length||boards.length)o.friends={v:1,me,list,hidden,duels,boards}}return JSON.stringify(o)}
 // the friends part of a backup, checked; null if there is none
 function backupFriends(t){try{const f=JSON.parse(t).friends;if(!f||typeof f!=='object')return null;const m=f.me&&typeof f.me==='object'&&FR_ID.test(f.me.id||'')?{id:f.me.id,name:cleanName(f.me.name),was:(Array.isArray(f.me.was)?f.me.was:[]).filter(x=>FR_ID.test(x)).slice(0,20)}:null;
-  const seen=new Set(),list=(Array.isArray(f.list)?f.list:[]).map(normFriend).filter(c=>c&&!seen.has(c.id)&&seen.add(c.id));const hidden=normHid(f.hidden),duels=normDu(f.duels);if(m&&typeof f.me.lb==='string')m.lb=f.me.lb.trim().slice(0,40);return m&&m.name||list.length||hidden.length||duels.length?{me:m,list,hidden,duels}:null}catch(_){return null}}
+  const seen=new Set(),list=(Array.isArray(f.list)?f.list:[]).map(normFriend).filter(c=>c&&!seen.has(c.id)&&seen.add(c.id));const hidden=normHid(f.hidden),duels=normDu(f.duels),boards=normBoards(f.boards);if(m&&typeof f.me.lb==='string')m.lb=f.me.lb.trim().slice(0,40);return m&&m.name||list.length||hidden.length||duels.length||boards.length?{me:m,list,hidden,duels,boards}:null}catch(_){return null}}
 // the same friend on two devices becomes one: newest card, latest name you gave, every history entry once
 function joinFriend(a,b){const nw=b.at>a.at||b.at===a.at&&b.n>a.n?b:a,al=(b.aliasAt||0)>(a.aliasAt||0)?b:a,h=new Map(),o={...nw};
   for(const e of [...a.hist,...b.hist]){const x=h.get(e.c[0]);if(!x||better(e,x))h.set(e.c[0],e)}
   delete o.alias;delete o.aliasAt;if(al.alias)o.alias=al.alias;if(al.aliasAt)o.aliasAt=al.aliasAt;o.hist=histSort([...h.values()]);return o}
 // two entries for one card: the one from when it first came in, with your numbers
 function better(e,x){if(e.c[1]!==x.c[1])return e.c[1]>x.c[1];if(!e.me!==!x.me)return !!e.me;if(e.on!==x.on)return e.on<x.on;return !!e.me&&e.me[1]>x.me[1]}
-function addFriends(B){duPut(normDu([...duAll(),...B.duels]));hidPut(joinHid(hidAll(),B.hidden));const m=meGet(),ids=new Set([m.id,...m.was]);let me=m;
+function addFriends(B){bdPut(joinBoards(bdAll(),B.boards));duPut(normDu([...duAll(),...B.duels]));hidPut(joinHid(hidAll(),B.hidden));const m=meGet(),ids=new Set([m.id,...m.was]);let me=m;
   // your card keeps one identity across devices, so friends don't get you twice
   if(B.me){[B.me.id,...B.me.was].forEach(x=>ids.add(x));const id=!m.name||m.id===B.me.id?B.me.id:!B.me.name?m.id:[m.id,B.me.id].sort()[0];me={id,name:m.name||B.me.name,lb:m.lb||B.me.lb||'',was:[...ids].filter(x=>x!==id).slice(0,20)};meSave(me)}
   const by=new Map(friendsGet().map(c=>[c.id,c]));B.list.forEach(c=>by.set(c.id,by.has(c.id)?joinFriend(by.get(c.id),c):c));ids.forEach(x=>by.delete(x));return friendsSet([...by.values()])}
-function friendsSnap(){const a=lsGet(FR_KEY),b=lsGet(ME_KEY),h=lsGet(HID_KEY),d=lsGet(DU_KEY);return ()=>[[DU_KEY,d],[FR_KEY,a],[ME_KEY,b],[HID_KEY,h]].forEach(([k,v])=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}})}
-const friendsClear=()=>[FR_KEY,ME_KEY,HID_KEY,DU_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+function friendsSnap(){const a=lsGet(FR_KEY),b=lsGet(ME_KEY),h=lsGet(HID_KEY),d=lsGet(DU_KEY),l=lsGet(BD_KEY);return ()=>[[BD_KEY,l],[DU_KEY,d],[FR_KEY,a],[ME_KEY,b],[HID_KEY,h]].forEach(([k,v])=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}})}
+const friendsClear=()=>[FR_KEY,ME_KEY,HID_KEY,DU_KEY,BD_KEY].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
 // what a backup would do with friends, in words
 function friendsNote(B){const have=new Set(friendsGet().map(c=>c.id)),L=B.list.filter(c=>!isMe(c.id)),same=L.filter(c=>have.has(c.id)).length,nw=L.length-same,k=L.length;
   const out=[];if(k)out.push(`${k} friend${k===1?'':'s'} with your history${!same?'':!nw?' (already here; both histories are joined)':` (${nw} new, ${same} already here; histories are joined)`}`);
-  if(B.duels.some(x=>!x.off))out.push('your results against daily rivals');if(!out.length)out.push(B.me&&B.me.name?'your friend card name':'your list of hidden players');return out.join(', and ')}
+  if([...B.duels,...B.boards].some(x=>!x.off))out.push('the leaderboards you pasted and your daily rivals');if(!out.length)out.push(B.me&&B.me.name?'your friend card name':'your list of hidden players');return out.join(', and ')}
 
 $('frStat').innerHTML=`<optgroup label="Overall">${opts(FR_STATS.slice(0,6).map(s=>[s[0],s[1]]),'avg')}</optgroup><optgroup label="Average points by category">${opts(FR_STATS.slice(6).map(s=>[s[0],s[1]]))}</optgroup>`;
 $('frStat').onchange=()=>{frStat=$('frStat').value;morph($('frList'),renderFriends)};
@@ -2184,7 +2407,7 @@ $('frSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.f!==fr
 $('frList').onclick=e=>{const b=e.target.closest('[data-fr]');if(b&&b.dataset.fr!=='me')openFriendCard(b.dataset.fr)};
 ['frcClose','frcDone'].forEach(id=>$(id).onclick=()=>hideModal('frcModal'));
 $('frcDel').onclick=()=>{const all=friendsGet(),i=all.findIndex(x=>x.id===frOpen);if(i<0)return;const [gone]=all.splice(i,1);friendsSet(all);hideModal('frcModal');renderFriends();
-  showToast(`${frName(gone)} removed, and your history with them.`,'x');undoSnap={fn:()=>{const now=friendsGet();if(!now.some(x=>x.id===gone.id)){now.push(gone);friendsSet(now)}renderFriends()}}};
+  showToast(`${frName(gone)} removed, with the history from their cards.`,'x');undoSnap={fn:()=>{const now=friendsGet();if(!now.some(x=>x.id===gone.id)){now.push(gone);friendsSet(now)}renderFriends()}}};
 $('frcHide').onclick=()=>{const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;const was=lsGet(HID_KEY);hide([frName(f),f.name],f.id);hideModal('frcModal');renderFriends();
   showToast(`${frName(f)} is hidden.`,'x');undoSnap={fn:()=>{hidPut(was);renderFriends()}}};
 $('fcName').oninput=()=>{meSet($('fcName').value)};$('fcName').onblur=()=>renderFriends();
@@ -2242,9 +2465,9 @@ addEventListener('scroll',()=>{if(dnFor)dnHide()},{passive:true});
 
 function whatsNew(){const seen=lsGet(SEEN_KEY);lsSet(SEEN_KEY,APP_VERSION);if(seen===APP_VERSION||!HAD_DATA)return;
   // everything newer than the version last opened here; an unknown or missing one shows this version only
-  const at=CHANGELOG.findIndex(x=>x[0]===seen),L=CHANGELOG.slice(0,at>0?at:1),MAX=6,ul=e=>`<ul class="tight">${e[2].split(/;\s*/).map(t=>`<li>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</li>`).join('')}</ul>`;
+  const at=CHANGELOG.findIndex(x=>x[0]===seen),L=CHANGELOG.slice(0,at>0?at:1),MAX=6;
   $('wnTitle').textContent=`What’s new in Trackrill ${APP_VERSION}`;
-  $('wnList').innerHTML=ul(L[0])+(L.length>1?`<p class="muted" style="margin:0 0 2px">You also skipped ${L.length===2?'a version':`${L.length-1} versions`}. <span class="tw">${Tap}</span> one to see what it added.</p><div class="cl">${L.slice(1,MAX).map(e=>`<details><summary><b>${e[0]}</b></summary>${ul(e)}</details>`).join('')}</div>${L.length>MAX?'<p class="muted" style="margin:8px 0 0">Older versions are listed in Settings.</p>':''}`:'');
+  $('wnList').innerHTML=verNotes(L[0])+(L.length>1?`<p class="muted" style="margin:0 0 2px">You also skipped ${L.length===2?'a version':`${L.length-1} versions`}. <span class="tw">${Tap}</span> one to see what it added.</p><div class="cl">${L.slice(1,MAX).map(e=>`<details><summary><b>${e[0]}</b></summary>${verNotes(e)}</details>`).join('')}</div>${L.length>MAX?'<p class="muted" style="margin:8px 0 0">Older versions are listed in Settings.</p>':''}`:'');
   showModal('wnModal');$('wnList').scrollTop=0}
 $('wnOk').onclick=()=>hideModal('wnModal');$('wnClose').onclick=()=>hideModal('wnModal');
 

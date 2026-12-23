@@ -30,7 +30,7 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **Month vs month** (any two months) and **average by weekday**.
 - **Fun stats** that rotate: total depth with landmarks you've passed (Eiffel Tower, Mount Everest, the Mariana Trench and beyond), reused answers, most improved category and more.
 - **Explore:** browse every question by category with search and filters, compare any two periods, build your own stat, and see every answer you've reused.
-- **Friends:** send friends a card with your overall numbers (a short link, no days or answers), rank everyone whose card you have, see how you compared over time, and turn a pasted friends leaderboard into a text summary for your group.
+- **Friends:** paste the friends leaderboard to get rankings, your record against each player, a history of past days and a text summary for your group. Only scores and points per round are kept, on your device. Friends who also use Trackrill can swap cards with their overall numbers.
 - **History** as a list (with search and filters) or a calendar, with a full view of any day. Edit or delete a day (with Undo), and add a short note to it.
 - Stats unlock as you add more days, so nothing shows up before there's enough data to mean something.
 
