@@ -59,8 +59,10 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.8.5';
+const APP_VERSION='1.8.6';
 const CHANGELOG=[
+['1.8.6','23 Dec 2026',[
+ ['Changed','Day summary',['The paste box|shrinks away after a paste instead of vanishing, and the summary slides in below it','The calendar|highlights the days with a saved leaderboard, and only those can be picked','The page|stays where it is if the summary is already in view']]]],
 ['1.8.5','23 Dec 2026',[
  ['New','Friends',['Compare answers:|pick “By question” in Day summary to see what everyone answered to each question, best first','Answers are saved|with every leaderboard you paste. For days pasted earlier, paste them again to add the answers','Compare answers from History|and Rankings too, with one tap on a day']],
  ['Fixed','Day summary',['The calendar|shows the leaderboard saved for the day you pick. Before, it moved the leaderboard on screen to that day']],
@@ -2072,7 +2074,13 @@ function summaryText(P,Q,day,remarks,all=P){const d=dateOf(day),date=`${d.toLoca
     ...(remarks.length?['',remHead(P,all),...remarks.map(x=>'- '+x)]:[])].join('\n')}
 
 let fs=null; // the summary on screen; gone when the page closes
-function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;$('fsIn').classList.remove('hidden');out.classList.add('hidden');$('fsHelp').innerHTML=$('fsDayMsg').textContent='';
+// the paste box shrinks into nothing: it's hidden at once, and a lifeless copy of it plays the movement
+function fsShrink(txt){const box=$('fsIn'),h=box.offsetParent&&!REDUCED()&&!viewOut&&box.animate?box.getBoundingClientRect().height:0,ta=$('fsPaste').offsetHeight;box.classList.add('hidden');if(!h)return 0;
+  const g=box.cloneNode(true),a=g.querySelector('textarea');g.classList.remove('hidden');g.classList.add('fsghost');[g,...g.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));g.inert=true;g.setAttribute('aria-hidden','true');a.value=txt.slice(0,2000);a.style.height=ta+'px';box.after(g);
+  g.animate([{height:h+'px',opacity:1,transform:'none'},{opacity:.7,offset:.45},{height:0,opacity:0,transform:'scale(.82)'}],{duration:FS_MS,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});setTimeout(()=>g.remove(),FS_MS);
+  $('fsOut').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:FS_MS,delay:90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});return FS_MS}
+const FS_MS=440;
+function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;$('fsIn').classList.remove('hidden');out.classList.add('hidden');$('fsHelp').innerHTML='';fsCalSet(false);
   if(!t.trim()){alertMsg('fsMsg','Paste the friends leaderboard first.',true);fsLatest();return}
   const boards=readBoards(t),r=boards.at(-1),more=boards.slice(0,-1);
   if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){if(parseText(t).days.length){$('fsClear').click();openAdd(t);return}
@@ -2084,21 +2092,23 @@ function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;$('fsIn').cl
   if(!r.players.some(p=>p.rounds)&&r.page)r.warn.push('No answers in it, only scores');
   alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}${added?`, ${added} new since you last pasted this day`:''}.${more.length?` Also saved: ${more.map(x=>duDay(x.day)).join(', ')}.`:''}${r.page&&r.day==null?'':''}${!S.length&&r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,S.length+r.warn.length>0);
   if(!DEMO&&(boards.some(boardOwn)||parseText(t).days.some(d=>!store.days.some(x=>x.day===d.day)))){$('fsHelp').innerHTML+='<p style="margin:8px 0 0">Your own dive is in there too, and it isn’t in your log yet. <button class="lnk" id="fsOwnDive">Add it</button></p>';$('fsOwnDive').onclick=()=>openAdd(t)}
-  out.classList.remove('hidden');if(!S.length){$('fsPaste').value='';$('fsIn').classList.add('hidden')}duSavedLine();(S.length?$('fsMsg'):$('meAsk').classList.contains('hidden')?out:$('meAsk')).scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})}
+  out.classList.remove('hidden');let ms=0;if(!S.length){ms=fsShrink(t);$('fsPaste').value=''}duSavedLine();
+  // moves the page only if the result isn't already in the upper part of the screen
+  setTimeout(()=>{const e=S.length?$('fsMsg'):$('meAsk').classList.contains('hidden')?out:$('meAsk');if(!e.offsetParent)return;const y=e.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)e.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})},ms)}
 // puts a saved leaderboard on screen. Only looking: nothing is saved or moved
 function fsView(day){const b=bdOn().find(x=>x.day===day);if(!b)return false;const lb=low(meGet().lb||''),own=store.days.find(d=>d.day===day),by=n=>n&&b.p.find(q=>low(q.n)===low(n)),mine=b.me===null?null:by(lb)||by(b.me)||null;
   const all=b.p.map(q=>{const p=q.r&&bdPts(q.r),a=q.a||(q===mine&&own&&own.rounds&&own.rounds.length===7&&bdCode(own.rounds)===q.r?own.rounds.map(r=>r.a):null);return {name:q.n,score:q.s,rounds:p&&a?p.map((v,i)=>({p:v,a:a[i]})):null,...(p&&!a?{pts:p}:{})}}).sort((x,y)=>y.score-x.score);
   fs={view:true,page:true,players:all,all,questions:b.q||[],typed:!!b.q,warn:[],lost:[],miss:0,own:[],day,dated:day,you:null,duMe:mine?all.find(p=>p.name===mine.n):null,meSet:b.me===null,duRiv:null,duPrev:null};
-  frQuestions();frPick();frFill();const A=duMine(),cur=duOn().find(x=>x.day===day);fs.duRiv=cur&&A&&duCands().find(p=>low(p.name)===low(cur.n))||duPick(duMode());$('duMsg').textContent=$('fsDayMsg').textContent='';duRender();$('fsOut').classList.remove('hidden');return true}
+  frQuestions();frPick();frFill();const A=duMine(),cur=duOn().find(x=>x.day===day);fs.duRiv=cur&&A&&duCands().find(p=>low(p.name)===low(cur.n))||duPick(duMode());$('duMsg').textContent='';duRender();$('fsOut').classList.remove('hidden');return true}
 const fsLatest=()=>{const b=bdOn().at(-1);if(b)fsView(b.day)};
-function fsGoDay(day){$('fsMsg').textContent='';$('fsHelp').innerHTML='';morph($('fsOut'),()=>fsView(day))}
+function fsGoDay(day,shut){$('fsMsg').textContent='';$('fsHelp').innerHTML='';morph($('fsOut'),()=>{if(shut)fsCalSet(false);fsYM=null;fsView(day)})}
 // from History or Rankings: that day, question by question
 function fsOpenDay(day){fsBy='q';lsSet(BY_KEY,'q');fs=null;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';$('fsIn').classList.add('hidden');fsView(day);frTab='sum';segOn($('frSeg').querySelector('[data-f=sum]'));morph($('frBody'),renderFriends);$('v-friends').scrollIntoView({block:'start'})}
 // questions missing from the paste come from your own dive for that day
 function frQuestions(){if(!fs||fs.typed)return;const d=store.days.find(x=>x.day===fs.day);fs.questions=d&&d.rounds&&d.rounds.length===7?d.rounds.map(r=>r.q):[]}
 function frPick(){fs.players=fs.all.filter(p=>p===fs.duMe?!fs.noMe:!nameHidden(p.name));fs.remarks=friendRemarks(fs.players,fs.questions,fs.all)}
 const frText=()=>summaryText(fs.players,fs.questions,fs.day,[...fs.remarks.filter(x=>x.on).map(x=>x.t),...fs.own],fs.all);
-function frFill(){$('fsDate').value=isoOf(fs.day);$('fsWhen').classList.toggle('hidden',!!fs.view||fs.dated!=null);$('fsWhenD').value=isoOf(fs.day);$('fsText').value=frText();
+function frFill(){$('fsDay').textContent=duDay(fs.day);$('fsWhen').classList.toggle('hidden',!!fs.view||fs.dated!=null);$('fsWhenD').value=isoOf(fs.day);$('fsText').value=frText();
   $('fsWho').innerHTML=fs.all.map((p,i)=>`<label class="fsr"><input type="checkbox" data-p="${i}"${fs.players.includes(p)?' checked':''}> <span>${esc(p.name)} <span class="muted">${p===fs.duMe?'(you) ':''}${p.score}</span></span></label>`).join('');
   $('fsGap').textContent=fs.players.length<fs.all.length?'Places count everyone on the leaderboard, so leaving someone out can skip a number. Their name isn’t in the text.':'';
   $('fsQ').textContent=fs.questions.length===7?'':'The questions weren’t in the paste. Add your own dive for this day first and they’re filled in, or type them in the box.';
@@ -2111,7 +2121,7 @@ function fsQuestion(i,F,me){const m=new Map();F.forEach(p=>{const r=p.rounds[i],
 function fsShow(){if(!fs)return;const me=fs.duMe&&fs.players.includes(fs.duMe)?fs.duMe:null,n=fs.all.length,F=fs.players.some(p=>p.rounds),Q=fs.questions.length===7?fs.questions:null,rem=[...fs.remarks.filter(x=>x.on).map(x=>x.t),...fs.own];
   $('fsHead').innerHTML=`${esc(dateOf(fs.day).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}))}${me?` <span class="muted" style="font-weight:400;font-size:14px;white-space:nowrap">you came ${ordinal(placeOf(fs.all,me))} of ${n}</span>`:''}`;
   const A=fs.players.filter(p=>p.rounds),byQ=fsBy==='q'&&A.length>0,D=bdOn().map(b=>b.day),old=fs.view&&fs.players.some(p=>p.pts);
-  $('fsPrev').disabled=!D.some(d=>d<fs.day);$('fsNextD').disabled=!D.some(d=>d>fs.day);
+  fsCalDraw();$('fsPrev').disabled=!D.some(d=>d<fs.day);$('fsNextD').disabled=!D.some(d=>d>fs.day);
   $('fsBy').classList.toggle('hidden',!A.length);$('fsBy').querySelectorAll('button').forEach(b=>{const on=b.dataset.b===(byQ?'q':'p');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const note=old?`<p class="muted" style="margin:10px 0 0;font-size:14px">${A.length?'Some answers for this day aren’t saved.':'The answers for this day aren’t saved.'} Paste its leaderboard again to add them.</p>`:'';
   const open=$('fsBoard').querySelector('details[open]');
@@ -2141,17 +2151,25 @@ $('fsWho').onchange=e=>{const p=fs&&fs.all[+e.target.dataset.p];if(!p)return;con
   undoSnap={fn:()=>{hidPut(was);duPut(wasDu);renderHidden();if(fs!==keep)return;Object.assign(fs,st);frFill();$('fsText').value=txt;frSize();duRender()}}};
 $('fsAdd').onclick=()=>{const v=$('fsOwn').value.trim();if(!v)return;fs.own.push(v);frLine(v,true);frCount();$('fsOwn').value=''};
 $('fsOwn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('fsAdd').click()}};
-// the calendar and its arrows show another saved day; the short wait lets a typed date be finished
-let fsTm=0;
-$('fsDate').onchange=()=>{clearTimeout(fsTm);fsTm=setTimeout(()=>{if(!fs)return;const n=dayOfIso($('fsDate').value),D=bdOn().map(b=>b.day);if(n===fs.day){$('fsDayMsg').textContent='';return}
-  if(n!=null&&D.includes(n))return fsGoDay(n);$('fsDate').value=isoOf(fs.day);if(n==null||n<1)return;
-  const a=D.filter(d=>d<n).at(-1),b=D.find(d=>d>n),near=[a,b].filter(d=>d!=null).map(duDay);alertMsg('fsDayMsg',`No leaderboard saved for ${duDay(n)}.${near.length?` The closest saved day${near.length>1?'s are':' is'} ${near.join(' and ')}.`:''} Still showing ${duDay(fs.day)}.`,true)},350)};
+// the calendar: days with a saved leaderboard are buttons, other days are plain numbers; its arrows skip months without any
+let fsYM=null;
+const fsCalOn=()=>!$('fsCal').classList.contains('hidden');
+function fsCalSet(on){$('fsCal').classList.toggle('hidden',!on);$('fsDay').setAttribute('aria-expanded',on);if(on){fsYM=null;fsCalDraw()}}
+function fsCalDraw(){if(!fs||!fsCalOn())return;const B=new Map(bdOn().map(b=>[b.day,b])),M=[...new Set([...B.keys()].map(ymOf))];if(!M.length)return fsCalSet(false);
+  const at=ymOf(fs.day);if(fsYM==null||!M.includes(fsYM))fsYM=M.includes(at)?at:M.at(-1);
+  const y=Math.floor(fsYM/12),m=fsYM%12,first=BASE_DAY+Math.round((Date.UTC(y,m,1)-BASE_DATE)/864e5),dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+  $('fsCal').innerHTML=`<div class="fsch"><button class="o" data-ym="${M.filter(x=>x<fsYM).at(-1)??''}" aria-label="Previous month with saved days"${M[0]<fsYM?'':' disabled'}>‹</button><b aria-live="polite">${MONTHS[m]} ${y}</b><button class="o" data-ym="${M.find(x=>x>fsYM)??''}" aria-label="Next month with saved days"${M.at(-1)>fsYM?'':' disabled'}>›</button></div>
+    <div class="fscg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<i>${w}</i>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:dim},(_,k)=>{const b=B.get(first+k);return b?`<button data-d="${first+k}"${first+k===fs.day?' class="on" aria-current="date"':''} aria-label="${duDay(first+k)}, ${b.p.length} player${b.p.length===1?'':'s'}" title="${b.p.length} player${b.p.length===1?'':'s'}">${k+1}</button>`:`<span>${k+1}</span>`}).join('')}</div>`}
+$('fsDay').onclick=()=>{const on=!fsCalOn();$('fsDay').setAttribute('aria-expanded',on);morph($('fsCalBox'),()=>fsCalSet(on))};
+$('fsCal').onclick=e=>{const g=e.target.closest('[data-ym]');if(g){if(g.dataset.ym==='')return;const side=g===$('fsCal').querySelector('[data-ym]')?0:1;fsYM=+g.dataset.ym;fsCalDraw();const n=$('fsCal').querySelectorAll('[data-ym]');(n[side].disabled?n[1-side]:n[side]).focus({preventScroll:true});return}
+  const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;if(d===fs.day)morph($('fsCalBox'),()=>fsCalSet(false));else fsGoDay(d,true);$('fsDay').focus({preventScroll:true})};
+$('fsCal').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();morph($('fsCalBox'),()=>fsCalSet(false));$('fsDay').focus({preventScroll:true})}};
 $('fsPrev').onclick=()=>{const d=fs&&bdOn().map(b=>b.day).filter(d=>d<fs.day).at(-1);if(d!=null)fsGoDay(d)};
 $('fsNextD').onclick=()=>{const d=fs&&bdOn().map(b=>b.day).find(d=>d>fs.day);if(d!=null)fsGoDay(d)};
 $('fsBy').onclick=e=>{const b=e.target.closest('button');if(!b||!fs||b.classList.contains('on'))return;fsBy=b.dataset.b;lsSet(BY_KEY,fsBy);segOn(b);morph($('fsBoard'),fsShow)};
 // a paste without a date: the day you give it is where it's saved; the first line and the questions follow, the rest keeps your edits
 $('fsWhenD').onchange=()=>{const n=dayOfIso($('fsWhenD').value);if(!fs||fs.view||fs.dated!=null)return;if(n==null||n<1){$('fsWhenD').value=isoOf(fs.day);return}
-  const old=summaryText(fs.players,fs.questions,fs.day,[],fs.all),was=old.slice(0,old.indexOf('\nRESULTS'));fs.day=n;$('fsDate').value=isoOf(n);frQuestions();duStart();const nu=summaryText(fs.players,fs.questions,n,[],fs.all),now=nu.slice(0,nu.indexOf('\nRESULTS')),t=$('fsText');
+  const old=summaryText(fs.players,fs.questions,fs.day,[],fs.all),was=old.slice(0,old.indexOf('\nRESULTS'));fs.day=n;$('fsDay').textContent=duDay(n);frQuestions();duStart();const nu=summaryText(fs.players,fs.questions,n,[],fs.all),now=nu.slice(0,nu.indexOf('\nRESULTS')),t=$('fsText');
   if(t.value.startsWith(was))t.value=now+t.value.slice(was.length);else t.value=t.value.replace(/^KRILLION - .*$/m,now.split('\n')[0]);
   if(fs.questions.length===7)$('fsQ').textContent='';frSize();fsShow()};
 async function copyText(t,msgId,done){try{await navigator.clipboard.writeText(t);alertMsg(msgId,done);return true}catch(_){}

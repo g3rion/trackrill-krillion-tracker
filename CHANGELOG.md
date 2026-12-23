@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8.6 (23 December 2026)
+
+A smoother paste and a clearer calendar in Friends.
+
+### Changed
+
+#### Day summary
+
+- **The paste box** shrinks away after a paste instead of vanishing, and the summary slides in below it.
+- **The calendar** highlights the days with a saved leaderboard, and only those can be picked.
+- **The page** stays where it is if the summary is already in view.
+
 ## 1.8.5 (23 December 2026)
 
 Friends: compare everyone's answers, and a calendar that shows the day you pick.
