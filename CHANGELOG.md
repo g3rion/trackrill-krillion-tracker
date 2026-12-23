@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.8.3 (23 December 2026)
+
+A new menu, and questions in Explore that are easier to read.
+
+### New
+
+#### Menu
+
+- **Sidebar** on wide screens, with an icon for each page. The button at the top shrinks it to icons only, and Trackrill remembers your choice.
+- **The parts of History, Explore and Friends** open under them in the sidebar, like Stat builder under Explore. The highlight shows which one you're on.
+- **Five tabs on phones**, with Settings as an icon at the top.
+- **My stats** is the new name for Dashboard.
+- **Add day** stands out as a button, first in the sidebar and in the middle on phones.
+- **A new logo** next to the name, and as the app, tab and shortcut icons. On Android, an installed Trackrill may ask you to approve the new icon.
+
+### Changed
+
+#### Questions in Explore
+
+- **Questions that got away** have their own list, by category or month, with what you typed lined up. It can show only the ones with nothing typed, or only the ones not accepted.
+- **Each category** is split by tier, best answers first, or by month. The first five of each show until you open the rest.
+- **Order** also sorts the categories, by your average.
+- **Filters** are folded on phones.
+- **Long questions** are cut after two lines, and open when you click them.
+
 ## 1.8.2 (23 December 2026)
 
 A clean-up: a shorter dashboard, a quicker day summary and fewer interruptions.
