@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.8.5 (23 December 2026)
+
+Friends: compare everyone's answers, and a calendar that shows the day you pick.
+
+### New
+
+#### Friends
+
+- **Compare answers:** pick "By question" in Day summary to see what everyone answered to each question, best first.
+- **Answers are saved** with every leaderboard you paste. For days pasted earlier, paste them again to add the answers.
+- **Compare answers from History** and Rankings too, with one tap on a day.
+
+### Changed
+
+#### Day summary
+
+- **Arrows** next to the calendar go to the previous and next saved day.
+- **The latest saved day** is shown as soon as you open it.
+- **A paste without a date** asks which day it's from.
+
+### Fixed
+
+#### Day summary
+
+- **The calendar** shows the leaderboard saved for the day you pick. Before, it moved the leaderboard on screen to that day.
+
 ## 1.8.4 (23 December 2026)
 
 Friends: the day's summary right after a paste, and Trackrill always knows which player you are.
