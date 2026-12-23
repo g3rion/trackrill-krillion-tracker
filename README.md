@@ -30,7 +30,7 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **Month vs month** (any two months) and **average by weekday**.
 - **Fun stats** that rotate: total depth with landmarks you've passed (Eiffel Tower, Mount Everest, the Mariana Trench and beyond), reused answers, most improved category and more.
 - **Explore:** browse every question by category with search and filters, compare any two periods, build your own stat, and see every answer you've reused.
-- **Friends:** send friends a card with your overall numbers (a short link, no days or answers), rank everyone whose card you have, see how you compared over time, and turn a pasted friends leaderboard into a text summary for your group.
+- **Friends:** paste the friends leaderboard to get rankings, your record against each player, a history of past days and a text summary for your group. Only scores and points per round are kept, on your device. Friends who also use Trackrill can swap cards with their overall numbers.
 - **History** as a list (with search and filters) or a calendar, with a full view of any day. Edit or delete a day (with Undo), and add a short note to it.
 - Stats unlock as you add more days, so nothing shows up before there's enough data to mean something.
 
@@ -39,9 +39,7 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **New here?** The empty dashboard offers a short tutorial (with practice dives that aren't saved) and an example dashboard with made-up dives.
 - **Install it:** Chrome, Edge and Samsung Internet show an **Install app** button. Firefox for Android: menu, then **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. After your first save, Trackrill shows the steps for your browser.
 - **Works offline** after the first visit.
-- **Light and dark themes** and three text sizes (in Settings), and a layout for phones, tablets and computers.
-- **Your dashboard:** hide cards or change their order in Settings.
-- **Keyboard shortcuts** on computers (press ? to see them), and charts described in words for screen readers.
+- **Light and dark themes** (in Settings), and a layout that works on phones.
 - **Shortcuts:** long-press the app icon for "Add today's dive" or "Calendar" (Chrome on Android).
 - Updates arrive automatically. When a new version is ready, a **Reload now** prompt appears, and after updating a short "What's new" note.
 

@@ -12,13 +12,239 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trackrill · Krillion stat tracker</title>
 <script src="chart.umd.js"></script>
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1a1a;--sub:#666;--mut:#8a8a8a;--line:#e4e6ea;--acc:#257de0;--acc2:#f47230;--good:#0a8a23;--bad:#d93a3b;--chip:#eef3fb}
+:root[data-mode=dark]{color-scheme:dark;--bg:#111318;--card:#1a1d23;--ink:#eee;--sub:#a3a3a3;--mut:#7d7d7d;--line:#2c3038;--acc:#4a98f0;--acc2:#ee7a3a;--good:#2bbf48;--bad:#ef6464;--chip:#1f2a3a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;font-weight:600;margin:0 12px 0 0}
+nav button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--sub);font:inherit;cursor:pointer}
+nav button.on{background:var(--chip);color:var(--acc);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.tscroll{overflow-x:auto;max-width:100%}
+.tscroll.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin-bottom:16px;border:1px solid var(--acc);border-radius:10px;background:var(--chip)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:70px 12px 20px;z-index:30;overflow:auto}
+.modal.hidden{display:none}
+/* above badge pop-ups, Undo, the update bar, tabs and date boxes */
+#wnModal{z-index:80}
+/* motion: short fades, off when the system asks for reduced motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hitIn{0%,100%{background:transparent;box-shadow:0 0 0 3px transparent,0 0 0 5px transparent}5%,14%,90%{background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 5px #1f9fc9}9%{background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 9px #45c8f0}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes slideL{from{transform:translateX(-100vw)}to{transform:none}}
+@keyframes slideR{from{transform:translateX(100vw)}to{transform:none}}
+@keyframes outL{from{transform:none}to{transform:translateX(-100vw)}}
+@keyframes outR{from{transform:none}to{transform:translateX(100vw)}}
+@keyframes bpIn{0%{opacity:0;transform:translateY(24px) scale(.85)}60%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes bpOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes bpGlow{0%{box-shadow:0 0 0 0 rgba(69,200,240,.7)}100%{box-shadow:0 0 0 14px rgba(69,200,240,0)}}
+@keyframes nbBounce{0%{transform:scale(.5) rotate(-12deg)}55%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+html,body{overflow-x:clip}
+header{position:relative;z-index:3}
+section.vout,section.vout.hidden{display:block;position:fixed;z-index:2;pointer-events:none;margin:0}
+#bdgPop{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:41;display:flex;flex-direction:column-reverse;gap:8px;width:min(380px,calc(100% - 24px));pointer-events:none}
+#bdgPop .bp{position:relative;pointer-events:auto;display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;border-radius:14px;border:1px solid #45c8f0;background:linear-gradient(135deg,#17375a,#0b1a2b);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;text-align:left;font:inherit}
+#bdgPop .bp::after{content:'';position:absolute;inset:-1px;border-radius:14px;pointer-events:none}
+#bdgPop .bp .bpt{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#45c8f0}
+#bdgPop .bp b{display:block;font-size:15px}#bdgPop .bp .bps{display:block;font-size:12.5px;color:#b8c7d6}
+#bdgPop .bp.more{justify-content:center;font-weight:600;color:#bfe9f7}
+nav button,button.o,button.b,label.b,.seg button,.lnk,.brow .bri b,summary,.cal .c,button.chkok,#bdgPop .bp,.fbtn,select,input,textarea{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease,opacity .2s ease,outline-color .2s ease}
+@media (hover:hover){nav button:not(.on):hover{background:var(--chip);color:var(--ink)}button.o:not(.danger):hover{border-color:var(--acc);color:var(--acc)}button.b:hover,label.b:hover{filter:brightness(1.1)}.seg button:not(.on):hover{background:var(--chip);color:var(--ink)}.lnk:hover{opacity:.75}summary:hover{color:var(--acc)}#bdgPop .bp:hover{border-color:#8fe0f7}}
+.dn{text-decoration-color:var(--sub)!important}.dt{white-space:nowrap}
+#curio li{line-height:1.5;margin-bottom:9px}#curio li b{color:var(--ink);white-space:nowrap}
+#dnTip.hidden{display:block!important;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s}
+#dnTip{transition:opacity .12s ease,transform .12s ease,visibility 0s}
+@media (prefers-reduced-motion:no-preference){
+ /* browsers without interpolate-size only fade */
+ :root{interpolate-size:allow-keywords}
+ details::details-content{height:0;opacity:0;overflow:clip;transition:height .26s cubic-bezier(.3,.7,.2,1),opacity .2s ease-out,content-visibility .26s allow-discrete}
+ details[open]::details-content{height:auto;opacity:1}
+ .banner,.msg:not(:empty){animation:fadeUp .22s ease-out}
+ .modal{animation:fadeIn .18s ease-out}.modal .modal-box{animation:popIn .22s ease-out}
+ .modal.closing{animation:fadeOut .24s ease-in forwards;pointer-events:none}.modal.closing .modal-box{animation:popOut .22s ease-in forwards}
+ .hit{animation:hitIn 5.6s ease-out .3s both}
+ .fading{animation:fadeOut .15s ease-in forwards}
+ .viewin{animation:fadeIn .16s ease-out}
+ .slidel{animation:slideL .32s cubic-bezier(.25,.8,.3,1)}.slider{animation:slideR .32s cubic-bezier(.25,.8,.3,1)}
+ .outl{animation:outL .32s cubic-bezier(.25,.8,.3,1) forwards}.outr{animation:outR .32s cubic-bezier(.25,.8,.3,1) forwards}
+ #bdgPop .bp{animation:bpIn .45s cubic-bezier(.3,1.4,.5,1) both}#bdgPop .bp .bsq{animation:nbBounce .6s ease-out .12s both}#bdgPop .bp::after{animation:bpGlow 1.4s ease-out .2s}
+ #bdgPop .bp.out{animation:bpOut .4s ease-in forwards}
+ .savednext{animation:fadeUp .25s ease-out}
+ #curio ul.swap{animation:fadeUp .25s ease-out}
+}
+
+.modal-box{max-width:780px;width:100%}
+.cal .c.has{cursor:pointer}.cal .c.has:hover,.cal .c.has:focus{outline:2px solid var(--acc);outline-offset:1px}
+.dv-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:11px;color:var(--sub);text-align:center}
+.cal .c{min-height:62px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.25;overflow:hidden}
+.cal .c.off{opacity:.35}.cal .c.blank{border:0}
+.cal .c b{font-size:15px}
+.mt th,.mt td{white-space:nowrap}
+@media (max-width:600px){.mt td{white-space:normal}.mt td:first-child{min-width:96px}}
+@media (max-width:600px){.rounds tr:first-child{display:none}.rounds tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:3px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rounds td{border:0;padding:0;text-align:left}.rounds td:nth-child(1){grid-column:1;grid-row:1}.rounds td:nth-child(2){grid-column:2/4;grid-row:1}
+.rounds td:nth-child(3){grid-column:2;grid-row:2;font-weight:600}.rounds td:nth-child(4){grid-column:3;grid-row:2;text-align:right}
+.rounds td:nth-child(5){grid-column:2;grid-row:3;color:var(--sub);font-size:12px}.rounds td:nth-child(6){grid-column:3;grid-row:3;text-align:right;font-size:12px}
+.rounds td:nth-child(6)::before{content:'vs usual ';color:var(--sub);font-weight:400}.rounds td:nth-child(7){grid-column:2/4;grid-row:4;color:var(--sub);font-size:12px}.rounds td:nth-child(7)::before{content:'Picked by '}}
+
+@media (max-width:600px){main{padding:12px 10px 40px}header{padding:10px 12px;gap:8px}.sw{grid-template-columns:1fr}.card{padding:12px}.cal{gap:3px}.cal .c{min-height:48px;padding:3px;font-size:10px}.cal .c b{font-size:12px}.cal .c .dn{display:none}.kpi .v{font-size:22px}#search{width:100%!important}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--card);color:var(--sub);padding:6px 14px;cursor:pointer}
+.seel{margin:12px 0 0;padding:0;list-style:none}.seel li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.seel .pt{flex:none;min-width:40px;text-align:center;border-radius:8px;padding:4px 0;font-weight:800;color:#0b1a2b}.seel .pt.z{color:#fff}.seel .q{font-size:13px;color:var(--sub)}.seel .a{font-weight:700;overflow-wrap:anywhere}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--chip);color:var(--acc);font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:10px;background:#1f2a3a;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:14px}
+.toast button{font:inherit;font-weight:600;background:none;border:0;color:#7fb8ff;cursor:pointer;padding:4px 6px}
+.note{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--chip);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed td{vertical-align:middle}.ed input[type=text]{width:100%}.ed select{max-width:100%}
+@media (max-width:700px){.ed,.ed tbody{display:block}.ed tr:first-child{display:none}.ed input[type=text],.ed select{width:100%;min-width:0}.ed tr{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}.ed td{border:0;padding:0}
+ .ed td:nth-child(1){grid-row:1/3}.ed td:nth-child(2),.ed td:nth-child(3){grid-column:2/4}.ed td:nth-child(4){grid-column:2}.ed td:nth-child(5){grid-column:3}.ed td:nth-child(6){grid-column:2}.ed td:nth-child(7){grid-column:3}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.kpi .l{font-size:12px;color:var(--sub)}.kpi .v{font-size:26px;font-weight:600;white-space:nowrap}.kpi .s{font-size:12px;color:var(--mut)}
+.chart{position:relative;height:300px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--chip);color:var(--acc)}
+button.chkok{font:inherit;font-size:12px;border:0;background:var(--bad);color:#fff;margin:0 4px 4px 0;cursor:pointer;white-space:nowrap}button.chkok:hover{filter:brightness(1.1)}
+button.plq{display:block;font:inherit;font-size:11px;border:1px dashed var(--acc);cursor:pointer;margin:4px 0 0;white-space:nowrap}@media(max-width:700px){button.plq{margin:4px 0 0 auto}}
+.p0{color:var(--bad);font-weight:600}.p85{color:var(--good);font-weight:600}
+/* version notes */
+.vn{padding-bottom:6px}.vn .vk{display:flex;align-items:center;gap:7px;margin:12px 0 4px;font-size:14px;font-weight:700;color:var(--ink)}.vn .vk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}.vn .vk.new::before{background:#2ea36b}.vn .vk.fixed::before{background:#e0912b}.vn>.vk:first-child{margin-top:4px}
+.vn h4{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--sub)}.vn ul.tight,#wnList .vn ul.tight{margin:2px 0 8px;padding-left:20px;color:var(--sub)}.vn li b{color:var(--ink);font-weight:600}
+ul.tight{margin:0;padding-left:18px}ul.tight li{margin:4px 0}
+textarea{width:100%;min-height:180px;font:13px/1.4 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button.b{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.o{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.danger{border-color:var(--bad);color:var(--bad)}button.danger.b{background:var(--bad);color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--sub);font-size:13px}
+.msg{margin-top:10px;font-size:14px}
+.err{color:var(--bad)}.ok{color:var(--good)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;display:flex;gap:14px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sw h3{font-size:13px;margin:0 0 6px;color:var(--sub);font-weight:500}
+.hidden{display:none}
+.lock{padding:22px 16px;border:1px dashed var(--line);border-radius:10px;color:var(--sub);text-align:center;font-size:14px}
+.lock b{color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px auto 0;max-width:240px}.bar>i{display:block;height:100%;background:var(--acc);border-radius:3px}
+table.pv{table-layout:fixed;min-width:640px}
+table.pv col.c1{width:34px}table.pv col.c3{width:28%}table.pv col.c4{width:52px}table.pv col.c5{width:200px}table.pv col.c6{width:64px}
+table.pv td{overflow-wrap:anywhere}.catc{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.catc select{order:-1}table.pv select{max-width:100%}
+.savebar{position:sticky;top:0;z-index:4;background:var(--card);padding:10px 0;margin-top:12px;border-bottom:1px solid var(--line)}
+#curio ul{columns:2;column-gap:32px}#curio li{break-inside:avoid;margin-bottom:6px}
+@media (max-width:700px){
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ #bdgPop{bottom:calc(132px + env(safe-area-inset-bottom))}
+ #nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ #nav button{flex:1;font-size:14px;padding:10px 4px}
+ body{padding-bottom:72px}
+ #curio ul{columns:1}
+ table.pv{min-width:0}table.pv,table.pv tbody{display:block}table.pv colgroup,table.pv tr:first-child{display:none}
+ table.pv tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ table.pv td{border:0;padding:0}
+ table.pv td:nth-child(1){grid-column:1;grid-row:1}table.pv td:nth-child(2){grid-column:2/4;grid-row:1}
+ table.pv td:nth-child(3){grid-column:2;grid-row:2;font-weight:600}table.pv td:nth-child(4){grid-column:3;grid-row:2;text-align:right}
+ table.pv td:nth-child(5){grid-column:2;grid-row:3}table.pv td:nth-child(6){grid-column:3;grid-row:3;text-align:right;white-space:nowrap}
+ table.pv td:nth-child(6)::before{content:'PL ';color:var(--sub);font-size:12px}
+}
+.sheet{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:35;width:min(520px,calc(100% - 24px));display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.sheet.hidden{display:none}
+.tour{border:1px solid var(--acc);background:var(--chip);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.tour .st{font-size:12px;color:var(--sub);letter-spacing:.03em}
+.tour h3{margin:2px 0 6px;font-size:17px}
+.tour p,.tour ol{margin:0 0 10px}
+.nextu{margin:10px 0 0;font-size:14px}
+.diag{margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.diag ul{margin:6px 0;padding-left:0;list-style:none}.diag li{margin:3px 0}
+.diag pre{margin:6px 0 0;padding:8px 10px;background:var(--chip);border-radius:8px;font-size:12px;white-space:pre-wrap;max-height:180px;overflow:auto}
+.welcome{max-width:560px;margin:0 auto;text-align:left}
+button:disabled{opacity:.45;cursor:default}
+.cl details:last-child{border-bottom:0}.cl summary{padding:4px 0}.cl summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--sub);transition:transform .15s}.cl details[open]>summary::after{transform:rotate(90deg)}.cl ul{margin:4px 0 8px;padding-left:20px}.cln{padding-left:14px;margin:0 0 6px;border-left:2px solid var(--line)}.bhx{margin-top:12px}.bhx summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 0}#bhBody{display:flow-root}.bhd{font-size:13px;margin:2px 0 4px}.bha{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.bhq{grid-column:1/-1;font-size:12px;color:var(--sub)}.bhr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.bhp{font-weight:600}.bhnav{justify-content:space-between;margin-top:10px}.bhnav button{padding:6px 12px;font-size:13px}.cl .tag{font-size:12px;color:var(--sub);font-weight:400}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
+.mg h3{font-size:15px;margin:14px 0 4px}.mg ol{margin:0 0 6px;padding-left:20px}.mg li{margin:3px 0}.mg .muted{font-size:14px}
+.modal-box.tall{max-height:88vh;overflow:auto}
+.welcome ul{margin:8px 0 14px;padding-left:20px}
+label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}label.b:focus-within{outline:2px solid var(--acc);outline-offset:2px}.bkh{font-size:15px;margin:16px 0 6px}details.bkpaste{margin-top:10px;border:0}details.bkpaste>summary{display:inline-block;list-style:none;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}details.bkpaste>summary::-webkit-details-marker{display:none}details.bkpaste[open]>summary{background:var(--line)}
+.ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px;padding:6px;margin:0 0 12px;background:#0e1622;border-radius:10px}.ladder span{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c9d4e6;min-width:0}@media (max-width:520px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bh{font-size:13px;color:var(--sub);font-weight:500;margin:14px 0 6px}.spr{display:block;flex:none}.nx{margin-bottom:10px}
+.bsq{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:10px;background:#0e1622;border:2px solid #22324a}.bsq.sm{width:30px;height:30px;border-radius:6px;border-width:1px}
+.blv{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+#newBadges{margin-top:10px;padding:10px 12px;background:var(--chip);border-radius:10px}
+.goal{margin-bottom:14px}.gform{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.gform select{max-width:100%}
+.lms{display:flex;flex-direction:column}.lmr{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;align-items:start;padding-bottom:10px;position:relative}
+.lmr>i{width:12px;height:12px;border-radius:50%;margin-top:5px;border:2px solid #c4c9d1;background:var(--card);box-sizing:border-box;z-index:1}.lmr:not(:last-child)::before{content:"";position:absolute;left:5px;top:12px;bottom:-5px;width:2px;background:var(--line)}
+.lmr.done>i{background:var(--acc);border-color:var(--acc)}.lmr.done:not(:last-child)::before{background:var(--acc)}.lmr.here>i{background:#9877ff;border-color:#9877ff}.lmr.here .lmn,.lmr.nextlm .lmn{font-weight:600}.lmr.todo .lmn{color:var(--sub)}.lmr.nextlm .lmn{color:var(--ink)}
+.lmall{border:0;padding:0;margin-top:4px}.lmall>summary{display:inline;font-size:13px}
+.rec{padding:8px 0;border-top:1px solid var(--line)}.rec:first-child{border-top:0;padding-top:0}.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rc{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:0;border-radius:8px;padding:6px 8px;line-height:1.3;cursor:pointer;min-width:0;overflow-wrap:anywhere}.rc.p1{background:var(--chip)}span.rc{cursor:default}
+.rc small{display:block;font-size:11px;color:var(--sub)}.rc b{font-size:16px}.rc .rd{font-size:12px;color:var(--acc)}span.rc .rd{color:var(--sub)}
+.brow{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left;cursor:pointer;min-width:0}@media (hover:hover){.brow:hover .bri b{color:var(--acc)}}
+.bri{display:flex;flex-direction:column;flex:1;min-width:0}.bri b{font-size:14px}.bsq.md{width:40px;height:40px;border-radius:8px;border-width:1px}
+.brow.hit,.stile.hit{--hb:color-mix(in srgb,#45c8f0 18%,var(--card));position:relative;z-index:1;border-radius:8px;background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 5px #1f9fc9}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));column-gap:24px}.blist .brow{border-top:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px 4px}.stile{font:inherit;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}.stile .bsq.md{width:44px;height:44px}.stile:not(.got) .bsq{border-style:dashed;color:#7f93ad;font-size:18px;font-weight:700}
+.dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
+#dnTip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#1f2a3a;color:#fff;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
+.kpis .kpi{min-width:0}
+.tg{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);cursor:pointer}.tg.on{background:var(--chip);border-color:var(--acc);color:var(--ink)}
+.tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
+#trOut{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;gap:8px}#trOut.hidden{display:none}#trOut .t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--sub)}#trOut .t span{white-space:nowrap}#trOut button{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
+#frBody,#frList,#duOut,#frcOut,#exBody,#bdOut,#rcBody,#mrBody,#histBody,#catBody{display:flow-root}
+.pers{gap:6px;margin-bottom:10px}.pers .tg{padding:7px 12px}.pers .tg:disabled{opacity:.45;cursor:default}#rgHead{font-size:18px;line-height:1.4;margin:6px 0 8px}#rgHead p{margin:0}#rgHead p+p{font-size:14px;color:var(--sub);margin-top:2px}.swt{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}#rgOut{display:flow-root}#rgOut.hidden,#rgWith.hidden{display:none}
+#trendTools{gap:8px;margin-bottom:8px}#trLines{gap:6px}#trZoom button{padding:4px 10px}
+#cTrend{cursor:crosshair}
+.hsel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hsel h2{margin:0}.hsel select{font-size:13px;padding:4px 6px;max-width:100%}
+#exSeg{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;margin-bottom:14px}#exSeg button{border:1px solid var(--line);border-radius:8px}#exSeg button.on{border-color:var(--acc)}
+.xf{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end;margin-bottom:10px}.xf label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);min-width:0}.xf select,.xf input:not([type=checkbox]){width:100%;min-width:0;color:var(--ink);font-size:14px}.xf .wide{grid-column:1/-1}
+#xList summary::after{content:"›";font-size:20px;line-height:1;color:var(--sub);transition:transform .15s}#xList details[open]>summary::after{transform:rotate(90deg)}#xList summary{padding:4px 0}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto 66px;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}.qq{grid-column:1/-1;overflow-wrap:anywhere}.qa{overflow-wrap:anywhere}.qp{font-weight:600;white-space:nowrap}.qp .muted{font-weight:400}.qd{text-align:right}
+details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;padding:4px 0}
+.bt td{vertical-align:middle}.bt .bc{width:45%;padding-left:0}.bb{position:relative;height:14px;background:var(--bg);border-radius:3px}.bb i{display:block;height:100%;background:var(--acc);border-radius:3px}.bb u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55}.bt tr.few td{color:var(--sub)}.bt tr.few .bb i{opacity:.4}
+@media (max-width:600px){.bt .bc{width:32%}.bt td,.bt th{padding:6px 5px}}
+.ru{padding:10px 0;border-top:1px solid var(--line)}.rq{display:grid;grid-template-columns:minmax(0,1fr) 28px 66px;gap:8px;font-size:14px;padding:3px 0;align-items:baseline}.rq span{overflow-wrap:anywhere;color:var(--sub)}.rq b,.rq button{text-align:right}.dl{white-space:nowrap}
+#catTable .lnk{text-align:left}
+.xf.hidden,.hsel.hidden{display:none}
+@media (max-width:600px){#exSeg{display:grid;grid-template-columns:1fr 1fr}#catBody .kpis{grid-template-columns:1fr 1fr}.mt th{white-space:normal;vertical-align:bottom}}
+@media (max-width:700px){#nav{padding-left:2px;padding-right:2px}#nav button{flex:1 1 auto;font-size:12.5px;padding:10px 0;min-width:0;white-space:nowrap}}
+#frSeg{margin-bottom:14px}.frow{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.frow.hidden{display:none}.frow label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--sub);flex:1 1 200px;min-width:0}.frow input,.frow select{width:100%;min-width:0;font-size:15px;color:var(--ink)}
+.frr{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 6px;align-items:baseline}.frr.me{background:var(--chip);cursor:default;border-radius:8px}
+@media (max-width:480px) and (min-width:345px){#frSeg button{padding-left:9px;padding-right:9px;font-size:13px;white-space:nowrap}}
+.ldr{border:0;padding:0}.ldr>summary::after{content:none}.ldr .frn .muted{white-space:nowrap}.rivd{padding:0 6px 6px}#dayList .frr{grid-template-columns:minmax(0,1fr) auto}
+.rivl{display:grid;grid-template-columns:96px 74px minmax(0,1fr);gap:2px 8px;padding:3px 0;font-variant-numeric:tabular-nums}.rivl .muted{font-size:13px}.rivd table{margin:0}
+.frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.q{font:inherit;font-size:13px;line-height:1;font-weight:600;color:var(--acc);background:none;border:1px solid var(--acc);border-radius:50%;width:24px;height:24px;padding:0;cursor:pointer;vertical-align:middle;position:relative}.q::after{content:"";position:absolute;inset:-9px}.qbox{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font-size:14px}.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:34px}.dutag{font-size:11px}.qbox table{margin:6px 0 8px}.qbox td{vertical-align:top}.qbox td:first-child,.qbox th:first-child{padding-left:0}.qbox td.n,.qbox th.n{overflow-wrap:anywhere}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
+.fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
+/* 1.6.3 */
+.fbtn{display:none}
+@media (max-width:700px){.fhead{position:relative;padding-right:44px;min-height:32px;cursor:pointer}.fhead>h2{margin-bottom:0}.card:not(.fold)>.fhead{margin-bottom:10px}
+ .fbtn{display:flex;align-items:center;justify-content:center;position:absolute;right:0;top:0;width:34px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+ .fbtn svg{width:16px;height:16px;transform:rotate(180deg);transition:transform .15s}.card.fold .fbtn svg{transform:none}
+ .card.fold{cursor:pointer}.card.fold>*:not(.fhead),.card.fold>.fhead>*:not(h2):not(.fbtn){display:none!important}.card.fold>.fhead{margin-bottom:0!important;display:flex;align-items:center}}
+#v-dash .dn[data-d],#v-badges .dn[data-d],#bdgModal .dn[data-d]{display:inline-block}
+#v-dash .dn[data-d]::after,#v-badges .dn[data-d]::after,#bdgModal .dn[data-d]::after{content:" · " attr(data-d)}
+.cfb{border:1px solid var(--bad);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}.cf{border-top:1px solid var(--line);padding:0}.cf>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;cursor:pointer}.cf>summary::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0}.cf[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}.cf>summary>span:first-child{flex:1;min-width:0}.cf table{width:100%;table-layout:fixed;font-size:13px}.cf th:first-child,.cf td:first-child{width:34px;padding-left:0}.cf td{overflow-wrap:anywhere;vertical-align:top}.cfo{display:flex;gap:8px;align-items:flex-start;padding:8px 0;cursor:pointer}.cfo input{margin-top:3px;flex:none}
+.wnb{display:flex;flex-direction:column;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}.wnb>.row{flex:none}#wnList{overflow:auto;min-height:0}#wnList ul{margin:6px 0 10px}#wnList summary{padding:8px 0}
+</style>
 </head>
-<body data-view="dash">
-<a href="#main" id="skip">Skip to content</a>
+<body>
 <header>
   <h1>Trackrill</h1>
-  <nav id="nav" aria-label="Main">
+  <nav id="nav">
     <button data-v="dash" class="on">Dashboard</button>
     <button data-v="add">Add day</button>
     <button data-v="hist">History</button>
@@ -27,9 +253,9 @@
     <button data-v="data">Settings</button>
   </nav>
   <span class="muted" id="hdr"></span>
-  <button class="b hidden" id="btnInstall" style="margin-left:auto;padding:5px 12px;font-size:calc(13px*var(--fs,1))">Install app</button>
+  <button class="b hidden" id="btnInstall" style="margin-left:auto;padding:5px 12px;font-size:13px">Install app</button>
 </header>
-<main id="main" tabindex="-1">
+<main>
 <div id="dnTip" class="hidden" role="tooltip"></div>
 <div id="bdgPop" role="status" aria-live="polite"></div>
 <div id="toast" class="toast hidden" role="status"><span id="toastTxt"></span><button id="toastUndo">Undo</button></div>
@@ -43,67 +269,73 @@
 <div id="iosCard" class="banner hidden" style="flex-wrap:nowrap"><span style="flex:1;min-width:0">Install Trackrill so your dives stay safe: Safari can clear a website’s data after 7 days without a visit. In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button class="o" id="iosClose" style="padding:4px 10px;flex:none" aria-label="Dismiss">✕</button></div>
 <div id="frcModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="frcTitle" style="max-width:480px"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 id="frcTitle" style="margin:0;overflow-wrap:anywhere;min-width:0"></h2><button class="o" id="frcClose" style="padding:4px 10px" aria-label="Close">✕</button></div><div id="frcMsg" class="msg" role="status" style="margin:0 0 6px"></div><div class="frow hidden" id="frcEdit" style="margin:0 0 10px"><label>Your name for them<input id="frcName" maxlength="24" autocomplete="off"></label><button class="b" id="frcSave">Save name</button></div><div id="frcBody"></div>
 <h3 class="bkh">Your history</h3><div class="frow" style="margin-bottom:8px"><label>Compare<select id="frcStat"></select></label></div><div id="frcOut"><p id="frcSum" style="margin:0 0 8px"></p><div id="frcChart" class="hidden"><div class="chart" style="height:200px;margin-bottom:10px"><canvas id="cRival"></canvas></div></div><div id="frcHist"></div></div>
-<div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o" id="frcRen">Rename</button><button class="o" id="frcHide">Hide</button><button class="o danger" id="frcDel">Remove</button></div><p class="muted" style="margin:10px 0 0;font-size:calc(13px*var(--fs,1))"><b>Hide</b> keeps the card and your history, but leaves them out of rankings and day summaries. <b>Remove</b> deletes both from this device; an older backup still has them. Neither changes anything on Krillion.</p></div></div>
+<div class="row" style="margin-top:14px"><button class="b" id="frcDone">Close</button><button class="o" id="frcRen">Rename</button><button class="o" id="frcHide">Hide</button><button class="o danger" id="frcDel">Remove</button></div><p class="muted" style="margin:10px 0 0;font-size:13px"><b>Hide</b> keeps the card and your history, but leaves them out of rankings and day summaries. <b>Remove</b> deletes both from this device; an older backup still has them. Neither changes anything on Krillion.</p></div></div>
 <div id="bdgModal" class="modal hidden"><div class="card modal-box tall" role="dialog" aria-modal="true" aria-labelledby="bdgTitle" style="max-width:480px"><div id="bdgBody"></div><div class="row" style="margin-top:14px"><button class="b hidden" id="bdgShare">Share</button><button class="o" id="bdgClose">Close</button></div></div></div>
 <div id="shareModal" class="modal hidden">
   <div class="card modal-box" role="dialog" aria-modal="true" aria-label="Share card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Share card</h2><button class="o" id="shareClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
   <div class="row hidden" id="shareSideRow" style="justify-content:center;margin-bottom:8px"><div class="seg" id="shareSide"><button data-s="0" class="on" aria-pressed="true">Spoiler-free</button><button data-s="1" aria-pressed="false">With answers</button></div></div>
-  <canvas id="shareCanvas" role="img" aria-label="Preview of the image to share" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px;cursor:pointer"></canvas>
-  <p class="muted" id="shareNote" style="font-size:calc(13px*var(--fs,1));margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
-  <label class="row hidden" id="shareLinkRow" style="gap:8px;font-size:calc(13px*var(--fs,1));margin:0 0 10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="shareLink" checked style="margin-top:2px"><span>Add a link to the answers. It opens a spoiler-free card first and shows the answers only when tapped.</span></label>
+  <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px;cursor:pointer"></canvas>
+  <p class="muted" id="shareNote" style="font-size:13px;margin:8px 0">No questions or answers on the card, so it won’t spoil the day for anyone.</p>
+  <label class="row hidden" id="shareLinkRow" style="gap:8px;font-size:13px;margin:0 0 10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="shareLink" checked style="margin-top:2px"><span>Add a link to the answers. It opens a spoiler-free card first and shows the answers only when tapped.</span></label>
   <div class="row"><button class="b hidden" id="shareGo">Share</button><button class="o" id="shareDl">Download image</button><button class="o hidden" id="shareCopy">Copy answers link</button></div><div id="shareMsg" class="msg"></div></div>
 </div>
 
 <div id="seeModal" class="modal hidden">
   <div class="card modal-box" role="dialog" aria-modal="true" aria-labelledby="seeTitle"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0" id="seeTitle">A shared dive</h2><button class="o" id="seeClose" style="padding:4px 10px" aria-label="Close">✕</button></div>
-  <canvas id="seeCanvas" role="img" aria-label="The shared dive’s card" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
-  <p class="muted" id="seeNote" style="font-size:calc(13px*var(--fs,1));margin:8px 0"></p>
+  <canvas id="seeCanvas" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:12px"></canvas>
+  <p class="muted" id="seeNote" style="font-size:13px;margin:8px 0"></p>
   <div class="row" id="seeBtns"><button class="b" id="seeFlip">Show answers</button></div>
   <ol id="seeList" class="seel hidden"></ol></div>
 </div>
 
 <section id="v-dash">
-  <div id="emptyMsg" class="hidden" style="padding:28px 0"><div class="welcome card"><h2 style="font-size:calc(20px*var(--fs,1));margin:0 0 8px">Welcome to Trackrill</h2><p style="margin:0">Trackrill turns your daily Krillion results into stats and fun facts. Adding a day takes about 20 seconds:</p><ul><li>finish your dive on krillion.io and copy the results page</li><li>paste it in <b>Add day</b> and <span class="tw">tap</span> <b>Save</b></li></ul><p class="muted" style="margin:0 0 14px">Each day you add builds up your stats; no archive needed. Everything stays on this device.</p><div class="row"><button class="b" id="tourStart">Show me how</button><button class="o" id="demoOpen">See an example dashboard</button></div><p style="margin:14px 0 0">Already use Trackrill on another phone or computer? <button class="lnk" id="moveHelpWelcome">Move your dives here</button></p></div></div>
+  <div id="emptyMsg" class="hidden" style="padding:28px 0"><div class="welcome card"><h2 style="font-size:20px;margin:0 0 8px">Welcome to Trackrill</h2><p style="margin:0">Trackrill turns your daily Krillion results into stats and fun facts. Adding a day takes about 20 seconds:</p><ul><li>finish your dive on krillion.io and copy the results page</li><li>paste it in <b>Add day</b> and <span class="tw">tap</span> <b>Save</b></li></ul><p class="muted" style="margin:0 0 14px">Each day you add builds up your stats; no archive needed. Everything stays on this device.</p><div class="row"><button class="b" id="tourStart">Show me how</button><button class="o" id="demoOpen">See an example dashboard</button></div><p style="margin:14px 0 0">Already use Trackrill on another phone or computer? <button class="lnk" id="moveHelpWelcome">Move your dives here</button></p></div></div>
   <div id="dashBody">
   <div id="reminder"></div>
   <div id="bkReminder"></div>
   <div class="grid kpis" id="kpis"></div>
   <p class="muted nextu hidden" id="nextUnlock"></p>
-  <div id="cards">
-    <div class="card" id="gLatest"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Latest dive</h2><div class="row" style="gap:6px"><button class="o" id="latestShare" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">Share</button><button class="o" id="latestOpen" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">Full day view →</button></div></div><div class="gbody" id="latest"></div><div class="glock"></div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card" id="gLatest"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Latest dive</h2><div class="row" style="gap:6px"><button class="o" id="latestShare" style="padding:4px 10px;font-size:13px">Share</button><button class="o" id="latestOpen" style="padding:4px 10px;font-size:13px">Full day view →</button></div></div><div class="gbody" id="latest"></div><div class="glock"></div></div>
     <div class="card" id="gDist"><h2>Your catch: how often each answer tier came up</h2><div class="gbody"><div class="chart" style="height:260px"><canvas id="cDist"></canvas></div></div><div class="glock"></div></div>
-  <div class="card" id="gTrend"><div class="hsel" style="flex-wrap:nowrap;align-items:flex-start"><h2>Daily score<span id="trendSub"></span></h2><button class="o hidden" id="trOpt" aria-expanded="false" aria-controls="trendTools" style="padding:4px 10px;font-size:calc(13px*var(--fs,1));flex:none">Options</button></div><div class="row hidden" id="trendTools"><div class="row" id="trLines"></div><div class="seg" id="trZoom"></div></div><p class="muted hidden" id="trInfo" style="margin:0 0 8px"></p><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas><div id="trOut" class="hidden"></div></div></div><div class="glock"></div></div>
+  </div>
+  <div class="card" id="gTrend" style="margin-top:16px"><div class="hsel" style="flex-wrap:nowrap;align-items:flex-start"><h2>Daily score<span id="trendSub"></span></h2><button class="o hidden" id="trOpt" aria-expanded="false" aria-controls="trendTools" style="padding:4px 10px;font-size:13px;flex:none">Options</button></div><div class="row hidden" id="trendTools"><div class="row" id="trLines"></div><div class="seg" id="trZoom"></div></div><p class="muted hidden" id="trInfo" style="margin:0 0 8px"></p><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas><div id="trOut" class="hidden"></div></div></div><div class="glock"></div></div>
+  <div class="grid two" style="margin-top:16px">
     <div class="card" id="gRecap"><div class="hsel"><h2>Recap</h2><div class="seg" id="rcSeg"><button data-r="w">Last week</button><button data-r="m">Month</button></div></div>
       <div id="rcBody"><div id="rcWeek"><p class="muted" id="recapTitle" style="margin:0 0 6px"></p><div id="recap"></div></div>
-      <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">Share</button></div></div><div id="mrBody"></div></div></div></div>
+      <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:13px">Share</button></div></div><div id="mrBody"></div></div></div></div>
     <div class="card" id="gRec"><h2>Personal records</h2><div class="gbody" id="records"></div><div class="glock"></div></div>
-  <div class="card" id="gBadge"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:calc(13px*var(--fs,1));font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">All badges →</button></div><div id="badges"></div></div>
-    <div class="card" id="gGoals"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your goals</h2><button class="o" id="goalAdd" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">+ Add a goal</button></div><div id="goalForm" class="hidden"></div><div id="goals"></div></div>
-    <div class="card" id="gDepth"><h2>Depth journey</h2><div id="depth"></div></div>
-    <div class="card" id="gRadar"><h2>Skill web: average points per answer, by category</h2><p class="muted" style="margin:-4px 0 6px;font-size:calc(13px*var(--fs,1))">Rings mark the tiers. <span class="tw">Tap</span> a category to open its page.</p><div class="gbody"><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
-    <div class="card" id="gCat"><h2>Categories</h2><div class="gbody tscroll" id="catTable"></div><div class="glock"></div></div>
-  <div class="card" id="gSw"><h2>Question types: where you score and where you struggle</h2><div class="gbody" id="sw"></div><div class="glock"></div></div>
-  <div class="card" id="gFun"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Fun stats</h2><button class="o" id="btnRotate" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">Show different stats</button></div><div id="curio"></div></div>
-  <div class="card" id="gAway"><h2>Questions that got away (0 points)</h2><div class="gbody" id="away"></div><div class="glock"></div></div>
-    <div class="card" id="gMonth"><h2 id="monthTitle">Month vs month</h2><div class="row hidden" id="monthPick" style="gap:6px;margin-bottom:8px;font-size:calc(14px*var(--fs,1))"><select id="mvB" aria-label="First month"></select> vs <select id="mvA" aria-label="Second month"></select></div><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
-    <div class="card" id="gWeek"><h2>Average by weekday</h2><div class="gbody"><div class="chart" style="height:240px"><canvas id="cWeek"></canvas></div></div><div class="glock"></div></div>
-  <div class="card" id="gSub"><h2>Sub-topics</h2><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></div>
   </div>
-  <p class="muted hidden" id="cardsNone" style="text-align:center;margin:24px 0 0">All cards are hidden. <button class="lnk" id="cardsOpen2">Choose cards</button></p>
-  <div class="arr"><button class="o" id="cardsOpen" style="padding:5px 12px;font-size:calc(13px*var(--fs,1))">Choose and arrange cards</button></div>
+  <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card" id="gGoals"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your goals</h2><button class="o" id="goalAdd" style="padding:4px 10px;font-size:13px">+ Add a goal</button></div><div id="goalForm" class="hidden"></div><div id="goals"></div></div>
+    <div class="card" id="gDepth"><h2>Depth journey</h2><div id="depth"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card" id="gRadar"><h2>Skill web: average points per answer, by category</h2><p class="muted" style="margin:-4px 0 6px;font-size:13px">Rings mark the tiers. <span class="tw">Tap</span> a category to open its page.</p><div class="gbody"><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
+    <div class="card" id="gCat"><h2>Categories</h2><div class="gbody tscroll" id="catTable"></div><div class="glock"></div></div>
+  </div>
+  <div class="card" id="gSw" style="margin-top:16px"><h2>Question types: where you score and where you struggle</h2><div class="gbody" id="sw"></div><div class="glock"></div></div>
+  <div class="card" id="gFun" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Fun stats</h2><button class="o" id="btnRotate" style="padding:4px 10px;font-size:13px">Show different stats</button></div><div id="curio"></div></div>
+  <div class="card" id="gAway" style="margin-top:16px"><h2>Questions that got away (0 points)</h2><div class="gbody" id="away"></div><div class="glock"></div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card" id="gMonth"><h2 id="monthTitle">Month vs month</h2><div class="row hidden" id="monthPick" style="gap:6px;margin-bottom:8px;font-size:14px"><select id="mvB" aria-label="First month"></select> vs <select id="mvA" aria-label="Second month"></select></div><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
+    <div class="card" id="gWeek"><h2>Average by weekday</h2><div class="gbody"><div class="chart" style="height:240px"><canvas id="cWeek"></canvas></div></div><div class="glock"></div></div>
+  </div>
+  <div class="card" id="gSub" style="margin-top:16px"><h2>Sub-topics</h2><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></div>
   </div>
 </section>
 
 <section id="v-badges" class="hidden">
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="o" id="bdgBack" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">← Dashboard</button><span class="muted" id="bdgCount2" style="font-size:calc(13px*var(--fs,1))"></span></div>
-  <h2 style="font-size:calc(18px*var(--fs,1));margin:6px 0 4px">Badges</h2><div id="bdgPage"></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="o" id="bdgBack" style="padding:4px 10px;font-size:13px">← Dashboard</button><span class="muted" id="bdgCount2" style="font-size:13px"></span></div>
+  <h2 style="font-size:18px;margin:6px 0 4px">Badges</h2><div id="bdgPage"></div></div>
 </section>
 
 <section id="v-add" class="hidden">
   <div class="card">
     <h2>Paste results</h2>
     <div class="muted" id="addHelp" style="margin-top:0"></div>
-    <textarea id="paste" aria-label="Krillion results page" placeholder="Paste the Krillion results page here..."></textarea>
+    <textarea id="paste" placeholder="Paste the Krillion results page here..."></textarea>
     <div class="row" style="margin-top:10px"><button class="b hidden" id="btnClip">Paste from clipboard</button><button class="o" id="btnParse">Read pasted text</button><button class="o" id="btnClear">Clear</button></div>
     <div id="parseMsg" class="msg"></div><div id="newBadges" class="hidden" role="status"></div><div id="savedNext" class="row hidden" style="margin-top:10px"><button class="b" id="goDash">Back to dashboard</button><button class="o" id="goSavedDay">Open the saved day</button></div>
     <div id="pasteHelp"></div>
@@ -140,7 +372,7 @@
       <div class="xf"><label class="wide">Search<input id="xSearch" placeholder="Question or answer" autocomplete="off"></label>
         <label>Category<select id="xCat"><option value="">All</option></select></label><label>Tier<select id="xTier"><option value="">All</option></select></label>
         <label>Question format<select id="xFmt"><option value="">All</option></select></label><label>Order<select id="xSort"><option value="new">Newest first</option><option value="hi">Most points first</option><option value="lo">Fewest points first</option></select></label></div>
-      <div class="row" style="margin-bottom:8px"><label class="row" style="gap:6px"><input type="checkbox" id="xPl"> Polish answers</label><button class="o hidden" id="xReset" style="padding:4px 10px;font-size:calc(13px*var(--fs,1))">Clear filters</button></div>
+      <div class="row" style="margin-bottom:8px"><label class="row" style="gap:6px"><input type="checkbox" id="xPl"> Polish answers</label><button class="o hidden" id="xReset" style="padding:4px 10px;font-size:13px">Clear filters</button></div>
       <p class="muted" id="xCount" style="margin:0 0 6px"></p><div id="xList"></div>
     </div>
     <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
@@ -175,11 +407,24 @@
 
 <section id="v-friends" class="hidden">
   <div class="card">
-    <div class="seg" id="frSeg"><button data-f="rank">Rankings</button><button data-f="sum">Day summary</button></div>
+    <div class="seg" id="frSeg"><button data-f="sum">Day summary</button><button data-f="rank">Rankings</button><button data-f="days">History</button><button data-f="cards">Cards</button></div>
     <div id="frBody"><div id="fr-rank">
-      <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:calc(13px*var(--fs,1))"></p></div>
-      <p id="frEmpty" style="margin:0">Compare your overall stats with friends who use Trackrill. Send them your friend card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
-      <div id="rivSec" class="hidden"><h3 class="bkh">Rivals of the day</h3><p class="muted" style="margin:0 0 4px">Days won against each rival you were matched with, you first.</p><div class="muted" id="rivQ" style="margin:0 0 6px"></div><div id="rivList"></div></div>
+      <div id="ldEmpty"><p style="margin:0 0 10px">See who leads, and your record against each player. Paste the friends leaderboard from krillion.io, and Trackrill keeps every player’s score for that day. Your friends don’t need Trackrill.</p><button class="b" id="ldGo">Paste a leaderboard</button></div>
+      <div id="ldBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="ldStat"></select></label></div><p class="muted" id="ldHint" style="margin:0 0 8px;font-size:13px"></p><div id="rivList"></div><div class="muted" id="rivQ" style="margin:10px 0 0;font-size:13px"></div></div>
+    </div>
+    <div id="fr-days" class="hidden">
+      <p id="dayNone" style="margin:0">Every leaderboard you paste in Day summary is listed here by day, with each player’s score.</p>
+      <div id="dayList"></div>
+      <details class="more" id="oneBox" style="margin-top:14px"><summary class="lnk">Add one friend’s result</summary>
+        <p class="muted" style="margin:4px 0 8px">For comparing an older dive with one friend. Paste the results text they sent you, or type their score.</p>
+        <div class="frow"><label>Friend’s name<input id="oneName" maxlength="40" autocomplete="off" list="oneNames"></label><datalist id="oneNames"></datalist><label style="flex:0 1 150px">Day<input type="date" id="oneDay"></label><label style="flex:0 1 90px">Score<input id="oneScore" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+        <textarea id="oneText" aria-label="Friend’s results text (optional)" placeholder="Their results text (optional)" style="min-height:70px;margin-top:8px"></textarea>
+        <button class="o" id="oneAdd" style="margin-top:8px">Add result</button><div id="oneInfo" class="msg" role="status"></div><div id="oneOut"></div></details>
+    </div>
+    <div id="fr-cards" class="hidden">
+      <p class="muted" style="margin:0 0 12px">Optional, for friends who use Trackrill too. A card covers all their dives, not only the days on your pasted leaderboards, so its numbers differ from Rankings.</p>
+      <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
+      <p id="frEmpty" style="margin:0">Send friends your card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
       <h3 class="bkh">Your friend card</h3>
       <p class="muted" id="fcNone" style="margin:0">Add your first dive, and you can make a card.</p>
       <div id="fcForm"><p class="muted" style="margin:0 0 8px">It carries your name and overall numbers: dives, average, best dive, total depth and category averages. No days, questions or answers.</p>
@@ -191,7 +436,7 @@
       <div id="frMsg" class="msg" role="status"></div>
     </div>
     <div id="fr-sum" class="hidden">
-      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. The pasted text and answers aren’t saved, only your result against your rival of the day.</p>
+      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Every player’s score is saved for Rankings and History. The questions and answers aren’t. Pasting a day again adds anyone who played later.</p>
       <textarea id="fsPaste" aria-label="Friends leaderboard text" placeholder="Paste the whole leaderboard page here"></textarea>
       <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
       <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>
@@ -224,13 +469,13 @@
       <div id="calGrid"></div>
     </div>
     <div id="histListWrap">
-    <input id="search" aria-label="Search questions, answers or notes" placeholder="Search questions, answers or notes" style="width:320px;margin-bottom:8px">
+    <input id="search" placeholder="Search questions, answers or notes" style="width:320px;margin-bottom:8px">
     <div class="row" style="margin-bottom:10px">
       <select id="fTier" aria-label="Filter by tier"><option value="">All tiers</option></select>
       <select id="fCat" aria-label="Filter by category"><option value="">All categories</option></select>
       <label class="row" style="gap:6px"><input type="checkbox" id="fPl"> Polish answers</label>
       <label class="row" style="gap:6px"><input type="checkbox" id="fChk"> Needs category check</label>
-      <button class="o" id="fReset" style="padding:5px 10px;font-size:calc(13px*var(--fs,1))">Clear filters</button>
+      <button class="o" id="fReset" style="padding:5px 10px;font-size:13px">Clear filters</button>
       <span class="muted" id="fCount"></span>
     </div>
     <div id="histList"></div>
@@ -248,7 +493,7 @@
       <button class="b" id="btnExport">Download backup file</button>
     </div>
     <p class="muted hidden" id="shareBkHint" style="margin:8px 0 0"><b>Send backup</b> lets you pick WhatsApp, Quick Share, Gmail or a chat with yourself.</p>
-    <label class="fsr"><input type="checkbox" id="bkFr"> <span>Include friends: their cards, your names for them, your history, daily rivals, hidden players and your own card name</span></label>
+    <label class="fsr"><input type="checkbox" id="bkFr"> <span>Include friends: pasted leaderboards, daily rivals, friend cards with your history, your names for friends, hidden players and your own card name</span></label>
     <p class="muted" id="backupInfo" style="margin:8px 0 0"></p>
     <h3 class="bkh">Restore</h3>
     <p class="muted" style="margin:0 0 8px">Adds the dives from a backup to what’s here. If a day is in both, the backup’s version is used, and you’re asked first if that would lose or change answers or notes. Friends in the backup are joined with the ones here.</p>
@@ -256,7 +501,7 @@
       <label class="b" id="lblImport" style="cursor:pointer">Import backup<input type="file" id="fileImport" class="hidden" accept=".json,.txt,application/json,text/plain,application/octet-stream"></label>
     </div>
     <details class="bkpaste"><summary>Paste copied backup</summary>
-      <textarea id="restoreText" aria-label="Copied backup" style="min-height:90px;margin-top:8px" placeholder="Paste a copied backup here"></textarea>
+      <textarea id="restoreText" style="min-height:90px;margin-top:8px" placeholder="Paste a copied backup here"></textarea>
       <button class="o" id="btnPasteRestore" style="margin-top:8px">Restore</button></details>
     <div id="dataMsg" class="msg"></div>
     <h3 class="bkh">Your answers</h3>
@@ -272,12 +517,6 @@
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
     <h2>Theme</h2>
     <div class="row"><div class="seg" id="themeSeg"><button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div><span class="muted">Auto follows your device’s setting.</span></div>
-    <h2 style="margin-top:16px">Text size</h2>
-    <div class="row"><div class="seg" id="textSeg"><button data-s="s">Small</button><button data-s="n">Normal</button><button data-s="l">Large</button></div><span class="muted">On top of your device’s own text size.</span></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-    <div id="cardSec"><h2>Dashboard cards</h2><p class="muted" style="margin:0">Untick a card to hide it, or move it with the arrows. This is kept on this device.</p><ul id="cardList"></ul><button class="o" id="cardReset">Back to default</button><span class="sr" id="cardSay" role="status"></span></div>
-    <div id="keysSec"><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h2>Keyboard shortcuts</h2><label class="row" style="gap:8px"><input type="checkbox" id="keysOn"> Use single-key shortcuts</label>
-      <table class="kbd" style="margin-top:8px"><tr><td><kbd>A</kbd></td><td>Add a day</td></tr><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next day, in the day view</td></tr><tr><td><kbd>/</kbd></td><td>Search History</td></tr><tr><td><kbd>D</kbd> <kbd>H</kbd> <kbd>E</kbd> <kbd>F</kbd> <kbd>S</kbd></td><td>Dashboard, History, Explore, Friends, Settings</td></tr><tr><td><kbd>?</kbd></td><td>This list</td></tr><tr><td><kbd>Esc</kbd></td><td>Close a pop-up</td></tr></table></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
     <h2>Version <span id="verNo"></span></h2>
     <p class="muted" style="margin:0 0 4px"><span class="tw">Tap</span> a version to see what changed.</p><div class="cl" id="changelog"></div>
