@@ -169,7 +169,7 @@ table.pv td{overflow-wrap:anywhere}.catc{display:flex;flex-wrap:wrap;gap:4px;ali
 .tour h3{margin:2px 0 6px;font-size:17px}
 .tour p,.tour ol{margin:0 0 10px}
 .nextu{margin:10px 0 0;font-size:14px}
-.diag{margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.diag.warnbox{border-color:var(--bad);border-left-width:4px}.diag.warnbox ul{list-style:disc;padding-left:18px}.diag{margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .diag ul{margin:6px 0;padding-left:0;list-style:none}.diag li{margin:3px 0}
 .diag pre{margin:6px 0 0;padding:8px 10px;background:var(--chip);border-radius:8px;font-size:12px;white-space:pre-wrap;max-height:180px;overflow:auto}
 .welcome{max-width:560px;margin:0 auto;text-align:left}
@@ -335,7 +335,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
   <div class="card">
     <h2>Paste results</h2>
     <div class="muted" id="addHelp" style="margin-top:0"></div>
-    <textarea id="paste" placeholder="Paste the Krillion results page here..."></textarea>
+    <textarea id="paste" placeholder="Paste your results page or the friends leaderboard here"></textarea>
     <div class="row" style="margin-top:10px"><button class="b hidden" id="btnClip">Paste from clipboard</button><button class="o" id="btnParse">Read pasted text</button><button class="o" id="btnClear">Clear</button></div>
     <div id="parseMsg" class="msg"></div><div id="newBadges" class="hidden" role="status"></div><div id="savedNext" class="row hidden" style="margin-top:10px"><button class="b" id="goDash">Back to dashboard</button><button class="o" id="goSavedDay">Open the saved day</button></div>
     <div id="pasteHelp"></div>
@@ -436,7 +436,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <div id="frMsg" class="msg" role="status"></div>
     </div>
     <div id="fr-sum" class="hidden">
-      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Every player’s score is saved for Rankings and History. The questions and answers aren’t. Pasting a day again adds anyone who played later.</p>
+      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Every player’s score is saved for Rankings and History. The questions and answers aren’t. Pasting a day again adds anyone who played later. You can paste it in Add day too.</p>
       <textarea id="fsPaste" aria-label="Friends leaderboard text" placeholder="Paste the whole leaderboard page here"></textarea>
       <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
       <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>

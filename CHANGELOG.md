@@ -13,7 +13,15 @@ Friends works from the leaderboards you paste. Nobody else needs Trackrill.
 
 ### Changed
 
-- **Pasting a day again** adds anyone who played later. Nobody is listed twice, the rival you picked stays, and players who haven't played are never saved. If a saved score differs, Trackrill asks before replacing it.
+#### Pasting
+
+- **One paste box.** Add day reads your results page, the friends leaderboard, or both pasted together, and one Save stores everything. The box in Friends reads both too.
+- **The leaderboard alone is enough.** It has your answers, so your own dive is saved from it. Only "better than" and how many players picked each answer need your results page, and pasting that later fills them in.
+- **Pasting a day again** adds anyone who played later. A newer copy with everyone on it replaces the day, the rival you picked stays, and players who haven't played are never saved.
+- **Cut-off copies are pointed out.** If players, answers or part of a score are missing, a note says what's missing and how to fix it. Scores already saved are kept.
+
+#### Friends and backups
+
 - **Friend cards** are optional and have their own part. Their numbers cover all of a friend's dives, so they're kept apart from Rankings.
 - **Backups** include the leaderboards you pasted. Copies from two devices are joined day by day.
 - **Version notes** are sorted into new, changed and fixed, in the app and in this file.
