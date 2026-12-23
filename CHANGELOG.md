@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.8.4 (23 December 2026)
+
+Friends: the day's summary right after a paste, and Trackrill always knows which player you are.
+
+### New
+
+#### Friends
+
+- **Your Krillion name:** Trackrill asks for it once, so it always knows which player is you. You can change it at the bottom of Friends.
+
+### Changed
+
+#### My stats
+
+- **Personal records:** gold, silver and bronze dots show the places, and ties say so. Before, a blue background marked every first place, so ties made it look random.
+
+#### Day summary
+
+- **The summary** shows right after you paste: places, answers with points, and remarks.
+- **Copy as text** is an option below it, and you can still edit the text first.
+- **The paste box** closes once the day is saved, with links to Rankings, the rival and History. **Paste another leaderboard** opens it again.
+
+### Fixed
+
+#### Friends
+
+- **You can't end up under Hidden players** anymore. If you were there, you're back once Trackrill knows your name.
+- **Unticking yourself** under Players only leaves you out of that one summary.
+- **You're no longer picked** as your own rival.
+
 ## 1.8.3 (23 December 2026)
 
 A new menu, and questions in Explore that are easier to read.
