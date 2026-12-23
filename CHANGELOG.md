@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.8.0 (22 December 2026)
+
+Friends: compare with others and summarise the day.
+
+- **Friends tab** with Rankings and Day summary.
+- **Friend cards.** Send friends a link that carries your name and overall numbers: dives, average, best dive, deep-cut and miss rate, "better than", total depth and category averages. It has no days, questions or answers. The numbers sit after the "#" in the link, the part browsers never send to a website.
+- **Rankings.** Friends whose cards you've added are ranked with you on every one of those numbers. Averages and rates need 10 dives, so a new player can't top them after one good day. Tap a friend to compare side by side. A card changes only when its owner sends a new link.
+- **Rivalry history.** Every card a friend sends is kept, next to your own numbers from the day you added it. Pick any number to see who was ahead each time, and how often the lead changed.
+- **Your own names for friends.** They stay when a friend sends a newer card.
+- **Hide a player** from rankings and day summaries, also in later pastes, without removing them on Krillion. Hidden players can be shown again. In a summary, the others keep their real places and the hidden player isn't named.
+- **Friends in backups:** cards, your names for them, your history, daily rivals, hidden players and your own card name. A switch in Settings leaves them out. Importing joins friends without duplicates, and older backups still work.
+- **Day summary.** Paste the friends leaderboard from krillion.io and get a text summary for your group: questions, results with points, and remarks. Pick the remarks, add your own and edit the text before copying. The text and the answers aren't saved.
+- **Rival of the day.** From the pasted leaderboard, Trackrill picks one player to compare you with: the closest score, or the liveliest match (the one you traded the most rounds with). You can pick someone else. It shows the rounds side by side, rounds won, biggest swing, lead changes, and style points. Scores, rounds won and style points are saved, so a record against each rival builds up.
+- **Style points**, Trackrill's own second score for the rival of the day: 1 for each round won and 1 for each scoring answer nobody else on the leaderboard gave. Bonuses: 1 extra for winning a hard round (the leaderboard averages under 40 points), 1 for winning right after a lost round, and 1 for a dive with no misses. A "?" next to them explains the rules and shows where each point came from.
+- A friends leaderboard shared to Trackrill, or pasted into Add day by mistake, goes to Day summary.
+- **Stricter checks** on pasted text, links and backup files.
+- **What's new stays on top.** Nothing shows above the window until you close it, and windows now fade out when they close.
+- **Badge pop-ups lead to the badge.** Clicking one opens the badges page at that badge and highlights it for a few seconds. "+N more" highlights all the new ones.
+
 ## 1.7.1 (22 December 2026)
 
 - **Badges show the answers behind them.** Open a badge to see which answers earned it, with their questions and points. The latest dive comes first; **Earlier** and **Later** step through the others.
