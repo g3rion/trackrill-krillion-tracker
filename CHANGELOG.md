@@ -17,6 +17,7 @@ Friends: compare with others and summarise the day.
 - A friends leaderboard shared to Trackrill, or pasted into Add day by mistake, goes to Day summary.
 - **Stricter checks** on pasted text, links and backup files.
 - **What's new stays on top.** Nothing shows above the window until you close it, and windows now fade out when they close.
+- **Badge pop-ups lead to the badge.** Clicking one opens the badges page at that badge and highlights it for a few seconds. "+N more" highlights all the new ones.
 
 ## 1.7.1 (22 December 2026)
 

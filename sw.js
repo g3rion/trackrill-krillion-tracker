@@ -1,6 +1,6 @@
 // Trackrill service worker: keeps the app files cached so it opens offline.
 // The cache name changes with every build, so old files never stick around.
-const CACHE='trackrill-4974030eceb4';
+const CACHE='trackrill-c295d9f53366';
 const FILES=["./", "index.html", "app.js", "chart.umd.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "shortcut-add-96.png", "shortcut-add-192.png", "shortcut-cal-96.png", "shortcut-cal-192.png"];
 // fresh copies, so a new version never mixes with files the browser still remembers from the old one
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});

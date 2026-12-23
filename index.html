@@ -34,6 +34,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 #wnModal{z-index:80}
 /* motion: short fades, off when the system asks for reduced motion */
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hitIn{0%,100%{background:transparent;box-shadow:0 0 0 3px transparent,0 0 0 5px transparent}5%,14%,90%{background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 5px #1f9fc9}9%{background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 9px #45c8f0}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
 @keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.96)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -69,6 +70,7 @@ nav button,button.o,button.b,label.b,.seg button,.lnk,.brow .bri b,summary,.cal 
  .banner,.msg:not(:empty){animation:fadeUp .22s ease-out}
  .modal{animation:fadeIn .18s ease-out}.modal .modal-box{animation:popIn .22s ease-out}
  .modal.closing{animation:fadeOut .24s ease-in forwards;pointer-events:none}.modal.closing .modal-box{animation:popOut .22s ease-in forwards}
+ .hit{animation:hitIn 5.6s ease-out .3s both}
  .fading{animation:fadeOut .15s ease-in forwards}
  .viewin{animation:fadeIn .16s ease-out}
  .slidel{animation:slideL .32s cubic-bezier(.25,.8,.3,1)}.slider{animation:slideR .32s cubic-bezier(.25,.8,.3,1)}
@@ -190,6 +192,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .rc small{display:block;font-size:11px;color:var(--sub)}.rc b{font-size:16px}.rc .rd{font-size:12px;color:var(--acc)}span.rc .rd{color:var(--sub)}
 .brow{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left;cursor:pointer;min-width:0}@media (hover:hover){.brow:hover .bri b{color:var(--acc)}}
 .bri{display:flex;flex-direction:column;flex:1;min-width:0}.bri b{font-size:14px}.bsq.md{width:40px;height:40px;border-radius:8px;border-width:1px}
+.brow.hit,.stile.hit{--hb:color-mix(in srgb,#45c8f0 18%,var(--card));position:relative;z-index:1;border-radius:8px;background:var(--hb);box-shadow:0 0 0 3px var(--hb),0 0 0 5px #1f9fc9}
 .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));column-gap:24px}.blist .brow{border-top:1px solid var(--line)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px 4px}.stile{font:inherit;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}.stile .bsq.md{width:44px;height:44px}.stile:not(.got) .bsq{border-style:dashed;color:#7f93ad;font-size:18px;font-weight:700}
 .dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
