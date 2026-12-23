@@ -59,8 +59,11 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.8.3';
 const CHANGELOG=[
+['1.8.3','23 Dec 2026',[
+ ['New','Menu',['Sidebar|on wide screens, with an icon for each page; the button at the top shrinks it to icons only','Parts of a page|open under it in the sidebar, like Stat builder under Explore','Five tabs on phones,|with Settings as an icon at the top','My stats|is the new name for Dashboard','New logo,|also as the app icon','Add day|stands out as a button, first in the sidebar and in the middle on phones']],
+ ['Changed','Questions in Explore',['Questions that got away|have their own list, by category or month, with what you typed lined up','Each category|is split by tier, best answers first, or by month','Order|also sorts the categories, by your average','Filters|are folded on phones','Long questions|are cut after two lines, and open when you '+tap+' them']]]],
 ['1.8.2','23 Dec 2026',[
  ['Changed','Dashboard',['Latest dive|comes first, with your main figures in one row under it','Strengths and weaknesses:|one card for the skill web, categories, question types and sub-topics','Goals|show up once you set one','Last 14 or 30 dives|next to the ones before, in place of first half and second half','Fun stats|skip facts that say nothing']],
  ['Changed','Moved to Explore',['Month vs month|is under Compare periods','Questions that got away|are at the top of Questions','Averages by weekday|are under Compare periods, and only show when the difference is more than chance']],
@@ -687,7 +690,7 @@ let histMode='list';const HIST_STEP=60;let histMax=HIST_STEP;
 const dayRows=d=>d.rounds&&d.rounds.length?`<div class="tscroll"><table class="pv" style="margin:8px 0">${roundHead}${d.rounds.map((r,ri)=>roundRow(r,d.day,ri,'h')).join('')}</table></div>`:'';
 const noteHtml=d=>d.note?`<div class="note" style="margin:8px 0">${esc(d.note)}</div>`:'';
 const histBtns=d=>`<div class="row" style="margin:4px 0 8px"><button class="o" data-open="${d.day}">Open day view</button><button class="o danger" data-del="${d.day}">Delete day #${d.day}</button></div>`;
-function renderHist(){
+function renderHist(){subOn('hist',histMode);
   if(histMode==='cal'){const ds=sorted();if(ds.length)renderCal(ds);else{$('calTitle').textContent='';$('calPrev').disabled=$('calNext').disabled=true;$('calGrid').innerHTML='<p class="muted">No days logged yet. Add a day first.</p>'}return}
   const q=$('search').value.trim().toLowerCase(), ft=$('fTier').value, fc=$('fCat').value, fp=$('fPl').checked, fk=$('fChk').checked;
   const filt=!!(q||ft!==''||fc||fp||fk), onlyQ=!(ft!==''||fc||fp||fk);
@@ -711,7 +714,7 @@ const refilter=()=>{histMax=HIST_STEP;renderHist()};
 $('fReset').onclick=()=>{$('search').value='';$('fTier').value='';$('fCat').value='';$('fPl').checked=false;$('fChk').checked=false;refilter()};
 let searchT=null;$('search').oninput=()=>{clearTimeout(searchT);searchT=setTimeout(refilter,150)};
 $('btnRotate').onclick=()=>{funNext=true;renderDash()};
-function setHistMode(m){histMode=m;$('histCalWrap').classList.toggle('hidden',m!=='cal');$('histListWrap').classList.toggle('hidden',m==='cal');
+function setHistMode(m){histMode=m;subOn('hist',m);$('histCalWrap').classList.toggle('hidden',m!=='cal');$('histListWrap').classList.toggle('hidden',m==='cal');
   $('histSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.hm===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});renderHist()}
 $('histSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.hm!==histMode){const m=b.dataset.hm;if(m==='cal')calYM=null;histMode=m;segOn(b);morph($('histBody'),()=>setHistMode(histMode))}};
 $('calPrev').onclick=()=>{calYM--;renderCal(sorted())};$('calNext').onclick=()=>{calYM++;renderCal(sorted())};
@@ -725,7 +728,7 @@ $('histList').onclick=e=>{
 /* ---------- edit, delete, undo ---------- */
 let undoSnap=null,toastT=null;
 // every change to saved days goes through here, so it can be undone from the toast
-function commit(msg,fn,after){if(DEMO){showToast('This is the example dashboard, so nothing can be changed here.',null);return}syncStore();const was=dayTexts();fn();save();renderAll();showToast(msg,dayDiff(was,dayTexts()),after)}
+function commit(msg,fn,after){if(DEMO){showToast('These are example stats, so nothing can be changed here.',null);return}syncStore();const was=dayTexts();fn();save();renderAll();showToast(msg,dayDiff(was,dayTexts()),after)}
 // what a change did, day by day, so Undo puts back only those days and keeps anything saved since in another window
 const dayTexts=()=>new Map(store.days.map(d=>[d.day,JSON.stringify(d)]));
 const dayDiff=(was,now)=>[...new Set([...was.keys(),...now.keys()])].filter(n=>was.get(n)!==now.get(n)).map(n=>[n,was.get(n)||null]);
@@ -982,7 +985,7 @@ function openGoalForm(){const days=sorted(),f=$('goalForm');f.classList.remove('
   $('gCancel').onclick=()=>{f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
   $('gOk').onclick=()=>{const t=$('gType').value,h=goalHint(t,days),v=Number($('gVal').value);
     if(!Number.isFinite(v)||v<h.min||v>h.max||(h.step>1&&v%h.step)){alertMsg('gMsg',`Pick a whole number from ${h.min} to ${h.max}${h.step>1?` in steps of ${h.step}`:''}.`,true);return}
-    if(DEMO){alertMsg('gMsg','This is the example dashboard, so nothing can be changed here.',true);return}
+    if(DEMO){alertMsg('gMsg','These are example stats, so nothing can be changed here.',true);return}
     const G=goalsGet();G.push({t,v,s:todayNum()??days.at(-1)?.day??BASE_DAY});goalsSet(G);f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
   setTimeout(()=>$('gType').focus(),30)}
 $('goalAdd').onclick=openGoalForm;
@@ -1315,7 +1318,7 @@ const FMTS=[['ex','With an example (“like X”)',q=>/\(like |like the |like an
 const NOFMT='No special format';
 const fmtsOf=q=>{const o=FMTS.filter(f=>f[2](q)).map(f=>f[1]);return o.length?o:[NOFMT]};
 const answerHtml=r=>isBlank(r)?'<span class="muted">nothing typed</span>':r.un?`<span class="muted">typed “${esc(r.a)}”, not accepted</span>`:`<b>${esc(r.a)}</b>${r.pl?' <span class="pill">PL</span>':''}`;
-const qRow=(r,cat)=>`<div class="qr"><div class="qq">${esc(r.q)}${cat?` <span class="muted">· ${esc(r.cat)}</span>`:''}</div><div class="qa">${answerHtml(r)}</div><div class="qp" style="color:${TC[r.p]}">${r.p} <span class="muted">${TIER[r.p]}</span></div>${dLink(r.day,"qd")}</div>`;
+const qRow=(r,cat)=>`<div class="qr"><div class="qq">${esc(r.q)}${cat?` <span class="muted">· ${esc(r.cat)}</span>`:''}</div><div class="qa">${answerHtml(r)}</div><div class="qp" style="color:${TC[r.p]}">${cat===''?'':`${r.p} <span class="muted">${TIER[r.p]}</span>`}</div>${dLink(r.day,"qd")}</div>`;
 
 /* numbers for a set of dives, and a table that puts two sets side by side */
 function setStats(list){const tt=list.map(d=>d.total),R=allRounds(list.filter(isFull)),pcts=list.filter(d=>d.pct!=null).map(d=>d.pct),share=f=>R.length?R.filter(f).length/R.length*100:null;
@@ -1462,12 +1465,12 @@ if(!TOUCH)$('cTrend').addEventListener('dblclick',()=>{if(trZoom)trGo(null)});
     if(j-i<2)return;trGo([trDays[i].day,trDays[j].day])})}
 
 /* ---------- Explore tab ---------- */
-let exTab='q',exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:'new'},exOpen=new Set(),exMax={};
-const EX=[['q','Questions'],['range','Compare periods'],['build','Stat builder'],['reused','Reused answers']],EX_STEP=60;
+let exTab='q',exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:'hi'},exOpen=new Set(),exMax={},exView='all',exFilt=false,awKind='',awSort='cat',awShut=null;
+const EX=[['q','Questions'],['range','Compare periods'],['build','Stat builder'],['reused','Reused answers']],EX_STEP=60,EX_FIRST=5;
 $('exSeg').innerHTML=EX.map(([k,t])=>`<button data-x="${k}">${t}</button>`).join('');
 $('exSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.x!==exTab){exTab=b.dataset.x;segOn(b);morph($('exBody'),renderExplore)}};
 function openExplore(tab){exTab=tab;showView('explore')}
-function renderExplore(){const days=sorted(),full=days.filter(isFull);
+function renderExplore(){subOn('explore',exTab);const days=sorted(),full=days.filter(isFull);
   $('exSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.x===exTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   EX.forEach(([k])=>$('ex-'+k).classList.toggle('hidden',k!==exTab||!full.length));$('exEmpty').classList.toggle('hidden',!!full.length);
   $('ex-months').classList.toggle('hidden',exTab!=='range'||!full.length);if(!full.length)return;
@@ -1478,30 +1481,45 @@ function renderExplore(){const days=sorted(),full=days.filter(isFull);
 $('xTier').innerHTML+=[100,85,60,30,10,0].map(x=>`<option value="${x}">${TIER[x]} (${x})</option>`).join('');
 $('xCat').innerHTML+=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
 $('xFmt').innerHTML+=[...FMTS.map(f=>f[1]),NOFMT].map(t=>`<option>${esc(t)}</option>`).join('');
-const exSorted=a=>exF.sort==='hi'?a.sort((x,y)=>y.p-x.p||y.day-x.day):exF.sort==='lo'?a.sort((x,y)=>x.p-y.p||y.day-x.day):a.reverse();
-let exGroups={};
-const exRows=c=>{const a=exGroups[c],m=exMax[c]||EX_STEP;return a.slice(0,m).map(r=>qRow(r)).join('')+(a.length>m?`<button class="o" data-more="${esc(c)}" style="margin-top:8px">Show ${Math.min(EX_STEP,a.length-m)} more of ${a.length-m}</button>`:'')+`<p style="margin:10px 0 4px"><button class="lnk" data-cat="${esc(c)}">${esc(c)} page</button></p>`};
-function exQuestions(days,full){const f=exF,q=f.q.trim().toLowerCase(),R=allRounds(full),active=!!(q||f.tier!==''||f.cat||f.fmt||f.pl);
+const byDay=(x,y)=>y.day-x.day,exSorted=a=>a.sort(exF.sort==='hi'?(x,y)=>y.p-x.p||byDay(x,y):exF.sort==='lo'?(x,y)=>x.p-y.p||byDay(x,y):byDay),monOf=r=>{const d=dateOf(r.day);return monYear(d.getUTCFullYear()*12+d.getUTCMonth())};
+let exGroups={},exAll=false;
+// inside a category, answers are split by tier, or by month when newest come first or only one tier is shown
+const exRows=c=>{const byTier=exF.sort!=='new'&&exF.tier==='',m=new Map();exGroups[c].forEach(r=>{const k=byTier?r.p:monOf(r);m.has(k)?m.get(k).push(r):m.set(k,[r])});
+  return [...m].map(([k,a])=>{const id=c+'|'+k,n=exMax[id]||(exAll||a.length<=EX_FIRST+1?a.length:EX_FIRST),left=a.length-n;
+    return `<div class="xs">${byTier?`<span style="color:${TC[k]}">${k} ${TIER[k]}</span>`:esc(k)}<span class="muted">${a.length}</span></div>${a.slice(0,n).map(r=>qRow(r,byTier?'':null)).join('')}${left>0?`<button class="lnk" data-more="${esc(id)}">Show ${left>EX_STEP?`${EX_STEP} more of ${left}`:`${left} more`}</button>`:''}`}).join('')+`<p style="margin:12px 0 4px"><button class="lnk" data-cat="${esc(c)}">${esc(c)} page</button></p>`};
+const exFold=(c,right,open,body)=>`<details data-c="${esc(c)}"${open?' open':''}><summary><b>${esc(c)}</b><span class="muted" style="margin-left:auto;white-space:nowrap">${right}</span></summary><div class="xb">${body}</div></details>`;
+function exQuestions(days,full){const f=exF,q=f.q.trim().toLowerCase(),R=allRounds(full),nf=[f.tier!=='',f.cat,f.fmt,f.pl].filter(Boolean).length,active=!!(q||nf),missed=R.filter(r=>r.un);
+  if(!missed.length)exView='all';const away=exView==='away';
+  $('xView').classList.toggle('hidden',!missed.length);$('xView').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===exView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('xView').lastChild.textContent=`Got away (${missed.length})`;
+  $('xAll').classList.toggle('hidden',away);$('xAway').classList.toggle('hidden',!away);if(away)return exAway(R,missed);
   $('xSearch').value!==f.q&&($('xSearch').value=f.q);$('xTier').value=f.tier;$('xCat').value=f.cat;$('xFmt').value=f.fmt;$('xPl').checked=f.pl;$('xSort').value=f.sort;$('xReset').classList.toggle('hidden',!active);
-  const hit=R.filter(r=>(!q||(r.q+' '+r.a).toLowerCase().includes(q))&&(f.tier===''||r.p===+f.tier)&&(!f.cat||r.cat===f.cat)&&(!f.fmt||fmtsOf(r.q).includes(f.fmt))&&(!f.pl||r.pl));
-  exGroups={};CATS.forEach(c=>{const a=hit.filter(r=>r.cat===c);if(a.length)exGroups[c]=exSorted(a)});
-  $('xCount').textContent=active?`${hit.length} of ${R.length} questions${hit.length?`, ${r0(mean(hit.map(r=>r.p)))} points on average`:''}`:`${R.length} questions, ${r0(mean(R.map(r=>r.p)))} points on average`;
-  renderAway(full,R,active);const auto=active&&hit.length<=40||!!f.cat;
-  $('xList').innerHTML=hit.length?Object.entries(exGroups).map(([c,a])=>{const o=auto||exOpen.has(c);return `<details data-c="${esc(c)}"${o?' open':''}><summary><b>${esc(c)}</b><span class="muted" style="margin-left:auto;white-space:nowrap">${a.length} · ${r0(mean(a.map(r=>r.p)))} avg</span></summary><div class="xb">${o?exRows(c):''}</div></details>`}).join(''):'<p class="muted">No questions match these filters.</p>'}
-// questions that scored 0, above the list while no filter is on
-function renderAway(full,R,active){const missed=R.filter(r=>r.un),none=r=>r.a==='—'||r.a==='-'||!r.a.trim();$('gAway').classList.toggle('hidden',active||!missed.length);if(active||!missed.length)return;
-  const blank=missed.filter(none).reverse(),typed=missed.filter(r=>!none(r)).reverse(),worst=CATS.map(c=>[c,missed.filter(r=>r.cat===c).length,R.filter(r=>r.cat===c).length]).filter(x=>x[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
-  $('awayN').textContent=`Questions that got away: ${missed.length}`;
-  const box=(name,L,li)=>L.length?`<details open><summary><b>${name} (${L.length})</b></summary><ul class="tight" style="margin:6px 0">${L.map(li).join('')}</ul></details>`:'';
-  $('away').innerHTML=`<p class="muted" style="margin:4px 0 6px">${pc(missed.length,R.length)} of your questions scored 0, including times the 25-second window ran out mid-answer.${full.length>=GATE.sw?` Most often in: ${worst.slice(0,4).map(([c,a,n])=>`${esc(c)} ${a}/${n}`).join(', ')}.`:''}</p>
-    ${box('Nothing typed',blank,r=>`<li>${esc(r.q)} <span class="muted">· ${sDate(r.day)} · ${esc(r.cat)}</span></li>`)}${box('Typed but not accepted',typed,r=>`<li>${esc(r.q)} <span class="muted">· typed “${esc(r.a)}” · ${sDate(r.day)}</span></li>`)}`}
-$('xList').addEventListener('toggle',e=>{const d=e.target,c=d.dataset&&d.dataset.c;if(!c||!exGroups[c])return;const b=d.querySelector('.xb');if(d.open){exOpen.add(c);if(!b.innerHTML)b.innerHTML=exRows(c)}else exOpen.delete(c)},true);
+  $('xF').classList.toggle('shut',!exFilt);$('xMore').textContent=(exFilt?'Hide filters':'Filters')+(nf?` (${nf})`:'');$('xMore').setAttribute('aria-expanded',exFilt);
+  const hit=R.filter(r=>(!q||(r.q+' '+r.a).toLowerCase().includes(q))&&(f.tier===''||r.p===+f.tier)&&(!f.cat||r.cat===f.cat)&&(!f.fmt||fmtsOf(r.q).includes(f.fmt))&&(!f.pl||r.pl)),avg=a=>mean(a.map(r=>r.p));
+  let G=CATS.map(c=>[c,hit.filter(r=>r.cat===c)]).filter(x=>x[1].length);if(f.sort!=='new')G.sort((a,b)=>(avg(b[1])-avg(a[1]))*(f.sort==='hi'?1:-1));
+  exGroups={};G.forEach(([c,a])=>exGroups[c]=exSorted(a));exAll=active&&hit.length<=40;
+  $('xCount').textContent=active?`${hit.length} of ${R.length} questions${hit.length?`, ${r0(avg(hit))} points on average`:''}`:`${R.length} questions, ${r0(avg(R))} points on average`;
+  const auto=exAll||!!f.cat;
+  $('xList').innerHTML=hit.length?G.map(([c,a])=>{const o=auto||exOpen.has(c);return exFold(c,`${a.length} · ${r0(avg(a))} avg`,o,o?exRows(c):'')}).join(''):'<p class="muted">No questions match these filters.</p>'}
+// questions that scored 0: by category with the most misses first, or by month
+function exAway(R,missed){const kinds=[['','All',missed],['none','Nothing typed',missed.filter(isBlank)],['typed','Not accepted',missed.filter(r=>!isBlank(r))]],on=kinds.find(k=>k[0]===awKind&&k[2].length)||kinds[0],L=on[2].slice().sort(byDay),byCat=awSort==='cat';awKind=on[0];exGroups={};
+  $('awayTxt').textContent=`${pc(missed.length,R.length)} of your questions scored 0, including times the 25-second window ran out mid-answer.`;
+  $('awayKind').innerHTML=kinds.map(([k,t,a])=>`<button data-k="${k}"${k===awKind?' class="on"':''} aria-pressed="${k===awKind}"${a.length?'':' disabled'}>${t} ${a.length}</button>`).join('');$('awaySort').value=awSort;
+  const m=new Map();L.forEach(r=>{const k=byCat?r.cat:monOf(r);m.has(k)?m.get(k).push(r):m.set(k,[r])});const G=[...m];if(byCat)G.sort((a,b)=>b[1].length-a[1].length);
+  if(!awShut)awShut=new Set(G.slice(1).map(g=>g[0]));
+  $('xList').innerHTML=G.map(([k,a])=>exFold(k,byCat?`${a.length} of ${R.filter(r=>r.cat===k).length}`:a.length,!awShut.has(k),a.map(r=>`<div class="qr"><div class="qq">${esc(r.q)}</div><div class="qa">${isBlank(r)?'<span class="muted">nothing typed</span>':`“${esc(r.a)}”`}</div><div class="qp"><span class="muted">${byCat?'':esc(r.cat)}</span></div>${dLink(r.day,'qd')}</div>`).join(''))).join('')}
+$('xView').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==exView){exView=b.dataset.v;segOn(b);morph($('xBody'),renderExplore)}};
+$('awayKind').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==awKind){awKind=b.dataset.k;segOn(b);morph($('xList'),renderExplore)}};
+$('awaySort').onchange=()=>{awSort=$('awaySort').value;awShut=null;morph($('xList'),renderExplore)};
+$('xMore').onclick=()=>{exFilt=!exFilt;morph($('xBody'),renderExplore)};
+// a long question is cut after two lines until it's clicked
+document.addEventListener('click',e=>{const q=e.target.closest('.qq');if(q&&(q.classList.contains('full')||q.scrollHeight>q.clientHeight+2))q.classList.toggle('full')});
+$('xList').addEventListener('toggle',e=>{const d=e.target,c=d.dataset&&d.dataset.c;if(!c)return;if(exView==='away'){if(awShut)awShut[d.open?'delete':'add'](c);return}if(!exGroups[c])return;const b=d.querySelector('.xb');if(d.open){exOpen.add(c);if(!b.innerHTML)b.innerHTML=exRows(c)}else exOpen.delete(c)},true);
 const exChange=()=>{exF={q:$('xSearch').value,tier:$('xTier').value,cat:$('xCat').value,fmt:$('xFmt').value,pl:$('xPl').checked,sort:$('xSort').value};exMax={};renderExplore()};
 ['xTier','xCat','xFmt','xPl','xSort'].forEach(id=>$(id).onchange=exChange);
 let exT=null;$('xSearch').oninput=()=>{clearTimeout(exT);exT=setTimeout(exChange,150)};
 $('xReset').onclick=()=>{clearTimeout(exT);exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:exF.sort};exOpen.clear();exMax={};renderExplore()};
 $('v-explore').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)return openDay(+d.dataset.day);const c=e.target.closest('[data-cat]');if(c)return openCat(c.dataset.cat);
-  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_STEP)+EX_STEP;m.closest('.xb').innerHTML=exRows(k)}});
+  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_FIRST)+EX_STEP;m.closest('.xb').innerHTML=exRows(k.slice(0,k.lastIndexOf('|')))}});
 
 // periods, shared by Compare periods and the stat builder: the last 7, 30 or 90 dives, all time, or two dates
 const PERS=[['7','Last 7'],['30','Last 30'],['90','Last 90'],['all','All time'],['custom','From–to']],perOk=(v,N)=>!(+v>=N);
@@ -1619,7 +1637,7 @@ function renderCat(){const full=sorted().filter(isFull),R=allRounds(full),a=R.fi
     ${list('Questions that got away',z.slice().reverse(),'No misses in this category.')}
     ${subs.length?`<h3 class="bkh">Sub-topics</h3><table><tr><th>Sub-topic</th><th class="n">Questions</th><th class="n">Avg</th><th class="n">85+</th></tr>${subs.map(x=>`<tr><td>${esc(x.s)}</td><td class="n">${x.n}</td><td class="n">${r0(x.v)}</td><td class="n">${pc(x.hi,x.n)}</td></tr>`).join('')}</table><p class="muted" style="margin:6px 0 0;font-size:13px">From 4 questions. A question can count in more than one.</p>`:''}
     <p style="margin:16px 0 0"><button class="o" id="catAll">See all ${n} question${n===1?'':'s'}</button></p>`;
-  $('catAll').onclick=()=>{exF={q:'',tier:'',cat:catOpen,fmt:'',pl:false,sort:'new'};exMax={};openExplore('q')};
+  $('catAll').onclick=()=>{exF={q:'',tier:'',cat:catOpen,fmt:'',pl:false,sort:'hi'};exMax={};exView='all';openExplore('q')};
   if(n<5){kill();return}
   const sub=css('--sub'),grid=css('--line'),p=a.map(r=>r.p),acc=css('--acc');
   chart('cCat',{type:'line',data:{labels:a.map(r=>dShort(r.day)),datasets:[...(n>=12?[{label:'Average of the last 10',data:p.map((_,i)=>i<9?null:r0(mean(p.slice(i-9,i+1)))),borderColor:acc,backgroundColor:acc,borderWidth:2.5,pointRadius:0,tension:.3}]:[]),{label:'Points',data:p,showLine:false,clip:false,borderColor:p.map(x=>TC[x]),backgroundColor:p.map(x=>TC[x]),pointRadius:n>120?2:4}]},
@@ -1632,7 +1650,7 @@ $('strSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.s!==s
 // what moved to Explore, and the first goal
 $('dashMore').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
   if(m==='goal'){$('gGoals').classList.remove('hidden');if(isPhone()&&!isOpen('gGoals'))setFold($('gGoals'),true);openGoalForm();$('gGoals').scrollIntoView({block:'center'});return}
-  if(m==='away')$('gAway').open=true;openExplore(m==='away'?'q':'range');const x=$(m==='away'?'gAway':'gMonth');if(x.offsetParent)x.scrollIntoView({block:'start'})};
+  if(m==='away'){exView='away';return openExplore('q')}openExplore('range');if($('gMonth').offsetParent)$('gMonth').scrollIntoView({block:'start'})};
 $('catTable').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c)openCat(c.dataset.cat)});
 
 /* ---------- nav ---------- */
@@ -1670,8 +1688,8 @@ function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$
 // page slide: the page you leave moves out one way while the new one comes in from the other, by the tabs' order;
 // pages without a tab sit just after the tab they open from; a new tap finishes any slide still running; off with reduced motion
 let viewOut=null;
-function posOf(v){const tabs=[...document.querySelectorAll('#nav button')].map(b=>b.dataset.v),i=tabs.indexOf(v);if(i>=0)return i;
-  const on=tabs.indexOf((document.querySelector('#nav button.on')||{dataset:{}}).dataset.v);return (on<0?0:on)+.5}
+function posOf(v){const tabs=[...document.querySelectorAll('#nav>button')].sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order||0).map(b=>b.dataset.v),i=v==='data'?tabs.length:tabs.indexOf(v);if(i>=0)return i;
+  const on=tabs.indexOf(navCur);return (on<0?0:on)+.5}
 function endViewOut(){if(!viewOut)return;const o=viewOut;viewOut=null;clearTimeout(o.tm);o.el.classList.remove('vout','outl','outr');o.el.style.top=o.el.style.left=o.el.style.width='';o.el.inert=false}
 function slideStart(v){endViewOut();if(REDUCED())return null;const cur=views.find(x=>!$('v-'+x).classList.contains('hidden'));if(!cur||cur===v)return null;
   const from=posOf(cur),to=posOf(v);if(from===to)return null;const old=$('v-'+cur),r=old.getBoundingClientRect();
@@ -1684,14 +1702,31 @@ function slideRun(v,s){const old=s.old,el=$('v-'+v);old.classList.remove('slidel
 const views=['dash','add','hist','explore','data','day','badges','cat','friends'];
 {const sv0=showView;showView=function(v){const s=slideStart(v);sv0(v);if(s)slideRun(v,s);else $('v-'+v).classList.remove('slidel','slider')}}
 $('goDash').onclick=()=>showView('dash');
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  // the example dives can be explored too; any other tab, or Dashboard pressed on the dashboard itself, closes the example
+// the menu: names and icons, or icons only; this device remembers which
+const SIDE_KEY='trackrill-menu';
+function sideSet(min){document.body.classList.toggle('min',min);const b=$('sideBtn');b.setAttribute('aria-expanded',!min);b.setAttribute('aria-label',min?'Expand the menu':'Shrink the menu')}
+{let m=null;try{m=localStorage.getItem(SIDE_KEY)}catch(_){}sideSet(m?m==='min':innerWidth<1000)}
+$('sideBtn').onclick=()=>{const min=!document.body.classList.contains('min');document.documentElement.classList.add('sidego');sideSet(min);lsSet(SIDE_KEY,min?'min':'full')};
+// the page the menu marks: a day or a category page belongs to the page it was opened from, all badges to My stats
+let navCur='dash';
+function navOn(v){navCur=v==='badges'?'dash':['day','cat'].includes(v)?(navCur==='add'?'hist':navCur):v;
+  document.querySelectorAll('#nav>button,#navSet').forEach(x=>{const on=x.dataset.v===navCur;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+  document.querySelectorAll('.subs').forEach(x=>x.classList.toggle('open',x.dataset.for===navCur))}
+// the parts of a page, listed under it in the sidebar; each page's own render says which one is showing
+const SUBGO={hist:[()=>'histBody',m=>{if(m==='cal')calYM=null;setHistMode(m)}],explore:[()=>'exBody',m=>{exTab=m;renderExplore()}],friends:[()=>'frBody',m=>{frTab=m;renderFriends()}]};
+function subOn(p,m){document.querySelectorAll(`.subs[data-for=${p}] button`).forEach(x=>{const on=x.dataset.sub===m;x.classList.toggle('on',on);on?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')})}
+function subGo(b){const p=b.closest('.subs').dataset.for,m=b.dataset.sub,[box,go]=SUBGO[p];
+  if(curView()!==p){go(m);showView(p);return}
+  if(b.classList.contains('on')&&!(p==='friends'&&frTab==='cards'))return scrollTo(0,0);
+  subOn(p,m);scrollTo(0,0);morph($(box()),()=>go(m))}
+$('nav').onclick=$('navSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sub)return subGo(b);
+  // the example dives can be explored too; any other tab, or My stats pressed on My stats itself, closes the example
   if(DEMO&&!(b.dataset.v==='explore'||(b.dataset.v==='dash'&&curView()!=='dash')))exitDemo(true);
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  navOn(b.dataset.v);
   showView(b.dataset.v);};
 function showView(v){if(v==='data'){renderBackupInfo();}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='friends')renderFriends(); if(v==='badges'){renderBadgePage();document.querySelector('#nav button[data-v=dash]').classList.add('on')} window.scrollTo(0,0)}
+  navOn(v);
+  if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='friends')renderFriends(); if(v==='badges'){renderBadgePage();} window.scrollTo(0,0)}
 function renderHdr(){const d=sorted(),N=d.length;$('hdr').textContent=DEMO?'Example · made-up dives':N?`${N} day${N>1?'s':''} · #${d[0].day}–#${d.at(-1).day}`:''}
 // after a change, redraw only the view on screen; the others redraw when opened
 function renderAll(){renderHdr();const v=views.find(x=>!$('v-'+x).classList.contains('hidden'))||'dash';if(v==='dash')renderDash();if(v==='hist')renderHist();if(v==='day')renderDay();if(v==='explore')renderExplore();if(v==='cat')renderCat();if(v==='badges')renderBadgePage();if(v==='friends')renderFriends()}
@@ -1824,7 +1859,7 @@ function setTour(step,opt){tourStep=step;tourOpt=opt||{};const el=$('tour'),clip
   if(step==='copy')h=head(1,'Copy your results')+`<p>Finish today’s dive on krillion.io. When the results page shows, copy all of it:</p><ol style="padding-left:20px"><li><b>Phone:</b> press and hold the text, tap <b>Select all</b>, then <b>Copy</b>.</li><li><b>Computer:</b> click the page, press Ctrl+A, then Ctrl+C.</li></ol><div class="row"><button class="b" data-tour="next">Next</button>${skip}</div><p class="muted" style="margin:10px 0 0">Already use Trackrill on another phone? <button class="lnk" data-tour="move">Move your dives here</button></p>`;
   else if(step==='paste')h=head(2,'Paste them here')+`<p>${clip?`${Tap} <b>Paste from clipboard</b> below, or paste`:'Paste'} into the box below. Trackrill reads it straight away.</p><p class="muted">No results to hand? Try a practice dive. It’s read like a real one, but never saved.</p><div class="row"><button class="b" data-tour="sample">Try a practice dive</button><button class="o" data-tour="back">Back</button>${skip}</div>`;
   else if(step==='check')h=head(3,'Check and save')+`<p>Each round gets a category. If one is marked <b>check</b>, pick the right category or ${tap} <b>✓ OK</b>. Tick <b>PL</b> for Polish answers. Then ${tap} <b>Save</b>.</p>${sampleMode?'<p class="muted">This is the practice dive, so saving it won’t keep it.</p>':''}<div class="row">${skip}</div>`;
-  else if(step==='done')h=head(4,tourOpt.sample?'That’s all it takes':'Saved!')+(tourOpt.sample?`<p>The practice dive wasn’t kept, so your log is still empty. Add your real dive after you play, and the dashboard starts filling in. More cards unlock as you add days.</p><div class="row"><button class="b" data-tour="finish">Finish</button><button class="o" data-tour="demo">See an example dashboard</button></div>`:`<p>Your first dive is in. The dashboard fills in as you add days, and more cards unlock along the way.</p><div class="row"><button class="b" data-tour="finish">Go to the dashboard</button></div>`);
+  else if(step==='done')h=head(4,tourOpt.sample?'That’s all it takes':'Saved!')+(tourOpt.sample?`<p>The practice dive wasn’t kept, so your log is still empty. Add your real dive after you play, and My stats starts filling in. More cards unlock as you add days.</p><div class="row"><button class="b" data-tour="finish">Finish</button><button class="o" data-tour="demo">See example stats</button></div>`:`<p>Your first dive is in. My stats fills in as you add days, and more cards unlock along the way.</p><div class="row"><button class="b" data-tour="finish">Go to My stats</button></div>`);
   el.innerHTML=h;el.classList.remove('hidden','fading');replay(el,'viewin');
   if(step==='done'||step==='check')el.scrollIntoView({block:'nearest'})}
 $('tour').onclick=e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;
@@ -2329,7 +2364,7 @@ function rankOn(key,cards){const [,,get,fmt,min,low]=FR_STATS.find(s=>s[0]===key
   const ok=v.filter(x=>x.v!=null&&x.c.n>=min).sort((a,b)=>(shown(b)-shown(a))*(low?-1:1)),wait=v.filter(x=>!ok.includes(x));
   ok.forEach(x=>{x.place=1+ok.filter(y=>low?shown(y)<shown(x):shown(y)>shown(x)).length});
   return {ok,wait,fmt,min,low}}
-function renderFriends(){if(!frTab)frTab=bdOn().length||duOn().length?'rank':'sum';
+function renderFriends(){if(!frTab)frTab=bdOn().length||duOn().length?'rank':'sum';subOn('friends',frTab==='cards'?'rank':frTab);
   $('frSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.f===(frTab==='cards'?'rank':frTab);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   ['rank','sum','days','cards'].forEach(k=>$('fr-'+k).classList.toggle('hidden',frTab!==k));
   renderHidden();if(frTab==='rank')renderBoards();if(frTab==='days')renderPastDays();{const n=friendsGet().filter(c=>!cardHidden(c,hidOn())).length;$('cardsGo').textContent=`Compare with a friend’s card${n?` (${n})`:''}`}if(frTab!=='cards')return;
