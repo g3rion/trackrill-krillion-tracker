@@ -215,7 +215,7 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .lmr.done>i{background:var(--acc);border-color:var(--acc)}.lmr.done:not(:last-child)::before{background:var(--acc)}.lmr.here>i{background:#9877ff;border-color:#9877ff}.lmr.here .lmn,.lmr.nextlm .lmn{font-weight:600}.lmr.todo .lmn{color:var(--sub)}.lmr.nextlm .lmn{color:var(--ink)}
 .lmall{border:0;padding:0;margin-top:4px}.lmall>summary{display:inline;font-size:13px}
 .rec{padding:8px 0;border-top:1px solid var(--line)}.rec:first-child{border-top:0;padding-top:0}.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.rc{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:0;border-radius:8px;padding:6px 8px;line-height:1.3;cursor:pointer;min-width:0;overflow-wrap:anywhere}.rc.p1{background:var(--chip)}span.rc{cursor:default}
+.rc{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:0;border-radius:8px;padding:6px 8px;line-height:1.3;cursor:pointer;min-width:0;overflow-wrap:anywhere}.rc small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#e0a800}.rc.p2 small::before{background:#9aa5b1}.rc.p3 small::before{background:#b8733a}span.rc{cursor:default}
 .rc small{display:block;font-size:11px;color:var(--sub)}.rc b{font-size:16px}.rc .rd{font-size:12px;color:var(--acc)}span.rc .rd{color:var(--sub)}
 .brow{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left;cursor:pointer;min-width:0}@media (hover:hover){.brow:hover .bri b{color:var(--acc)}}
 .bri{display:flex;flex-direction:column;flex:1;min-width:0}.bri b{font-size:14px}.bsq.md{width:40px;height:40px;border-radius:8px;border-width:1px}
@@ -260,6 +260,8 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 .rivl{display:grid;grid-template-columns:96px 74px minmax(0,1fr);gap:2px 8px;padding:3px 0;font-variant-numeric:tabular-nums}.rivl .muted{font-size:13px}.rivd table{margin:0}
 .frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
 .dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:34px}.dutag{font-size:11px}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
+#meAsk{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}#fsBoard .more{margin:8px 0 0}.fsqs{margin:4px 0 8px;padding-left:22px;font-size:14px}.fsb{list-style:none;margin:8px 0 0;padding:0}.fsb li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;padding:9px 6px;border-top:1px solid var(--line);align-items:baseline}.fsb li.me{background:var(--chip);border-radius:8px}.fsa{grid-column:2/4;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}.fsa>span{overflow-wrap:anywhere}.fsa i{font-style:normal;font-size:12px;color:var(--sub)}.fsa b{font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums}.fsa b.hi{font-weight:700;color:var(--ink)}.fsa b.no{color:var(--bad)}.fsrh{font-size:15px;margin:16px 0 4px}.fsrl{margin:0;padding-left:20px}#fsEdit details{margin-left:0}#fsMore #fsEdit:not([open])>summary::after{transform:rotate(45deg)}#fsMore #fsEdit>details:not([open])>summary::after{transform:rotate(45deg)}
+#fsNext{display:flex;flex-direction:column;gap:8px;background:var(--chip);border-radius:10px;padding:10px 12px;margin-bottom:14px}#fsNext .msg:empty,#fsFew:empty{display:none}#fsGo{gap:8px}#fsGo button{background:var(--card);padding:6px 10px;font-size:14px}
 .fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
 /* 1.6.3 */
 .fbtn{display:none}
@@ -448,6 +450,8 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <section id="v-friends" class="hidden">
   <div class="card">
     <div class="seg" id="frSeg"><button data-f="sum">Day summary</button><button data-f="rank">Rankings</button><button data-f="days">History</button></div>
+    <div id="meAsk" class="hidden"><div class="frow"><label>Your name on the Krillion leaderboard<input id="meName" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" list="meNames"></label><datalist id="meNames"></datalist><button class="b" id="meOk">Save</button><button class="o hidden" id="meNo">Cancel</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">So Trackrill knows which player is you. It stays on this device and in your backups.</p></div>
+    <div id="meMsg" class="msg" role="status"></div>
     <div id="frBody"><div id="fr-rank">
       <div id="ldEmpty"><p style="margin:0 0 10px">See who leads, and your record against each player. Paste the friends leaderboard from krillion.io, and Trackrill keeps every player’s score for that day. Your friends don’t need Trackrill.</p><button class="b" id="ldGo">Paste a leaderboard</button></div>
       <div id="ldBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="ldStat"></select></label></div><p class="muted" id="ldHint" style="margin:0 0 8px;font-size:13px"></p><div id="rivList"></div></div>
@@ -478,25 +482,29 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <div id="frMsg" class="msg" role="status"></div>
     </div>
     <div id="fr-sum" class="hidden">
-      <p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Every player’s score is saved for Rankings and History. The questions and answers aren’t. Pasting a day again adds anyone who played later. You can paste it in Add day too.</p>
+      <div id="fsIn"><p class="muted" style="margin:0 0 8px">Paste the friends leaderboard from krillion.io and get a summary to send to your group. Every player’s score is saved for Rankings and History. The questions and answers aren’t. Pasting a day again adds anyone who played later. You can paste it in Add day too.</p>
       <textarea id="fsPaste" aria-label="Friends leaderboard text" placeholder="Paste the whole leaderboard page here"></textarea>
-      <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
+      <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div></div>
       <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>
       <div id="fsOut" class="hidden" style="margin-top:14px">
-        <div class="frow"><label style="flex:0 1 170px">Day<input type="date" id="fsDate"></label><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status" style="margin:6px 0 0"></div>
-        <p class="muted" id="fsQ" style="margin:8px 0 0"></p>
-        <textarea id="fsText" aria-label="Summary text, you can edit it before copying" spellcheck="false" style="margin-top:8px"></textarea>
-        <p class="muted" id="duSaved" style="margin:8px 0 0"></p><div id="duMsg" class="msg" role="status"></div>
+        <div id="fsNext"><p id="duSaved" style="margin:0"></p><div id="duMsg" class="msg" role="status" style="margin:0"></div><div class="row" id="fsGo"><button class="o" data-go="rank"></button><button class="o" data-go="rival"></button><button class="o" data-go="days">History</button></div><div class="row" style="gap:2px 14px;font-size:14px"><button class="lnk" id="fsAgain">Paste another leaderboard</button><span class="muted" id="fsFew" style="font-size:13px"></span></div></div>
+        <div class="frow"><h3 id="fsHead" style="flex:1 1 220px;margin:0;font-size:17px"></h3><label style="flex:0 1 170px">Day<input type="date" id="fsDate"></label></div>
+        <div id="fsBoard"></div>
         <div id="fsMore"><details id="fsRival"><summary><b id="duTitle">Today’s rival</b><span class="muted" id="duSum"></span></summary>
         <div class="frow"><label>You are<select id="duMe"></select></label><label id="duRivL">Compare with<select id="duRiv"></select></label></div>
         <div class="seg" id="duSeg" role="group" aria-label="Pick a rival by" style="margin:10px 0 0"></div>
         <div id="duOut"><div id="duBody" style="margin-top:10px"></div></div>
         </details>
-        <details><summary><b>Players</b><span class="muted" id="fsWhoN"></span></summary><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p></details>
+        <details id="fsEdit"><summary><b>Text to send</b><span class="muted">edit it, or choose players and remarks</span></summary>
+        <p class="muted" id="fsQ" style="margin:0 0 8px"></p>
+        <textarea id="fsText" aria-label="Summary text, you can edit it before copying" spellcheck="false"></textarea>
+        <details><summary><b>Players</b><span class="muted" id="fsWhoN"></span></summary><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion. Unticking yourself only leaves you out of this summary.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p></details>
         <details><summary><b>Remarks</b><span class="muted" id="fsRemN"></span></summary><div id="fsRem"></div>
-        <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div></details></div>
+        <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div></details></details></div>
+        <div class="row" style="margin-top:12px"><button class="o" id="fsCopy">Copy as text</button><button class="o hidden" id="fsShare">Share as text</button></div><div id="fsCopyMsg" class="msg" role="status" style="margin:6px 0 0"></div>
       </div>
     </div></div>
+    <p id="meIs" class="muted hidden" style="margin:18px 0 0;font-size:14px;overflow-wrap:anywhere">You’re <b id="meIsN"></b> on Krillion. <button class="lnk" id="meChg">Change</button></p>
     <details id="frHid" class="hidden" style="margin-top:18px"><summary id="frHidN" style="cursor:pointer"></summary><p class="muted" style="margin:6px 0">They’re left out of rankings and day summaries. Their cards and your history are kept.</p><div id="frHidL"></div></details>
   </div>
 </section>
