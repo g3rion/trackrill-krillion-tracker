@@ -23,7 +23,6 @@ nav button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var
 nav button.on{background:var(--chip);color:var(--acc);font-weight:600}
 main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 .grid{display:grid;gap:16px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .two{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
 .tscroll{overflow-x:auto;max-width:100%}
 .tscroll.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
@@ -200,7 +199,12 @@ label.b{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px 4px}.stile{font:inherit;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}.stile .bsq.md{width:44px;height:44px}.stile:not(.got) .bsq{border-style:dashed;color:#7f93ad;font-size:18px;font-weight:700}
 .dn{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:2px;-webkit-touch-callout:none}
 #dnTip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#1f2a3a;color:#fff;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
-.kpis .kpi{min-width:0}
+/* 1.8.2 */
+.kstrip{display:flex;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}.kstrip .kpi{flex:1 0 auto;padding:10px 14px;white-space:nowrap}.kstrip .kpi+.kpi{border-left:1px solid var(--line)}.kstrip .kpi .v{font-size:20px;line-height:1.3}
+#reminder:not(:empty),#bkReminder:not(:empty){margin-top:16px}#reminder .banner,#bkReminder .banner{margin-bottom:0}#fsMore{margin-top:14px}#fsMore summary{padding:10px 0;gap:10px;flex-wrap:wrap}#fsMore summary .muted{font-size:14px}#fsMore summary::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}#fsMore details[open]>summary::after{transform:rotate(225deg)}#dashMore{margin:16px 4px 0;font-size:14px}
+#gGoals.hidden,#str-cat.hidden,#gWeek.hidden,#gCat.hidden{display:none}#strBody{display:flow-root}
+.hday{min-width:60px}.hdt{min-width:110px}.hpc{white-space:nowrap}
+@media (max-width:600px){.sw{grid-template-columns:1fr}.kstrip .kpi{padding:8px 12px}.kstrip .kpi .v{font-size:18px}#histList summary{gap:4px 10px;flex-wrap:wrap}.hday{min-width:40px}.hdt{min-width:0;white-space:nowrap}}
 .tg{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--sub);cursor:pointer}.tg.on{background:var(--chip);border-color:var(--acc);color:var(--ink)}
 .tg i{width:14px;height:3px;border-radius:2px;opacity:.35}.tg.on i{opacity:1}
 #trOut{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;gap:8px}#trOut.hidden{display:none}#trOut .t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--sub)}#trOut .t span{white-space:nowrap}#trOut button{flex:none;min-height:40px;padding:6px 12px;font-size:14px}
@@ -227,7 +231,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 .ldr{border:0;padding:0}.ldr>summary::after{content:none}.ldr .frn .muted{white-space:nowrap}.rivd{padding:0 6px 6px}#dayList .frr{grid-template-columns:minmax(0,1fr) auto}
 .rivl{display:grid;grid-template-columns:96px 74px minmax(0,1fr);gap:2px 8px;padding:3px 0;font-variant-numeric:tabular-nums}.rivl .muted{font-size:13px}.rivd table{margin:0}
 .frp{color:var(--sub);font-variant-numeric:tabular-nums}.frn{overflow-wrap:anywhere;font-weight:600}.frn .muted{font-weight:400}.frv{font-weight:600;font-variant-numeric:tabular-nums}.frb{grid-column:2/4;height:5px;border-radius:3px;background:var(--line)}.frb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
-.q{font:inherit;font-size:13px;line-height:1;font-weight:600;color:var(--acc);background:none;border:1px solid var(--acc);border-radius:50%;width:24px;height:24px;padding:0;cursor:pointer;vertical-align:middle;position:relative}.q::after{content:"";position:absolute;inset:-9px}.qbox{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font-size:14px}.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:34px}.dutag{font-size:11px}.qbox table{margin:6px 0 8px}.qbox td{vertical-align:top}.qbox td:first-child,.qbox th:first-child{padding-left:0}.qbox td.n,.qbox th.n{overflow-wrap:anywhere}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
+.dusc{margin:0;font-size:18px}.dut td{vertical-align:top;overflow-wrap:anywhere}.dut td:first-child{padding-left:0;width:34px}.dutag{font-size:11px}.rivd{padding:2px 6px 10px}#duSeg.hidden,label.hidden{display:none}
 .fsr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}.fsr input{margin-top:4px;flex:none}#fsPaste{min-height:110px}#fsText{min-height:260px}
 /* 1.6.3 */
 .fbtn{display:none}
@@ -291,38 +295,34 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 <section id="v-dash">
   <div id="emptyMsg" class="hidden" style="padding:28px 0"><div class="welcome card"><h2 style="font-size:20px;margin:0 0 8px">Welcome to Trackrill</h2><p style="margin:0">Trackrill turns your daily Krillion results into stats and fun facts. Adding a day takes about 20 seconds:</p><ul><li>finish your dive on krillion.io and copy the results page</li><li>paste it in <b>Add day</b> and <span class="tw">tap</span> <b>Save</b></li></ul><p class="muted" style="margin:0 0 14px">Each day you add builds up your stats; no archive needed. Everything stays on this device.</p><div class="row"><button class="b" id="tourStart">Show me how</button><button class="o" id="demoOpen">See an example dashboard</button></div><p style="margin:14px 0 0">Already use Trackrill on another phone or computer? <button class="lnk" id="moveHelpWelcome">Move your dives here</button></p></div></div>
   <div id="dashBody">
+  <div class="card" id="gLatest"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Latest dive</h2><div class="row" style="gap:6px"><button class="o" id="latestShare" style="padding:4px 10px;font-size:13px">Share</button><button class="o" id="latestOpen" style="padding:4px 10px;font-size:13px">Full day view →</button></div></div><div class="gbody" id="latest"></div><div class="glock"></div></div>
+  <div class="kstrip tscroll" id="kpis"></div>
+  <p class="muted nextu hidden" id="nextUnlock"></p>
   <div id="reminder"></div>
   <div id="bkReminder"></div>
-  <div class="grid kpis" id="kpis"></div>
-  <p class="muted nextu hidden" id="nextUnlock"></p>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gLatest"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Latest dive</h2><div class="row" style="gap:6px"><button class="o" id="latestShare" style="padding:4px 10px;font-size:13px">Share</button><button class="o" id="latestOpen" style="padding:4px 10px;font-size:13px">Full day view →</button></div></div><div class="gbody" id="latest"></div><div class="glock"></div></div>
-    <div class="card" id="gDist"><h2>Your catch: how often each answer tier came up</h2><div class="gbody"><div class="chart" style="height:260px"><canvas id="cDist"></canvas></div></div><div class="glock"></div></div>
-  </div>
   <div class="card" id="gTrend" style="margin-top:16px"><div class="hsel" style="flex-wrap:nowrap;align-items:flex-start"><h2>Daily score<span id="trendSub"></span></h2><button class="o hidden" id="trOpt" aria-expanded="false" aria-controls="trendTools" style="padding:4px 10px;font-size:13px;flex:none">Options</button></div><div class="row hidden" id="trendTools"><div class="row" id="trLines"></div><div class="seg" id="trZoom"></div></div><p class="muted hidden" id="trInfo" style="margin:0 0 8px"></p><div class="gbody"><div class="chart" style="height:280px"><canvas id="cTrend"></canvas><div id="trOut" class="hidden"></div></div></div><div class="glock"></div></div>
   <div class="grid two" style="margin-top:16px">
+    <div class="card" id="gDist"><h2>Your catch: how often each answer tier came up</h2><div class="gbody"><div class="chart" style="height:260px"><canvas id="cDist"></canvas></div></div><div class="glock"></div></div>
     <div class="card" id="gRecap"><div class="hsel"><h2>Recap</h2><div class="seg" id="rcSeg"><button data-r="w">Last week</button><button data-r="m">Month</button></div></div>
       <div id="rcBody"><div id="rcWeek"><p class="muted" id="recapTitle" style="margin:0 0 6px"></p><div id="recap"></div></div>
       <div id="rcMonth" class="hidden"><div class="hsel"><b id="mrTitle"></b><div class="row" style="gap:6px"><select id="mrPick" aria-label="Month"></select><button class="o" id="mrShare" style="padding:4px 10px;font-size:13px">Share</button></div></div><div id="mrBody"></div></div></div></div>
+  </div>
+  <div class="card" id="gStr" style="margin-top:16px"><div class="hsel"><h2>Strengths and weaknesses</h2><div class="seg" id="strSeg"><button data-s="cat">Categories</button><button data-s="type">Question types</button></div></div>
+    <div id="strBody"><div id="str-cat" class="grid two">
+      <div id="gRadar"><div class="gbody"><p class="muted" style="margin:0 0 6px;font-size:13px">Average points per answer. Rings mark the tiers. <span class="tw">Tap</span> a category to open its page.</p><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
+      <div id="gCat"><div class="gbody tscroll" id="catTable"></div><div class="glock"></div></div></div>
+    <div id="str-type" class="hidden"><div id="gSw"><div class="gbody" id="sw"></div><div class="glock"></div></div>
+      <details class="more" id="gSub" style="margin-top:10px"><summary class="lnk">All sub-topics</summary><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></details></div></div></div>
+  <div class="grid two" style="margin-top:16px">
     <div class="card" id="gRec"><h2>Personal records</h2><div class="gbody" id="records"></div><div class="glock"></div></div>
+    <div class="card" id="gBadge"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
   </div>
-  <div class="card" id="gBadge" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Badges <span class="muted" id="bdgCount" style="font-size:13px;font-weight:400"></span></h2><button class="o" id="bdgAll" style="padding:4px 10px;font-size:13px">All badges →</button></div><div id="badges"></div></div>
+  <div class="card hidden" id="gGoals" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your goals</h2><button class="o" id="goalAdd" style="padding:4px 10px;font-size:13px">+ Add a goal</button></div><div id="goalForm" class="hidden"></div><div id="goals"></div></div>
   <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gGoals"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Your goals</h2><button class="o" id="goalAdd" style="padding:4px 10px;font-size:13px">+ Add a goal</button></div><div id="goalForm" class="hidden"></div><div id="goals"></div></div>
     <div class="card" id="gDepth"><h2>Depth journey</h2><div id="depth"></div></div>
+    <div class="card" id="gFun"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Fun stats</h2><button class="o" id="btnRotate" style="padding:4px 10px;font-size:13px">Show different stats</button></div><div id="curio"></div></div>
   </div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gRadar"><h2>Skill web: average points per answer, by category</h2><p class="muted" style="margin:-4px 0 6px;font-size:13px">Rings mark the tiers. <span class="tw">Tap</span> a category to open its page.</p><div class="gbody"><div class="chart"><canvas id="cRadar"></canvas></div></div><div class="glock"></div></div>
-    <div class="card" id="gCat"><h2>Categories</h2><div class="gbody tscroll" id="catTable"></div><div class="glock"></div></div>
-  </div>
-  <div class="card" id="gSw" style="margin-top:16px"><h2>Question types: where you score and where you struggle</h2><div class="gbody" id="sw"></div><div class="glock"></div></div>
-  <div class="card" id="gFun" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Fun stats</h2><button class="o" id="btnRotate" style="padding:4px 10px;font-size:13px">Show different stats</button></div><div id="curio"></div></div>
-  <div class="card" id="gAway" style="margin-top:16px"><h2>Questions that got away (0 points)</h2><div class="gbody" id="away"></div><div class="glock"></div></div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card" id="gMonth"><h2 id="monthTitle">Month vs month</h2><div class="row hidden" id="monthPick" style="gap:6px;margin-bottom:8px;font-size:14px"><select id="mvB" aria-label="First month"></select> vs <select id="mvA" aria-label="Second month"></select></div><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
-    <div class="card" id="gWeek"><h2>Average by weekday</h2><div class="gbody"><div class="chart" style="height:240px"><canvas id="cWeek"></canvas></div></div><div class="glock"></div></div>
-  </div>
-  <div class="card" id="gSub" style="margin-top:16px"><h2>Sub-topics</h2><div class="gbody tscroll" id="subTable"></div><div class="glock"></div></div>
+  <p class="muted" id="dashMore"><span id="goalNew"><button class="lnk" data-m="goal">Set a goal</button> · </span>More in Explore: <button class="lnk" data-m="month">Month vs month</button>, <button class="lnk" data-m="away">Questions that got away</button></p>
   </div>
 </section>
 
@@ -373,7 +373,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <label>Category<select id="xCat"><option value="">All</option></select></label><label>Tier<select id="xTier"><option value="">All</option></select></label>
         <label>Question format<select id="xFmt"><option value="">All</option></select></label><label>Order<select id="xSort"><option value="new">Newest first</option><option value="hi">Most points first</option><option value="lo">Fewest points first</option></select></label></div>
       <div class="row" style="margin-bottom:8px"><label class="row" style="gap:6px"><input type="checkbox" id="xPl"> Polish answers</label><button class="o hidden" id="xReset" style="padding:4px 10px;font-size:13px">Clear filters</button></div>
-      <p class="muted" id="xCount" style="margin:0 0 6px"></p><div id="xList"></div>
+      <p class="muted" id="xCount" style="margin:0 0 6px"></p><details class="more" id="gAway" style="scroll-margin-top:70px"><summary class="lnk" id="awayN"></summary><div id="away"></div></details><div id="xList"></div>
     </div>
     <div id="ex-range" class="hidden"><div id="rgLock"></div><div id="rgBody">
       <p class="muted" style="margin:0 0 6px">Period</p>
@@ -386,6 +386,8 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <div class="grid two" style="margin-top:12px"><div><h3 class="bkh">Totals</h3><div class="tscroll" id="rgTable"></div></div><div id="rgCatBox"><h3 class="bkh">Average points by category</h3><div class="tscroll" id="rgCats"></div></div>
         <div><h3 class="bkh">Score spread, share of dives</h3><div class="chart" style="height:240px"><canvas id="cRgSpread"></canvas></div><p class="muted" id="spTxt" style="margin:8px 0 0"></p></div><div id="rgCatchBox"><h3 class="bkh">Your catch, share of answers</h3><div class="chart" style="height:240px"><canvas id="cRgCatch"></canvas></div></div></div></div>
     </div></div>
+    <div id="ex-months" class="hidden"><div id="gMonth" style="margin-top:24px;scroll-margin-top:70px"><h3 class="bkh" id="monthTitle">Month vs month</h3><div class="row hidden" id="monthPick" style="gap:6px;margin-bottom:8px;font-size:14px"><select id="mvB" aria-label="First month"></select> vs <select id="mvA" aria-label="Second month"></select></div><div class="gbody tscroll" id="monthBody"></div><div class="glock"></div></div>
+      <div id="gWeek" class="hidden" style="margin-top:24px"><h3 class="bkh">Average by weekday</h3><div class="gbody"><div class="chart" style="height:240px"><canvas id="cWeek"></canvas></div></div><div class="glock"></div></div></div>
     <div id="ex-build" class="hidden"><div id="bdLock"></div><div id="bdBody">
       <p class="muted" style="margin:0 0 8px">Pick what to measure and how to split it, or start from an example.</p>
       <div class="row" id="bdEx" style="gap:6px;margin-bottom:12px"></div>
@@ -407,10 +409,11 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
 
 <section id="v-friends" class="hidden">
   <div class="card">
-    <div class="seg" id="frSeg"><button data-f="sum">Day summary</button><button data-f="rank">Rankings</button><button data-f="days">History</button><button data-f="cards">Cards</button></div>
+    <div class="seg" id="frSeg"><button data-f="sum">Day summary</button><button data-f="rank">Rankings</button><button data-f="days">History</button></div>
     <div id="frBody"><div id="fr-rank">
       <div id="ldEmpty"><p style="margin:0 0 10px">See who leads, and your record against each player. Paste the friends leaderboard from krillion.io, and Trackrill keeps every player’s score for that day. Your friends don’t need Trackrill.</p><button class="b" id="ldGo">Paste a leaderboard</button></div>
-      <div id="ldBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="ldStat"></select></label></div><p class="muted" id="ldHint" style="margin:0 0 8px;font-size:13px"></p><div id="rivList"></div><div class="muted" id="rivQ" style="margin:10px 0 0;font-size:13px"></div></div>
+      <div id="ldBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="ldStat"></select></label></div><p class="muted" id="ldHint" style="margin:0 0 8px;font-size:13px"></p><div id="rivList"></div></div>
+      <p style="margin:18px 0 0;font-size:14px"><button class="lnk" id="cardsGo">Compare with a friend’s card</button></p>
     </div>
     <div id="fr-days" class="hidden">
       <p id="dayNone" style="margin:0">Every leaderboard you paste in Day summary is listed here by day, with each player’s score.</p>
@@ -422,6 +425,7 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
         <button class="o" id="oneAdd" style="margin-top:8px">Add result</button><div id="oneInfo" class="msg" role="status"></div><div id="oneOut"></div></details>
     </div>
     <div id="fr-cards" class="hidden">
+      <p style="margin:0 0 10px"><button class="lnk" id="cardsBack">← Rankings</button></p>
       <p class="muted" style="margin:0 0 12px">Optional, for friends who use Trackrill too. A card covers all their dives, not only the days on your pasted leaderboards, so its numbers differ from Rankings.</p>
       <div id="frBoard" class="hidden"><div class="frow" style="margin-bottom:8px"><label>Rank by<select id="frStat"></select></label></div><div id="frList"></div><p class="muted" id="frHint" style="margin:10px 0 0;font-size:13px"></p></div>
       <p id="frEmpty" style="margin:0">Send friends your card, and add the ones they send you. There’s no account and no server: a card is just a link.</p>
@@ -441,17 +445,18 @@ details.more{border:0;padding:4px 0}details.more>summary{display:inline-block;pa
       <div class="row" style="margin-top:8px"><button class="b" id="fsRead">Make summary</button><button class="o" id="fsClear">Clear</button></div>
       <div id="fsMsg" class="msg" role="status"></div><div id="fsHelp"></div>
       <div id="fsOut" class="hidden" style="margin-top:14px">
-        <div class="frow"><label style="flex:0 1 190px">Day<input type="date" id="fsDate"></label></div>
-        <h3 class="bkh" id="duTitle">Today’s rival</h3>
+        <div class="frow"><label style="flex:0 1 170px">Day<input type="date" id="fsDate"></label><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status" style="margin:6px 0 0"></div>
+        <p class="muted" id="fsQ" style="margin:8px 0 0"></p>
+        <textarea id="fsText" aria-label="Summary text, you can edit it before copying" spellcheck="false" style="margin-top:8px"></textarea>
+        <p class="muted" id="duSaved" style="margin:8px 0 0"></p><div id="duMsg" class="msg" role="status"></div>
+        <div id="fsMore"><details id="fsRival"><summary><b id="duTitle">Today’s rival</b><span class="muted" id="duSum"></span></summary>
         <div class="frow"><label>You are<select id="duMe"></select></label><label id="duRivL">Compare with<select id="duRiv"></select></label></div>
         <div class="seg" id="duSeg" role="group" aria-label="Pick a rival by" style="margin:10px 0 0"></div>
-        <div id="duOut"><div id="duBody" style="margin-top:10px"></div><p class="muted" id="duSaved" style="margin:8px 0 0"></p></div><div id="duMsg" class="msg" role="status"></div>
-        <h3 class="bkh">Players</h3><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p>
-        <h3 class="bkh">Remarks to include</h3><div id="fsRem"></div>
-        <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div>
-        <h3 class="bkh">Summary</h3><p class="muted" style="margin:0 0 6px">You can edit it before copying.</p><p class="muted" id="fsQ" style="margin:0 0 6px"></p>
-        <textarea id="fsText" aria-label="Summary text" spellcheck="false"></textarea>
-        <div class="row" style="margin-top:8px"><button class="b" id="fsCopy">Copy</button><button class="o hidden" id="fsShare">Share</button></div><div id="fsCopyMsg" class="msg" role="status"></div>
+        <div id="duOut"><div id="duBody" style="margin-top:10px"></div></div>
+        </details>
+        <details><summary><b>Players</b><span class="muted" id="fsWhoN"></span></summary><p class="muted" style="margin:0 0 4px">Untick anyone you don’t want to see. They stay out of later summaries and your rankings too, until you tick them again. Nothing changes on Krillion.</p><div id="fsWho"></div><p class="muted" id="fsGap" style="margin:4px 0 0"></p></details>
+        <details><summary><b>Remarks</b><span class="muted" id="fsRemN"></span></summary><div id="fsRem"></div>
+        <div class="frow" style="margin-top:6px"><label>Your own remark<input id="fsOwn" autocomplete="off"></label><button class="o" id="fsAdd">Add</button></div></details></div>
       </div>
     </div></div>
     <details id="frHid" class="hidden" style="margin-top:18px"><summary id="frHidN" style="cursor:pointer"></summary><p class="muted" style="margin:6px 0">They’re left out of rankings and day summaries. Their cards and your history are kept.</p><div id="frHidL"></div></details>

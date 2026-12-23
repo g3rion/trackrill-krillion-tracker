@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.8.2 (23 December 2026)
+
+A clean-up: a shorter dashboard, a quicker day summary and fewer interruptions.
+
+### Changed
+
+#### Dashboard
+
+- **Latest dive comes first**, with your main figures in one row under it.
+- **Strengths and weaknesses** is one card for the skill web, categories, question types and sub-topics.
+- **Goals** show up once you set one, from the link at the bottom of the dashboard.
+- **Last 14 or 30 dives**, next to the same number before them, replace first half and second half.
+- **Fun stats** skip facts that say nothing, like an average that didn't change.
+
+#### Moved to Explore
+
+- **Month vs month** is under Compare periods.
+- **Questions that got away** are at the top of Questions.
+- **Averages by weekday** are under Compare periods, and only show when a gap that big would come from chance less than 1 time in 100.
+
+#### Friends
+
+- **Day summary:** the text and Copy come first. The rival, players and remarks are folded below.
+- **Shared answers** are marked when you compare with a rival.
+- **Friend cards** are behind a link under Rankings. Cards you have and links already sent still work.
+- **Style points** are gone. Rounds won stay, and results saved earlier still open.
+
+#### Notices
+
+- **Badge pop-ups** appear for secrets and for level 4 and up. The rest share one line.
+- **The backup reminder** comes after 7 dives that aren't in a backup.
+- **What's new** opens only for big versions, like 1.9. It then lists the smaller updates too.
+
+### Fixed
+
+- Adding only a score starts on today's dive.
+- The calendar starts on Monday, like the weekly stats.
+- History keeps "better than" on one line on phones.
+- Question types use the full width on phones.
+- If your own results are cut up in a paste, they're read from the leaderboard when it's in the same paste.
+
 ## 1.8.1 (23 December 2026)
 
 Friends works from the leaderboards you paste. Nobody else needs Trackrill.

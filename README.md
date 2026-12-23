@@ -17,19 +17,17 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 
 ## What you get
 
-- **Dashboard:** days played, streak, average, best score, last 7 days, and how much better than other players you usually do.
 - **Latest dive:** your score with its bearing (Plankton to One in a krillion), best catches, and how the day compares to your usual.
+- **Main figures:** days played, average, best score, your last 7 dives, your last 14 or 30 next to the ones before, and how much better than other players you usually do.
 - **Your catch:** how often each answer tier came up (Miss, Plankton, Schooler, Rare, Deep cut, One in a krillion).
 - **Daily score trend** with a 7-day average, an optional 30-dive average and the bearing bands behind it. Drag across it to zoom.
 - **Recap:** the previous Monday to Sunday, or any month, with your average, best dive, best catch, and strongest and toughest category.
 - **Personal records:** best dive, most Deep cuts in one dive, longest run of 300+ scores, best week and more.
 - **Share card:** an image of any dive (score, bearing and the tier of each round) to post in a chat. It shows no questions or answers, so it doesn't spoil the day.
-- **Skill web and categories:** average points per answer in Geography, Brands & tech, Entertainment, Sports, Food & drink, Nature & science, People & society, and Everyday & general, with your last 30 days drawn over your all-time shape. Tap a category to open its own page.
+- **Strengths and weaknesses:** a skill web and table with your average points per answer in Geography, Brands & tech, Entertainment, Sports, Food & drink, Nature & science, People & society, and Everyday & general, with your last 30 days drawn over your all-time shape. Tap a category to open its own page.
 - **Question types:** where you score and where you struggle, including sub-topics and question formats.
-- **Questions that got away:** rounds that scored 0, split into "nothing typed" and "typed but not accepted".
-- **Month vs month** (any two months) and **average by weekday**.
 - **Fun stats** that rotate: total depth with landmarks you've passed (Eiffel Tower, Mount Everest, the Mariana Trench and beyond), reused answers, most improved category and more.
-- **Explore:** browse every question by category with search and filters, compare any two periods, build your own stat, and see every answer you've reused.
+- **Explore:** browse every question by category with search and filters, compare any two periods or months, build your own stat, and see the questions that got away and every answer you've reused. Averages by weekday show up once the difference is more than chance.
 - **Friends:** paste the friends leaderboard to get rankings, your record against each player, a history of past days and a text summary for your group. Only scores and points per round are kept, on your device. Friends who also use Trackrill can swap cards with their overall numbers.
 - **History** as a list (with search and filters) or a calendar, with a full view of any day. Edit or delete a day (with Undo), and add a short note to it.
 - Stats unlock as you add more days, so nothing shows up before there's enough data to mean something.
@@ -41,13 +39,13 @@ You don't need a paid Krillion plan or its archive. Add each day right after you
 - **Works offline** after the first visit.
 - **Light and dark themes** (in Settings), and a layout that works on phones.
 - **Shortcuts:** long-press the app icon for "Add today's dive" or "Calendar" (Chrome on Android).
-- Updates arrive automatically. When a new version is ready, a **Reload now** prompt appears, and after updating a short "What's new" note.
+- Updates arrive automatically. When a new version is ready, a **Reload now** prompt appears, and big updates open a short "What's new" note.
 
 ## Your data
 
 - Everything stays in your own browser on your own device. There are no accounts, no server and no tracking, and the app is set up so it can't send your data anywhere.
 - Data doesn't sync between devices or browsers. To move it, tap **Send backup** in Settings on the old device and send the file to yourself. On the new device, share the file to Trackrill (Android, installed) or tap **Open backup file**. The **Move your dives here** guide shows the steps for your browser. For a few days, **Send these dives** makes a link instead (it carries the dives after the "#", the part browsers never send to a website).
-- Clearing your browser data deletes your dives, so keep a backup. Trackrill reminds you when your last backup is getting old, and on phones you can save a backup straight to Files or Drive.
+- Clearing your browser data deletes your dives, so keep a backup. Trackrill reminds you once 7 dives aren't in a backup, and on phones you can save a backup straight to Files or Drive.
 - On iPhone, install the app (Share, then Add to Home Screen). Safari can clear a website's data after 7 days without a visit, but installed apps keep theirs.
 
 ## Changes
