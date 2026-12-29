@@ -63,7 +63,7 @@ const APP_VERSION='1.8.7';
 const CHANGELOG=[
 ['1.8.7','29 Dec 2026',[
  ['New','Friends',['History|has a list and a calendar, and the calendar shows your score and place for each day']],
- ['Changed','Friends',['The paste box|stays after a paste, smaller, so you can paste another day right away. “Done, close the box” puts it away']],
+ ['Changed','Friends',['The paste box|stays after a paste, smaller, so you can paste another day right away. “Done, close the box” puts it away','Your own dive|is saved straight away when it’s in a paste in Friends, and Undo takes back both']],
  ['Changed','Everywhere',['Opening and closing|move the same way: days, cards, forms, chart options, calendars and deleted rows','Icons|on the list and calendar switches, the theme, the answers view and the chart options']],
  ['Fixed','Friends',['A paste that can’t be read|no longer takes the summary on screen away','“Paste another day”|no longer shows under a box that’s already open','A leaderboard without its date|is no longer mixed into another day from the same paste','Quoted text|with > in front of each line can be read','Paste messages|say when line breaks are missing, when it’s a backup, and which day something is about']],
  ['Fixed','Everywhere',['Messages at the bottom|use the full width on phones','Restoring a backup|says how many leaderboards were added']]]],
@@ -635,9 +635,9 @@ function roundRow(r,di,ri,prefix){
 }
 const roundCols='<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>';
 const roundHead=roundCols+`<tr><th class="n">#</th><th>Question</th><th>Answer</th><th class="n">Pts</th><th>Category</th><th>PL</th></tr>`;
-$('btnParse').onclick=()=>{showGains([]);
-  pasteLen=$('paste').value.length;
-  syncStore();const raw=$('paste').value,{days,problems}=parseText(raw),found={},bds=boardsIn(raw,days.some(d=>d.rounds.length)),bd=bds.at(-1)||null,twice=[];
+// your own dives in a pasted text, from your results page and from the leaderboards in it, and which of them differ from what's saved
+function ownIn(raw){
+  const {days,problems}=parseText(raw),found={},bds=boardsIn(raw,days.some(d=>d.rounds.length)),twice=[];
   // the same day more than once in one paste: the fullest copy counts, then the last one
   for(let i=0;i<days.length;i++){const k=days.findIndex((d,j)=>j>i&&d.day===days[i].day);if(k<0)continue;const a=days[i],b=days[k],A=fullDay(a),B=fullDay(b),same=A&&B?a.rounds.every((r,x)=>r.p===b.rounds[x].p&&low(r.a)===low(b.rounds[x].a)):A!==B||a.total===b.total;if(!same)twice.push(a.day);days[k]=mergeDay(a,b);days.splice(i--,1);
     if(fullDay(days[k-1]))for(let x=problems.length-1;x>=0;x--)if(/: found \d of 7/.test(problems[x])&&problems[x].startsWith(`Day #${a.day}:`))problems.splice(x,1)}
@@ -646,6 +646,10 @@ $('btnParse').onclick=()=>{showGains([]);
   problems.forEach(p=>{const m=p.match(/^Day #(\d+): found (\d) of 7/);if(m)found[m[1]]=+m[2]});
   const clash=clashes(days,n=>found[n]??null),cutN=new Set(clash.filter(c=>c.why==='cut').map(c=>c.day));
   for(let i=problems.length-1;i>=0;i--){const m=problems[i].match(/^Day #(\d+): found/);if(m&&cutN.has(+m[1]))problems.splice(i,1)}
+  return {days,problems,found,bds,clash}}
+$('btnParse').onclick=()=>{showGains([]);
+  pasteLen=$('paste').value.length;
+  syncStore();const raw=$('paste').value,{days,problems,found,bds,clash}=ownIn(raw),bd=bds.at(-1)||null;
   pending=days;
   sampleMode=$('paste').value===SAMPLE_TXT;$('pasteHelp').innerHTML='';
   if(bd&&!days.length){$('btnClear').click();openSummary(raw);if(problems.length&&bd.page)$('fsHelp').insertAdjacentHTML('afterbegin',`<div class="diag warnbox" role="alert"><b>Your own results couldn’t be read</b><ul>${problems.map(x=>`<li>${esc(x)}.</li>`).join('')}</ul><div class="muted">The leaderboard is fine. Copy your results page again, all of it, and paste it here or in Add day.</div></div>`);return}
@@ -679,7 +683,7 @@ $('btnParse').onclick=()=>{showGains([]);
     const list=willSave(),n=list.length;if(!n&&bd){$('btnClear').click();openSummary(raw);return}if(!n){$('btnClear').click();alertMsg('parseMsg','Nothing changed. The saved copy stays.',false);return}
     const wasB=lsGet(BD_KEY),wasD=lsGet(DU_KEY),picked=pickOf(clash),first=!store.days.length,pre=badgeEval(sorted());
     commit(`Saved ${n} day${n>1?'s':''}${bd&&!DEMO?' and '+lbTxt:''}.`,()=>{for(const d of list){d.rounds.forEach(r=>delete r.plq);const old=store.days.find(x=>x.day===d.day);store.days=store.days.filter(x=>x.day!==d.day);store.days.push(mergeDay(old,d,picked(d.day)))}},bd&&(()=>{bdPut(wasB);duPut(wasD);$('fsClear').click();renderFriends()}));
-    const toSum=bd&&!DEMO;if(toSum){frTab='sum';$('fsPaste').value=raw;frRead()}
+    const toSum=bd&&!DEMO;if(toSum){frTab='sum';$('fsPaste').value=raw;frRead(true)}
     if(IS_SITE)askPersist();alertMsg('parseMsg',`Saved ${n} day${n>1?'s':''}${toSum?' and '+lbTxt:''}.`,false);
     pending=[];$('preview').innerHTML='';$('paste').value='';pasteLen=0;prefillQuick();
     showGains(badgeGains(pre,badgeEval(sorted())));
@@ -1745,7 +1749,7 @@ function boardsIn(t,own){return readBoards(t).filter(r=>r.players.length&&(r.pag
 function boardOwn(r){const nm=low(r.you||meGet().lb||''),p=r.day!=null&&nm?r.players.find(p=>p.rounds&&low(p.name)===nm):null,old=store.days.find(d=>d.day===r.day);if(!p||old&&fullDay(old))return null;
   return parseText(`KRILLION\nDive #${r.day} complete\ntap a round for every answer\n`+p.rounds.map((x,i)=>`${i+1}\n${x.q}\n${x.p?x.a:`"${x.a}"`}\n${x.p}`).join('\n')).days.find(d=>d.rounds.length)||null}
 function openAdd(t){showView('add');$('paste').value=t;$('btnParse').click()}
-function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$('fsPaste').value=t;frRead()}
+function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$('fsPaste').value=t;frRead(true)}
 // page slide: the page you leave moves out one way while the new one comes in from the other, by the tabs' order;
 // pages without a tab sit just after the tab they open from; a new tap finishes any slide still running; off with reduced motion
 let viewOut=null;
@@ -2130,7 +2134,27 @@ function fsBoxDraw(){const m=fsSmall,v=$('fsPaste').value.trim()!=='',T=(id,on)=
 function fsBoxSet(shut){fsShut=shut;const b=$('fsIn');if(b._rv)b._rv();b.classList.toggle('hidden',shut)}
 function fsReady(txt){const ta=$('fsPaste'),was=fsSmall,go=()=>{if(ta.value.startsWith(txt))ta.value=ta.value.slice(txt.length).trimStart();fsBoxDraw()};fsSmall=true;was?go():morph($('fsIn'),go);if(TOUCH)ta.blur()}
 const FS_MS=440;
-function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;fsBoxSet(false);out.classList.add('hidden');$('fsHelp').innerHTML='';fsCalSet(false);
+// saves your own dives from a paste in Friends, and says so in words for the page. A saved dive only gets what it lacks;
+// one that differs from the paste, or isn't complete in it, is left for you to decide in Add day
+function fsOwn(t,many){syncStore();const {days,problems,clash}=ownIn(t),C=new Set(clash.map(c=>c.day)),odd=new Set(problems.map(p=>+(p.match(/^Day #(\d+)/)||[])[1])),all=a=>andList(a.map(d=>duDay(d.day))),list=[],P=[];
+  days.sort((a,b)=>a.day-b.day);clash.sort((a,b)=>a.day-b.day);
+  for(const d of days.filter(d=>!C.has(d.day)&&!odd.has(d.day)&&fullDay(d))){const o=store.days.find(x=>x.day===d.day),q=d.rounds.filter(r=>r.plq).length;d.rounds.forEach(r=>delete r.plq);
+    const n=!fullDay(o)?mergeDay(o,d):{...o,...(o.pct==null&&d.pct!=null?{pct:d.pct}:{}),...(!o.note&&d.note?{note:d.note}:{}),rounds:o.rounds.map((r,i)=>r.picks==null&&d.rounds[i].picks!=null?{...r,picks:d.rounds[i].picks}:r)};
+    if(JSON.stringify(n)!==JSON.stringify(o))list.push({n,q,add:!fullDay(o)})}
+  if(list.length){const A=list.filter(x=>x.add).map(x=>x.n),up=list.filter(x=>!x.add).map(x=>x.n),wasB=lsGet(BD_KEY),wasD=lsGet(DU_KEY),first=!store.days.length,pre=badgeEval(sorted()),s=A.length>1?'s':'',chk=A.reduce((a,d)=>a+d.rounds.filter(r=>r.chk).length,0),pl=list.reduce((a,x)=>a+(x.add?x.q:0),0);
+    commit(`Saved ${A.length?A.length>1?`${A.length} of your dives`:'your dive':'what your dive was missing'} and the leaderboard${many?'s':''}.`,()=>{for(const {n} of list){store.days=store.days.filter(x=>x.day!==n.day);store.days.push(n)}},()=>{bdPut(wasB);duPut(wasD);$('fsClear').click();renderFriends()});
+    if(IS_SITE)askPersist();prefillQuick();showGains(badgeGains(pre,badgeEval(sorted())));afterFirstSave(first);
+    const last=Math.max(...(A.length?A:up).map(d=>d.day)),go=` <button class="lnk" data-ownday="${last}">${A.length>1?'Open the latest':'Open it'}</button>`;
+    if(A.length)P.push(`<b>Your own dive${s} of ${A.length>4?`${A.length} days`:all(A)} ${s?'are':'is'} saved too</b>${s?'.':`, with ${A[0].total} points.`}${chk?` ${chk} ${chk>1?'categories are':'category is'} a guess and worth a check.`:''}${pl?` ${pl} answer${pl>1?'s look':' looks'} Polish and can be marked there.`:''}${go}`);
+    if(up.length)P.push(`Your saved dive${up.length>1?'s':''} of ${all(up)} got the details ${up.length>1?'they were':'it was'} missing.${A.length?'':go}`)}
+  const cut=days.filter(d=>!fullDay(d)&&!(C.has(d.day)&&clash.find(c=>c.day===d.day).why!=='cut')),diff=clash.filter(c=>c.why!=='cut'),look=x=>` <button class="lnk" id="fsOwnDive">${x}</button>`;
+  const twice=days.filter(d=>fullDay(d)&&!C.has(d.day)&&odd.has(d.day));
+  if(diff.length)P.push(`<b>Your own results for ${all(diff)} don’t match what’s saved</b>, so the saved copy stays for now.${look('Compare and choose')}`);
+  else if(cut.length)P.push(`<b>Your own results for ${all(cut)} aren’t complete in this paste</b>, so ${cut.every(d=>C.has(d.day))?'the saved copy stays':'they aren’t saved'}.${look('See them in Add day')}`);
+  else if(twice.length)P.push(`<b>Your own results for ${all(twice)} need a look</b>, so they aren’t saved yet: ${esc(problems.join('; '))}.${look('See them in Add day')}`);
+  else if(!days.length&&problems.length)P.push(`<b>Your own results couldn’t be read:</b> ${esc(problems.join('; '))}.${look('See them in Add day')}`);
+  return P.map(x=>`<p class="fsown" role="status">${x}</p>`).join('')}
+function frRead(handled){const t=$('fsPaste').value,out=$('fsOut');fs=null;fsBoxSet(false);out.classList.add('hidden');$('fsHelp').innerHTML='';fsCalSet(false);
   if(!t.trim()){alertMsg('fsMsg','Paste the friends leaderboard first.',true);fsLatest();return}
   const boards=readBoards(t),r=boards.at(-1),more=boards.slice(0,-1);
   if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){if(parseText(t).days.length){$('fsClear').click();openAdd(t);return}
@@ -2138,12 +2162,13 @@ function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;fsBoxSet(fal
     if(why){alertMsg('fsMsg',why,true);fsLatest();return}
     alertMsg('fsMsg','No players found in that text.',true);
     $('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;fsLatest();return}
+  const own=DEMO||handled===true||t===SAMPLE_TXT?'':fsOwn(t,more.length>0);
   // several days in one paste: the older ones are saved first, the newest is the one on screen
   const load=(r,day)=>{fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,dated:r.day,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);const S=boardIssues(r,fs.day).map(s=>more.length?`${duDay(fs.day)}: ${s}`:s);frQuestions();frPick();frFill();duStart();renderHidden();renderMe();return S};const S=more.flatMap(x=>load(x,x.day??todayNum()??BASE_DAY)).concat(load(r,r.day??todayNum()??BASE_DAY));
   $('fsHelp').innerHTML=issueHtml([...new Set(S)]);const added=fs.bdNew||0;const hid=fs.all.length-fs.players.length;
   if(!r.players.some(p=>p.rounds)&&r.page)r.warn.push('No answers in it, only scores');
   alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}${added?`, ${added} new since you last pasted this day`:''}.${more.length?` Also saved: ${more.map(x=>duDay(x.day)).join(', ')}.`:''}${r.page&&r.day==null?'':''}${!S.length&&r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,S.length+r.warn.length>0);
-  if(!DEMO&&(boards.some(boardOwn)||parseText(t).days.some(d=>!store.days.some(x=>x.day===d.day)))){$('fsHelp').innerHTML+='<p style="margin:8px 0 0">Your own dive is in there too, and it isn’t in your log yet. <button class="lnk" id="fsOwnDive">Add it</button></p>';$('fsOwnDive').onclick=()=>openAdd(t)}
+  if(own){$('fsHelp').insertAdjacentHTML('afterbegin',own);if($('fsOwnDive'))$('fsOwnDive').onclick=()=>openAdd(t);const o=$('fsHelp').querySelector('[data-ownday]');if(o)o.onclick=()=>openDay(+o.dataset.ownday)}
   out.classList.remove('hidden');if(S.length){fsSmall=false;fsBoxDraw()}else{fsReady(t);if(!still(out))out.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:FS_MS,delay:90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}duSavedLine();
   // moves the page only if the result isn't already in the upper part of the screen
   setTimeout(()=>{const e=S.length?$('fsMsg'):$('meAsk').classList.contains('hidden')?$('fsIn'):$('meAsk');if(!e.offsetParent)return;const y=e.getBoundingClientRect().top,z=S.length?y:out.getBoundingClientRect().top;if(y<0||z>innerHeight*.6)e.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})},REDUCED()?0:FS_MS)}

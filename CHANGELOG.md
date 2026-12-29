@@ -15,6 +15,7 @@ Everything opens and closes with the same movement, and the paste box in Friends
 #### Friends
 
 - **The paste box** stays after a paste, smaller, so you can paste another day right away. "Done, close the box" puts it away.
+- **Your own dive** is saved straight away when it's in a paste in Friends, and Undo takes back both.
 
 #### Everywhere
 
