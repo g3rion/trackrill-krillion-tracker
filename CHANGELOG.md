@@ -26,6 +26,15 @@ Everything opens and closes with the same movement, and the paste box in Friends
 #### Friends
 
 - **A paste that can't be read** no longer takes the summary on screen away.
+- **"Paste another day"** no longer shows under a box that's already open.
+- **A leaderboard without its date** is no longer mixed into another day from the same paste.
+- **Quoted text** with > in front of each line can be read.
+- **Paste messages** say when line breaks are missing, when it's a backup, and which day something is about.
+
+#### Everywhere
+
+- **Messages at the bottom** use the full width on phones.
+- **Restoring a backup** says how many leaderboards were added.
 
 ## 1.8.6 (23 December 2026)
 
