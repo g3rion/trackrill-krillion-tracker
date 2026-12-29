@@ -19,6 +19,7 @@ Everything opens and closes with the same movement, and the paste box in Friends
 
 #### Everywhere
 
+- **Settings** has an ✕, and pressing Settings again closes it. Both take you back to where you were.
 - **Opening and closing** move the same way: days, cards, forms, chart options, calendars and deleted rows.
 - **Icons** on the list and calendar switches, the theme, the answers view and the chart options.
 
@@ -36,6 +37,8 @@ Everything opens and closes with the same movement, and the paste box in Friends
 
 - **Messages at the bottom** use the full width on phones.
 - **Restoring a backup** says how many leaderboards were added.
+- **Badge and import windows** have an ✕, and Escape closes every window.
+- **The page you're on** no longer comes in again when you press it in the menu.
 
 ## 1.8.6 (23 December 2026)
 

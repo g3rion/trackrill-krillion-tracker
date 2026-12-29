@@ -64,9 +64,9 @@ const CHANGELOG=[
 ['1.8.7','29 Dec 2026',[
  ['New','Friends',['History|has a list and a calendar, and the calendar shows your score and place for each day']],
  ['Changed','Friends',['The paste box|stays after a paste, smaller, so you can paste another day right away. “Done, close the box” puts it away','Your own dive|is saved straight away when it’s in a paste in Friends, and Undo takes back both']],
- ['Changed','Everywhere',['Opening and closing|move the same way: days, cards, forms, chart options, calendars and deleted rows','Icons|on the list and calendar switches, the theme, the answers view and the chart options']],
+ ['Changed','Everywhere',['Settings|has an ✕, and pressing Settings again closes it. Both take you back to where you were','Opening and closing|move the same way: days, cards, forms, chart options, calendars and deleted rows','Icons|on the list and calendar switches, the theme, the answers view and the chart options']],
  ['Fixed','Friends',['A paste that can’t be read|no longer takes the summary on screen away','“Paste another day”|no longer shows under a box that’s already open','A leaderboard without its date|is no longer mixed into another day from the same paste','Quoted text|with > in front of each line can be read','Paste messages|say when line breaks are missing, when it’s a backup, and which day something is about']],
- ['Fixed','Everywhere',['Messages at the bottom|use the full width on phones','Restoring a backup|says how many leaderboards were added']]]],
+ ['Fixed','Everywhere',['Messages at the bottom|use the full width on phones','Restoring a backup|says how many leaderboards were added','Badge and import windows|have an ✕, and Escape closes every window','The page you’re on|no longer comes in again when you press it in the menu']]]],
 ['1.8.6','23 Dec 2026',[
  ['Changed','Day summary',['The paste box|shrinks away after a paste instead of vanishing, and the summary slides in below it','The calendar|highlights the days with a saved leaderboard, and only those can be picked','The page|stays where it is if the summary is already in view']]]],
 ['1.8.5','23 Dec 2026',[
@@ -969,7 +969,7 @@ function openSecret(id){const s=SECRETS.find(y=>y.id===id),day=BDG.sec[id];
   bdgShareFn=day?()=>openBadgeShare({n:s.n,c:null,l:0,txt:s.d,day}):null;
   $('bdgShare').classList.toggle('hidden',!day);showModal('bdgModal')}
 $('bdgBody').addEventListener('click',e=>{const mv=e.target.closest('#bhOld,#bhNew');if(mv){bhI=Math.max(0,Math.min(bhL.length-1,bhI+(mv.id==='bhNew'?1:-1)));bhNav();morph($('bhBody'),()=>{$('bhBody').innerHTML=bhBody()});return}const t=e.target.closest('[data-day]');if(!t)return;hideModal('bdgModal');openDay(+t.dataset.day)});
-$('bdgClose').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('click',e=>{if(e.target.id==='bdgModal')hideModal('bdgModal')});
+$('bdgClose').onclick=$('bdgX').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('click',e=>{if(e.target.id==='bdgModal')hideModal('bdgModal')});
 $('bdgShare').onclick=()=>{const f=bdgShareFn;hideModal('bdgModal');if(f)f()};
 // levels and secrets that a save added, for the line under Save
 function badgeGains(pre,post){const out=[];post.list.forEach((x,i)=>{const p=pre.list[i].lvl;if(x.lvl>p)out.push({k:'b:'+x.b.id,n:x.b.n,l:x.lvl,c:CRE[x.lvl-1],txt:`is now ${CRE[x.lvl-1]} (level ${x.lvl}) · ${x.b.f(x.b.L[x.lvl-1])}`})});
@@ -1785,11 +1785,15 @@ function subGo(b){const p=b.closest('.subs').dataset.for,m=b.dataset.sub,[box,go
   if(b.classList.contains('on')&&!(p==='friends'&&frTab==='cards'))return scrollTo(0,0);
   subOn(p,m);scrollTo(0,0);morph($(box()),()=>go(m))}
 $('nav').onclick=$('navSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sub)return subGo(b);
+  // the page that's already open: Settings closes, the others go to their top, without coming in again
+  if(b.dataset.v===curView()&&!DEMO){if(b.dataset.v==='data')return closeSet();renderAll();scrollTo({top:0,behavior:REDUCED()?'auto':'smooth'});return}
   // the example dives can be explored too; any other tab, or My stats pressed on My stats itself, closes the example
   if(DEMO&&!(b.dataset.v==='explore'||(b.dataset.v==='dash'&&curView()!=='dash')))exitDemo(true);
-  navOn(b.dataset.v);
   showView(b.dataset.v);};
-function showView(v){if(v==='data'){renderBackupInfo();}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
+let setFrom=null; // the page, its place in the menu and how far down it was
+function closeSet(){const f=setFrom||{v:'dash',nav:'dash',y:0},v=f.v==='day'&&!store.days.some(d=>d.day===dayOpen)?'hist':f.v;navCur=f.nav;viewY[v]=v===f.v?f.y:0;backTo(v);const b=[$('navSet'),document.querySelector('#nav [data-v=data]')].find(x=>x&&x.offsetParent);if(b)b.focus({preventScroll:true})}
+$('setClose').onclick=()=>closeSet();
+function showView(v){if(v==='data'){renderBackupInfo();const c=curView();if(c&&c!=='data')setFrom={v:c,nav:navCur,y:scrollY}}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
   navOn(v);
   if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='friends')renderFriends(); if(v==='badges'){renderBadgePage();} window.scrollTo(0,0)}
 function renderHdr(){const d=sorted(),N=d.length;$('hdr').textContent=DEMO?'Example · made-up dives':N?`${N} day${N>1?'s':''} · #${d[0].day}–#${d.at(-1).day}`:''}
@@ -1882,7 +1886,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}}, lsSet
 function showModal(id){const el=$(id);el.classList.remove('hidden','closing');const b=el.querySelector('.b:not(.hidden)')||el.querySelector('button');if(b)setTimeout(()=>b.focus(),30)}
 function hideModal(id){fadeHide($(id),'closing')}
 ['wnModal','instModal','moveModal','mgModal','frcModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)hideModal(id)}));
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['wnModal','instModal','moveModal','mgModal','frcModal','shareModal'].forEach(id=>{if(!$(id).classList.contains('hidden'))hideModal(id)})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('seeModal').classList.contains('hidden'))seeClose();['wnModal','instModal','moveModal','mgModal','frcModal','shareModal','bdgModal'].forEach(id=>{if(!$(id).classList.contains('hidden'))hideModal(id)})});
 
 // "Next unlock" line under the top figures
 function renderNextUnlock(N,F){const el=$('nextUnlock');const UNLOCKS=[['the score trend',0,GATE.trend],['your strengths by category',1,GATE.cat],['personal records',0,5],['the last-7-dives figure',0,GATE.avg7+1],['question types',1,GATE.sw],['the last-14-dives figure',0,GATE.prev]];
@@ -2757,7 +2761,7 @@ async function checkMoveLink(){const h=location.hash;if(!h.startsWith('#move='))
   await openMove(h.slice(6))}
 async function openMove(code){let ok;try{ok=await unpackMove(code)}catch(e){$('moveTitle').textContent='Nothing added';$('moveTxt').innerHTML=e.message==='old'?'This browser is too old to open move links. On the first device, use <b>Download backup file</b> and then <b>Import backup</b> here.':e.message==='cut'?`Only ${e.pct}% of the link arrived, so nothing was added. The chat app shortened it when it was opened. Send a backup file instead: on the other device, go to <b>Settings</b> and choose <b>Send backup</b>${IS_ANDROID?'':' or <b>Download backup file</b>'}.`:'This link is damaged, so nothing was added. Send a backup file instead: on the other device, go to <b>Settings</b> and choose <b>Send backup</b> or <b>Download backup file</b>.';$('moveGo').classList.add('hidden');$('moveNo').textContent='OK';showModal('moveModal');return}
   askImport(ok,'link')}
-$('moveNo').onclick=()=>hideModal('moveModal');
+$('moveNo').onclick=$('moveX').onclick=()=>hideModal('moveModal');
 if(IS_SITE)$('moveSec').classList.remove('hidden');
 // "Move your dives here" guide, matched to this device
 function moveGuide(){const ff=/Firefox|FxiOS/i.test(UA),samsung=/SamsungBrowser/i.test(UA),inst=STANDALONE();
