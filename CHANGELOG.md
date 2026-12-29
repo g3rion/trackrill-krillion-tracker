@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.8.7 (29 December 2026)
+
+Everything opens and closes with the same movement, and the paste box in Friends stays ready.
+
+### New
+
+#### Friends
+
+- **History** has a list and a calendar, and the calendar shows your score and place for each day.
+
+### Changed
+
+#### Friends
+
+- **The paste box** stays after a paste, smaller, so you can paste another day right away. "Done, close the box" puts it away.
+
+#### Everywhere
+
+- **Opening and closing** move the same way: days, cards, forms, chart options, calendars and deleted rows.
+- **Icons** on the list and calendar switches, the theme, the answers view and the chart options.
+
+### Fixed
+
+#### Friends
+
+- **A paste that can't be read** no longer takes the summary on screen away.
+
 ## 1.8.6 (23 December 2026)
 
 A smoother paste and a clearer calendar in Friends.
