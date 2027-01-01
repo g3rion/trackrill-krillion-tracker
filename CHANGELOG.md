@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.8.8 (2 January 2027)
+
+A living sea behind every page, as deep as your score today.
+
+### New
+
+#### Sea background
+
+- **A living sea** behind every page. Tap or click the animals and they react.
+- **Your score sets the depth:** coral reef, kelp forest, shipwreck, deep sea or trench. You start at the surface until today's dive is saved.
+- **Your answers swim along** as creatures in the colours of their tiers. Tap one to see the answer and its points.
+- **Day, night and seasons** change the light and the animals, with extras for Halloween, Christmas and New Year.
+- **"Look around the sea"** at the end of each page hides the page so you can explore.
+
+#### Settings
+
+- **Sea background** can be moving, still or off.
+- **Detail** adjusts to how smoothly the app runs, or you pick low, medium or high.
+- **Graphics acceleration:** a line shows whether your browser uses it.
+
 ## 1.8.7 (29 December 2026)
 
 Everything opens and closes with the same movement, and the paste box in Friends stays ready.

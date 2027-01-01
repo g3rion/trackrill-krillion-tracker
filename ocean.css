@@ -1,0 +1,187 @@
+/* The sea floor behind the pages. Everything that moves all the time only uses transform and opacity,
+   so the browser can move it without redrawing the page. */
+#sea{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;pointer-events:none;user-select:none;transition:opacity .5s ease;
+ --w1:#c9eef7;--w2:#8fd3e8;--w3:#4aa5c9;--far:#6fbdd7;--far2:#5aaeca;--wh:#5aa9c6;--sand:#f1dfb6;--sand2:#dcc28c;--rock:#7f97a8;--rock2:#667f92;--ray:rgba(255,255,255,.5);--speck:rgba(255,255,255,.85);--glow:rgba(255,255,255,0);
+ --k1:#3f9a63;--k2:#2f7f52;--c1:#ff8a5c;--c2:#ffc24d;--c3:#ee5f7f;--fa:#ff8f3f;--fa2:#fff3df;--fb:#ffd23f;--fb2:#3d6fd0;--fs:#3f78b5;--fs2:#bfe0f5;--j:#f3a8d0;--oct:#d9604f;--oct2:#b8473a}
+#sea.swap{opacity:0}
+#sea[data-t=dawn]{--w1:#ffe3d2;--w2:#efc6cb;--w3:#7fadcd;--far:#a5b6d2;--far2:#8aa5c8;--wh:#8ea0c4;--sand:#efd6b8;--sand2:#d6b592;--ray:rgba(255,238,205,.6)}
+#sea[data-t=dusk]{--w1:#fbcfae;--w2:#c598bb;--w3:#5f6fa8;--far:#8f7fb2;--far2:#7a72ab;--wh:#7f74ac;--sand:#d9b898;--sand2:#b99478;--rock:#6f7396;--rock2:#5b5f83;--ray:rgba(255,205,150,.45)}
+#sea[data-t=night]{--w1:#416f9d;--w2:#2d5484;--w3:#1b3865;--far:#254878;--far2:#1f3f6c;--wh:#1f416f;--sand:#7f94b2;--sand2:#637a9b;--rock:#3f587b;--rock2:#324868;--ray:transparent;--speck:rgba(190,235,255,.8);--glow:rgba(110,230,255,.55);--k1:#2f7d74;--k2:#24665f;--j:#8fe3ff;--fs:#7fa5d6;--fs2:#d2e6fb}
+[data-mode=dark] #sea{--w1:#14506a;--w2:#0d384d;--w3:#082431;--far:#0f4257;--far2:#0c3749;--wh:#1b5167;--sand:#4b5a5c;--sand2:#3a484b;--rock:#2c4350;--rock2:#223641;--ray:rgba(160,225,245,.14);--speck:rgba(190,230,240,.5);
+ --k1:#2a7a57;--k2:#1f6247;--c1:#c9653f;--c2:#c08f35;--c3:#b44660;--fa:#dd7730;--fa2:#eddcc2;--fb:#d6ad30;--fb2:#355fae;--fs:#5b95c9;--fs2:#a8cfe8;--j:#c987ac;--oct:#b24d40;--oct2:#93392f}
+[data-mode=dark] #sea[data-t=dawn]{--w1:#4a3a55;--w2:#27405a;--w3:#0f2738;--far:#2f4461;--far2:#253a55;--wh:#3c5273;--sand:#5a5558;--sand2:#474448;--ray:rgba(255,205,170,.13)}
+[data-mode=dark] #sea[data-t=dusk]{--w1:#532f49;--w2:#302f55;--w3:#131c36;--far:#3a3460;--far2:#2f2c55;--wh:#463f70;--sand:#554a55;--sand2:#433b48;--ray:rgba(255,170,120,.1)}
+[data-mode=dark] #sea[data-t=night]{--w1:#0c2440;--w2:#08182b;--w3:#050d19;--far:#0d2440;--far2:#0a1d35;--wh:#17365a;--sand:#26364b;--sand2:#1c2a3c;--rock:#1a2a3f;--rock2:#142134;--ray:transparent;--speck:rgba(140,225,255,.6);--k1:#1d5f59;--k2:#164b47;--c1:#9c5160;--c2:#7a6aa8;--c3:#8c4684;--j:#76cfee;--fs:#4f7fb4;--fs2:#9cc3e6}
+/* seasons */
+#sea[data-s=spring]{--k1:#5bb060;--k2:#43944c;--c1:#ff9fc0;--c2:#ffd3e2;--c3:#c98be8;--speck:rgba(235,255,190,.9)}
+#sea[data-s=autumn]{--k1:#c98a35;--k2:#a9672a;--c1:#e0693a;--c2:#e8ad3c;--c3:#a8453a}
+#sea[data-s=winter]{--k1:#4f9a94;--k2:#3c7f7d;--c1:#9fc3ee;--c2:#e9f3fc;--c3:#8f9fe0}
+[data-mode=dark] #sea[data-s=spring],#sea[data-s=spring][data-t=night]{--k1:#3c8049;--k2:#2e693b;--c1:#c76f93;--c2:#d6a2b8;--c3:#8f60ad;--speck:rgba(205,240,150,.55)}
+[data-mode=dark] #sea[data-s=autumn],#sea[data-s=autumn][data-t=night]{--k1:#93642a;--k2:#784a20;--c1:#a54e2e;--c2:#a97c2c;--c3:#7c342e}
+[data-mode=dark] #sea[data-s=winter],#sea[data-s=winter][data-t=night]{--k1:#33706d;--k2:#28595a;--c1:#6a8fbe;--c2:#a9c1d8;--c3:#6470ae}
+#sea *{box-sizing:border-box}#sea svg{display:block;overflow:visible}
+#sea>div,#sea .c,#sea .k,#sea .at{position:absolute}
+#sea .water{inset:0;background:linear-gradient(color-mix(in srgb,var(--w1),var(--m1) var(--mp)),color-mix(in srgb,var(--w2),var(--m2) var(--mp)) 45%,color-mix(in srgb,var(--w3),var(--m3) var(--mp)))}
+#sea .back{color:var(--far)}
+#sea .rays{top:0}
+#sea .back,#sea .floor{left:0;bottom:0;width:100%}
+#sea .c{left:0;top:0;will-change:transform}
+#sea .c.res{top:auto;will-change:auto}
+#sea .k{bottom:0;left:0;transform-origin:50% 100%}#sea .k>.k{bottom:calc(100% - 3px)}
+#sea .tail{position:absolute;transform-origin:100% 50%}
+#sea .halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);transition:opacity .4s}
+#sea .speck{position:absolute;border-radius:50%;background:var(--speck)}
+#sea .net{left:-12%;opacity:.24}
+#sea .net.n2{opacity:.15}[data-mode=dark] #sea .net{opacity:.1}
+#sea .puff{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}#sea .do .puff{transform:scale(1.55)}
+/* every level has its own water: turquoise reef, green kelp forest, grey-blue wreck, indigo deep, black trench */
+#sea{--mp:0%;--m1:#000;--m2:#000;--m3:#000;--k3:#8fc05a;--c4:#8f6fe0;--c5:#37c6b4;--cl:#141c33;--cl2:#1d2743}
+#sea[data-z="1"]{--mp:55%;--m1:#c8fbf2;--m2:#5fe0d8;--m3:#16a6c4;--sand:#fbeecb;--rock:#8d7f98;--rock2:#74677f}
+#sea[data-z="2"]{--mp:74%;--m1:#e4efa0;--m2:#7fb56a;--m3:#2b6b4f;--far:#5d9a68;--far2:#4b875b;--wh:#4d8a62;--sand:#c9bd8a;--sand2:#a89a66;--rock:#6e7a66;--rock2:#586452;--k1:#8a9a2f;--k2:#5f7022;--k3:#c3b545}
+#sea[data-z="3"]{--mp:70%;--m1:#7fb0c4;--m2:#3f7590;--m3:#1d4459;--far:#4b7f97;--far2:#3f7089;--wh:#4a7d95;--sand:#a9a78f;--sand2:#8a8972;--rock:#54697a;--rock2:#435666}
+#sea[data-z="4"]{--mp:100%;--m1:#193a86;--m2:#102461;--m3:#08113a;--wh:#1a3675;--sand:#333f6b;--sand2:#28335c;--rock:#212c58;--rock2:#192348}
+#sea[data-z="5"]{--mp:100%;--m1:#150f2a;--m2:#0b0817;--m3:#1c0d16;--wh:#241c40;--sand:#3a2c38;--sand2:#2a1f2a;--rock:#33283a;--rock2:#261d2e;--cl:#0b0815;--cl2:#1a1230}
+#sea[data-t=dawn]:is([data-z="1"],[data-z="2"],[data-z="3"]){--mp:42%}#sea[data-t=dusk]:is([data-z="1"],[data-z="2"],[data-z="3"]){--mp:34%}
+#sea[data-t=dusk][data-z="2"],#sea[data-t=dawn][data-z="2"]{--mp:52%}
+
+#sea[data-t=night][data-z="1"]{--mp:58%;--m1:#1d5f86;--m2:#133f6c;--m3:#0b2450;--sand:#7c90ae;--rock:#3f4a72;--rock2:#323b5f;--c1:#a34d7c;--c2:#a8763f;--c3:#8d3f8f;--c4:#5a4bb0;--c5:#1f8390}
+#sea[data-t=night][data-z="2"]{--mp:72%;--m1:#245a50;--m2:#123c38;--m3:#081f22;--far:#1b4a44;--far2:#16403b;--wh:#1b4a44;--sand:#4c6257;--sand2:#3b4f46;--rock:#33483f;--rock2:#283a33;--k1:#3f5f33;--k2:#2c4726;--k3:#6d8a45}
+#sea[data-t=night][data-z="3"]{--mp:72%;--m1:#1c3a55;--m2:#10263c;--m3:#071320;--far:#1c3a55;--far2:#173149;--wh:#1c3a55;--sand:#4a5b6c;--sand2:#3a4a59;--rock:#2a3a4c;--rock2:#20303f}
+#sea[data-t=night][data-z="4"]{--m1:#10214f;--m2:#0a1538;--m3:#050a20}
+[data-mode=dark] #sea[data-z="1"]:not([data-t=night]){--mp:40%;--m1:#13706f;--m2:#0c5562;--m3:#083a4c;--sand:#6d6a5c;--rock:#443f54;--rock2:#373246;--c4:#6a50b0;--c5:#25877c}
+[data-mode=dark] #sea[data-z="2"]{--mp:66%;--m1:#33502a;--m2:#1b3a28;--m3:#0c211a;--far:#234a34;--far2:#1c3e2b;--wh:#234a34;--sand:#494a36;--sand2:#393a29;--rock:#2f3a30;--rock2:#252f27;--k1:#5b6a26;--k2:#414e1b;--k3:#857d34}
+[data-mode=dark] #sea[data-z="3"]{--mp:66%;--m1:#1c3f50;--m2:#112a38;--m3:#08161f;--far:#1c3f50;--far2:#173543;--sand:#474c49;--sand2:#383d3a;--rock:#25333f;--rock2:#1c2832}
+[data-mode=dark] #sea[data-t=night]:is([data-z="1"],[data-z="2"],[data-z="3"]){--mp:52%;--m1:#0c2a3e;--m2:#071b2b;--m3:#040d18;--sand:#2f3d4c}
+[data-mode=dark] #sea[data-z="4"]{--m1:#10235a;--m2:#0a163e;--m3:#050a22}
+#sea[data-z="2"][data-s=autumn]{--k1:#b0812b;--k2:#83591c;--k3:#dcae45}#sea[data-z="2"][data-s=spring]{--k1:#93b23a;--k2:#64862a;--k3:#d3d45a}#sea[data-z="2"][data-s=winter]{--k1:#6f8a5e;--k2:#4f6a49;--k3:#a9b27a}
+/* Halloween week: the water itself turns odd */
+#sea[data-h=pumpkin] .dim{opacity:.34!important;background:linear-gradient(#5a1f8a,#1d0a36 60%,#7a3208)}
+#sea[data-h=pumpkin][data-t]{--s1:#2a1748;--s2:#e0752e;--v1:#6b3f78;--v2:#4a2f68;--v3:#332353;--v4:#1a1236}
+#sea .pale{--k1:color-mix(in srgb,var(--far) 80%,var(--kk));--k2:color-mix(in srgb,var(--far) 84%,#3a4a18);--k3:color-mix(in srgb,var(--far) 74%,var(--kk))}#sea{--kk:#a5ac4c}#sea[data-s=autumn]{--kk:#c08a3a}
+#sea .lean{position:absolute;transform-origin:50% 100%}#sea .lean svg{overflow:visible}
+#sea .mw{position:absolute}#sea .mw.far{left:60px;top:-14px;transform-origin:50% 100%}#sea .mw.near{left:58px;top:52px;transform-origin:50% 0}
+#sea .ear{position:absolute;top:22px}#sea .ear.l{left:-14px;transform-origin:100% 60%}#sea .ear.r{left:72px;transform-origin:0 60%}
+#sea .lamp{position:absolute;left:15px;top:4px;width:16px;height:10px;border-radius:50%;background:radial-gradient(closest-side,#e8fbff 30%,#59c8ff 55%,transparent)}
+#sea .lamp::before{content:"";position:absolute;inset:-13px;border-radius:50%;background:radial-gradient(closest-side,rgba(80,190,255,.6),transparent)}
+#sea .warm{border-radius:50%;background:radial-gradient(closest-side,rgba(255,110,40,.42),rgba(255,70,40,.12) 60%,transparent)}
+#sea .twk{position:absolute;opacity:.9}#sea .twk:nth-of-type(2n){opacity:0}
+#sea .swirl{position:absolute;left:0;top:0;width:220px;height:220px}
+#sea .egg{position:absolute;border-radius:50%;background:#ffa3c4;box-shadow:0 0 6px rgba(255,170,205,.8)}
+#sea[data-h=pumpkin][data-t=night]{--s1:#160d33;--s2:#8a3f3a}
+/* less light further down */
+#sea .dim{inset:0;background:linear-gradient(#0a3a86,#040c26 80%);opacity:0}
+#sea:is([data-z="4"],[data-z="5"]){--j:#8fe3ff;--speck:rgba(190,235,255,.75)}
+#sea .halo.tier{opacity:.42}
+#sea .smoke{position:absolute;left:58px;bottom:112px;width:50px;height:120px;background:radial-gradient(closest-side,rgba(190,180,210,.5),transparent);transform-origin:50% 100%}#sea .smoke.s2{left:8px;bottom:82px;height:90px;width:44px}
+#sea .say{position:absolute;left:0;top:0;z-index:2;padding:8px 14px;border-radius:16px;background:color-mix(in srgb,var(--card) 58%,transparent);-webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5);color:var(--ink);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,20,50,.18);font-size:14px;font-weight:500;line-height:1.35;text-wrap:balance;width:max-content;max-width:min(300px,calc(100vw - 16px));transform-origin:50% 100%}[data-mode=dark] #sea .say{border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)}#sea .say b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+#sea .do .smoke{background:radial-gradient(closest-side,rgba(255,150,80,.75),transparent)}
+/* the surface */
+#sea{--s1:#6cbdee;--s2:#d5f0fb;--orb:#fff3b0;--v1:#7cc8e2;--v2:#4aa9cf;--v3:#2f8fba;--v4:#14608c}
+#sea[data-t=dawn]{--s1:#9cb8dd;--s2:#ffd9bd;--orb:#fff0c2;--v1:#c3b3c8;--v2:#8fa6c8;--v3:#6b90b8;--v4:#3d668f}
+#sea[data-t=dusk]{--s1:#6d62a6;--s2:#ffb184;--orb:#ffd98a;--v1:#a988ae;--v2:#7a74a8;--v3:#5a6298;--v4:#363f74}
+#sea[data-t=night]{--s1:#122450;--s2:#3d5f91;--orb:#f3f1dc;--v1:#335581;--v2:#26446f;--v3:#1c365d;--v4:#102344}
+[data-mode=dark] #sea{--s1:#123f5c;--s2:#2b6a83;--orb:#f0dc92;--v1:#235c74;--v2:#1b4c63;--v3:#143d52;--v4:#0a2635}
+[data-mode=dark] #sea[data-t=dawn]{--s1:#2b3656;--s2:#7f5b5c;--v1:#4d4f69;--v2:#38465f;--v3:#2a3b53;--v4:#142235}
+[data-mode=dark] #sea[data-t=dusk]{--s1:#2b2547;--s2:#7c4746;--v1:#4c3b5c;--v2:#383355;--v3:#2a2b4a;--v4:#15182f}
+[data-mode=dark] #sea[data-t=night]{--s1:#070f24;--s2:#162c4c;--orb:#d9d8c4;--v1:#172f4d;--v2:#11263f;--v3:#0c1d33;--v4:#060f1d}
+#sea .sky{inset:0;background:linear-gradient(var(--s1),var(--s2) 82%)}
+#sea .orb{position:absolute;width:74px;height:74px}
+#sea .cloud{position:absolute;opacity:.75}[data-mode=dark] #sea .cloud,#sea[data-t=night] .cloud{opacity:.16}
+#sea .orb.moon::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--orb) 28%,transparent),transparent);z-index:-1}
+#sea .disc,#sea .sunrays{position:absolute;inset:0;border-radius:50%}#sea .disc{background:var(--orb);box-shadow:0 0 50px 14px color-mix(in srgb,var(--orb) 45%,transparent)}
+#sea .sunrays{inset:-46px;background:repeating-conic-gradient(color-mix(in srgb,var(--orb) 55%,transparent) 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 50%,#000 56%,transparent 96%);mask:radial-gradient(closest-side,transparent 50%,#000 56%,transparent 96%);opacity:.55;transition:opacity .5s}
+#sea .orb .disc{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}#sea .orb.do .disc{transform:scale(1.14)}#sea .orb.do .sunrays{opacity:1}
+#sea .aurora{left:0;top:0;opacity:.6}
+#sea .isle .beam{position:absolute;left:69px;top:4px;width:300px;height:32px;transform-origin:0 50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='rgb(255,244,180)' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='rgb(255,244,180)' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath d='M0 44L100 0V100L0 56z' fill='url(%23g)'/%3E%3C/svg%3E") 0 0/100% 100%;transition:opacity .3s}#sea .isle.dark .beam{opacity:0!important;visibility:hidden}
+#sea .wing{position:absolute;transform-origin:70% 100%}#sea .nw{left:10px;top:-11px}#sea .fw{left:19px;top:-8px}
+#sea .cloud svg path{transition:fill .5s}#sea .cloud.do svg path{fill:#a9b7c6}
+#sea .drop,#sea .rain,#sea .spark,#sea .feather,#sea .meteor{position:absolute}#sea .drop{border-radius:50%;background:rgba(235,250,255,.9)}#sea .rain{width:2px;height:14px;border-radius:2px;background:#cfe9f7}
+#sea .spark{border-radius:50%;background:#8ff4ff;box-shadow:0 0 8px 2px rgba(110,235,255,.7)}#sea .feather{width:16px;height:6px;border-radius:80% 20% 80% 20%;background:#fff}
+#sea .meteor{width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);transform-origin:0 50%}
+#sea .puffs{position:absolute;left:88px;top:22px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.75);opacity:0}
+#sea .hop{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box}#sea .do .hop{transform:translateY(-16px) rotate(-8deg)}
+#sea .cone{position:absolute;left:122px;top:14px;width:190px;height:86px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='rgb(255,246,190)' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='rgb(255,246,190)' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath d='M0 42L100 0V100L0 58z' fill='url(%23g)'/%3E%3C/svg%3E") 0 0/100% 100%}
+#sea .prop{position:absolute;left:4px;top:38px;width:7px;height:32px;border-radius:50%;background:#8a93a0}
+#sea .eelbox{overflow:hidden}#sea .eelin{transform:translateX(-76px);transition:transform .7s cubic-bezier(.3,1.1,.5,1)}#sea .do .eelin{transform:none}
+#sea .blink{opacity:0}#sea .bl .blink{opacity:1}
+#sea{--lev:#173f68}[data-mode=dark] #sea{--lev:#12304f}
+#sea .wave{left:-200px;bottom:0;fill:var(--v1)}#sea .wave svg{fill:inherit}#sea .w2{fill:var(--v2)}#sea .w3{fill:var(--v3)}
+#sea .line{position:absolute;left:182px;top:52px;transition:transform 1s cubic-bezier(.3,1.2,.5,1)}#sea .haul{opacity:0;transition:opacity .2s .1s}#sea .do .line{transform:translateY(-62px)}#sea .do .haul{opacity:1}
+#seaCap{position:fixed;top:16px;left:calc(var(--side,0px) + 16px);z-index:6;margin:0;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--sub);font-size:14px;line-height:1.3;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}#seaCap b{color:var(--ink)}
+.seapeek #seaCap{opacity:1;visibility:visible}
+@media (max-width:700px){#seaCap{top:66px;left:10px;right:166px;padding:6px 14px;font-size:13px}}
+#sea .leaf{border-radius:0 70% 0 70%;background:#d98a35}#sea .leaf:nth-child(3n){background:#b8502e}#sea .leaf:nth-child(3n+1){background:#e2b13c}
+#sea .bub{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.22)}
+#sea .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.7);width:60px;height:60px;margin:-30px 0 0 -30px}
+#sea .ink{position:absolute;border-radius:50%;background:#2b2140}
+#sea .octo path,#sea .octo ellipse.b{transition:fill .6s ease}
+#sea .claw,#sea .lid,#sea .gem,#sea .ten,#sea .lure{transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .35s}
+#sea .claw,#sea .lid,#sea .ten{transform-box:fill-box}
+#sea .claw{transform-origin:50% 100%}#sea .do .claw.l{transform:rotate(-24deg) translateY(-7px)}#sea .do .claw.r{transform:rotate(24deg) translateY(-7px)}
+#sea .lid{transform-origin:0 100%}#sea .do .lid{transform:rotate(-38deg)}#sea .gem{opacity:0}#sea .do .gem{opacity:1;transform:translateY(-7px)}
+#sea .ten{transform-origin:50% 100%}#sea .do .ten{transform:scale(.5,.25)}
+#sea .do .halo{opacity:1!important}
+@media (prefers-reduced-motion:no-preference){
+ #sea.go:not([data-l="0"]) .rays{animation:seaRay 14s ease-in-out infinite alternate}
+ #sea.go .k{animation:seaSway var(--d,5s) ease-in-out var(--o,0s) infinite alternate}
+ #sea.go .tail{animation:seaTail var(--d,.5s) ease-in-out infinite alternate}
+ #sea.go .bob{animation:seaBob var(--d,3s) ease-in-out var(--o,0s) infinite alternate}
+ #sea.go .puls{animation:seaPuls 2.2s ease-in-out infinite alternate}
+ #sea.go .flap{animation:seaFlap 1.9s ease-in-out infinite alternate}
+ #sea.go .pad{animation:seaPad 1.5s ease-in-out infinite alternate}
+ #sea.go .brth{animation:seaBrth 2.6s ease-in-out infinite alternate}
+ #sea.go .tw1{animation:seaTw 1.6s ease-in-out infinite alternate}#sea.go .tw2{animation:seaTw 1.6s ease-in-out -1.6s infinite alternate}
+ #sea.go .wig{animation:seaWig .32s ease-in-out var(--o,0s) infinite alternate}
+ #sea.go .n1{animation:seaNet 11s ease-in-out infinite alternate}#sea.go .n2{animation:seaNet 17s ease-in-out infinite alternate-reverse}
+ #sea.go .wing{animation:seaWing 4.6s linear var(--o,0s) infinite}#sea.go .sunrays{animation:seaSpin 60s linear infinite}#sea.go .aurora{animation:seaAur 13s ease-in-out infinite alternate}
+ #sea.go .beam{animation:seaBeam 9s linear infinite}#sea.go .puffs{animation:seaPuff 3.9s ease-out infinite}#sea.go .prop{animation:seaTail .16s linear infinite alternate}
+ #sea.go:not([data-l="0"]) .lean{animation:seaLean var(--d,6s) ease-in-out var(--o,0s) infinite alternate}#sea.go .mw{animation:seaMw 1.7s ease-in-out infinite alternate}#sea.go .mw.far{animation-name:seaMf}
+ #sea.go .ear{animation:seaEar .9s ease-in-out infinite alternate}#sea.go .ear.r{animation-name:seaEar2}#sea.go .lamp{animation:seaBlink 2.4s linear var(--o,0s) infinite}
+ #sea.go .twk{animation:seaTwk 3.2s ease-in-out var(--o,0s) infinite}
+ #sea.go .swirl{animation:seaSwirl 9s linear calc(var(--o)*1.500) infinite}#sea.go .egg{animation:seaRise var(--d,16s) linear var(--o,0s) infinite}
+ #sea.go .rock{animation:seaRock var(--d,3.4s) ease-in-out infinite alternate}
+ #sea.go .w1{animation:seaWave 9s linear infinite}#sea.go .w2{animation:seaWave 7s linear infinite reverse}#sea.go .w3{animation:seaWave 5.5s linear infinite}
+ #sea.go .cloud{animation:seaCloud var(--d,50s) ease-in-out var(--o,0s) infinite alternate}#sea.go .smoke{animation:seaSmoke 3.2s ease-out infinite}#sea.go .s2{animation-delay:-1.5s}
+ #sea.go .fall{animation:seaFall var(--d,18s) linear var(--o,0s) infinite}
+}
+@keyframes seaLean{from{transform:skewX(-2.4deg)}to{transform:skewX(2.4deg)}}
+@keyframes seaMw{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}@keyframes seaMf{from{transform:scaleY(-.25)}to{transform:scaleY(1)}}
+@keyframes seaEar{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}@keyframes seaEar2{from{transform:rotate(22deg)}to{transform:rotate(-26deg)}}
+@keyframes seaBlink{0%,46%{opacity:1}50%,60%{opacity:.05}64%,84%{opacity:1}87%,93%{opacity:.05}96%,100%{opacity:1}}
+@keyframes seaTwk{0%{opacity:0;transform:scale(0) rotate(-40deg)}16%{opacity:1;transform:scale(1.15) rotate(10deg)}24%{opacity:.75;transform:scale(.8) rotate(20deg)}32%{opacity:1;transform:scale(1) rotate(35deg)}48%,100%{opacity:0;transform:scale(0) rotate(80deg)}}
+@keyframes seaSwirl{to{transform:rotateY(360deg)}}
+@keyframes seaRise{from{transform:translate(0,104vh)}25%{transform:translate(-12px,78vh)}50%{transform:translate(8px,50vh)}75%{transform:translate(-10px,22vh)}to{transform:translate(0,-6vh)}}
+@keyframes seaRay{from{opacity:.1}to{opacity:1}}
+@keyframes seaSway{from{transform:rotate(calc(var(--a,4deg)*-1))}to{transform:rotate(var(--a,4deg))}}
+@keyframes seaTail{from{transform:scaleX(1) skewY(-7deg)}to{transform:scaleX(.72) skewY(7deg)}}
+@keyframes seaWig{from{transform:skewY(-5deg)}to{transform:skewY(5deg)}}
+@keyframes seaNet{from{transform:translateX(-4%) skewX(-6deg)}to{transform:translateX(4%) skewX(6deg)}}
+@keyframes seaRock{from{transform:translateY(3px) rotate(-2.2deg)}to{transform:translateY(-4px) rotate(2.2deg)}}
+@keyframes seaWave{from{transform:none}to{transform:translateX(100px)}}
+@keyframes seaCloud{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+@keyframes seaSmoke{from{opacity:0;transform:scale(.4)}30%{opacity:1}to{opacity:0;transform:translateY(-70px) scale(1.5)}}
+@keyframes seaWing{0%,12%,24%,36%,48%{transform:scaleY(1);animation-timing-function:ease-in}6%,18%,30%,42%{transform:scaleY(-.55);animation-timing-function:ease-out}56%,88%{transform:scaleY(.5)}94%{transform:scaleY(.7)}100%{transform:scaleY(1)}}
+@keyframes seaSpin{to{transform:rotate(360deg)}}
+@keyframes seaAur{from{transform:translateX(-7%);opacity:.3}to{transform:translateX(7%);opacity:.75}}
+@keyframes seaBeam{0%{transform:scaleX(1);opacity:.9}22%{transform:scaleX(.05);opacity:.4}50%{transform:scaleX(-1);opacity:.9}72%{transform:scaleX(-.05);opacity:.4}100%{transform:scaleX(1);opacity:.9}}
+@keyframes seaPuff{from{opacity:.8;transform:scale(.4)}to{opacity:0;transform:translate(-34px,-46px) scale(2)}}
+@keyframes seaBob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes seaPuls{from{transform:scale(1.04,.93)}to{transform:scale(.93,1.06)}}
+@keyframes seaFlap{from{transform:scaleY(1)}to{transform:scaleY(.62)}}
+@keyframes seaPad{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+@keyframes seaBrth{from{transform:scale(1)}to{transform:scale(1.03,.96)}}
+@keyframes seaTw{from{opacity:.25}to{opacity:1}}
+@keyframes seaFall{from{transform:translate(0,-6vh)}25%{transform:translate(12px,20vh)}50%{transform:translate(-4px,48vh)}75%{transform:translate(14px,76vh)}to{transform:translate(0,104vh)}}
+/* room at the end of every page to see the sea floor */
+#seaEnd{height:210px;display:flex;justify-content:center;align-items:flex-start;padding-top:18px}
+.sea-off #seaEnd{display:none}
+.seabtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.seabtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.seabtn:hover{border-color:var(--acc);color:var(--acc)}}
+#seaBack{position:fixed;top:16px;right:16px;z-index:6;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+@media (max-width:700px){#seaEnd{height:200px}#seaBack{top:66px;right:10px}}
+main>section,#seaEnd{transition:opacity .35s ease,visibility .35s}
+.seapeek main>*:not(#toast):not(#bdgPop){opacity:0;visibility:hidden}.seapeek{overflow:hidden}.seapeek #seaBack{opacity:1;visibility:visible}
+/* the few lines that sit straight on the page need a surface of their own over the sea */
+body:not(.sea-off) :is(#dashMore,#dashBody>#goalNew):not(:empty){background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%}
+@media (prefers-reduced-motion:reduce){#sea,#sea *,main>section,#seaEnd,#seaBack,#seaCap{transition:none!important}}
