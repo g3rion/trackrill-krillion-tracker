@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.8.7 (29 December 2026)
+
+Everything opens and closes with the same movement, and the paste box in Friends stays ready.
+
+### New
+
+#### Friends
+
+- **History** has a list and a calendar, and the calendar shows your score and place for each day.
+
+### Changed
+
+#### Friends
+
+- **The paste box** stays after a paste, smaller, so you can paste another day right away. "Done, close the box" puts it away.
+- **Your own dive** is saved straight away when it's in a paste in Friends, and Undo takes back both.
+
+#### Everywhere
+
+- **Settings** has an ✕, and pressing Settings again closes it. Both take you back to where you were.
+- **Opening and closing** move the same way: days, cards, forms, chart options, calendars and deleted rows.
+- **Icons** on the list and calendar switches, the theme, the answers view and the chart options.
+
+### Fixed
+
+#### Friends
+
+- **A paste that can't be read** no longer takes the summary on screen away.
+- **"Paste another day"** no longer shows under a box that's already open.
+- **A leaderboard without its date** is no longer mixed into another day from the same paste.
+- **Quoted text** with > in front of each line can be read.
+- **Paste messages** say when line breaks are missing, when it's a backup, and which day something is about.
+
+#### Everywhere
+
+- **Messages at the bottom** use the full width on phones.
+- **Restoring a backup** says how many leaderboards were added.
+- **Badge and import windows** have an ✕, and Escape closes every window.
+- **The page you're on** no longer comes in again when you press it in the menu.
+
 ## 1.8.6 (23 December 2026)
 
 A smoother paste and a clearer calendar in Friends.

@@ -59,8 +59,14 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.8.6';
+const APP_VERSION='1.8.7';
 const CHANGELOG=[
+['1.8.7','29 Dec 2026',[
+ ['New','Friends',['History|has a list and a calendar, and the calendar shows your score and place for each day']],
+ ['Changed','Friends',['The paste box|stays after a paste, smaller, so you can paste another day right away. “Done, close the box” puts it away','Your own dive|is saved straight away when it’s in a paste in Friends, and Undo takes back both']],
+ ['Changed','Everywhere',['Settings|has an ✕, and pressing Settings again closes it. Both take you back to where you were','Opening and closing|move the same way: days, cards, forms, chart options, calendars and deleted rows','Icons|on the list and calendar switches, the theme, the answers view and the chart options']],
+ ['Fixed','Friends',['A paste that can’t be read|no longer takes the summary on screen away','“Paste another day”|no longer shows under a box that’s already open','A leaderboard without its date|is no longer mixed into another day from the same paste','Quoted text|with > in front of each line can be read','Paste messages|say when line breaks are missing, when it’s a backup, and which day something is about']],
+ ['Fixed','Everywhere',['Messages at the bottom|use the full width on phones','Restoring a backup|says how many leaderboards were added','Badge and import windows|have an ✕, and Escape closes every window','The page you’re on|no longer comes in again when you press it in the menu']]]],
 ['1.8.6','23 Dec 2026',[
  ['Changed','Day summary',['The paste box|shrinks away after a paste instead of vanishing, and the summary slides in below it','The calendar|highlights the days with a saved leaderboard, and only those can be picked','The page|stays where it is if the summary is already in view']]]],
 ['1.8.5','23 Dec 2026',[
@@ -207,12 +213,40 @@ function morph(box,change){const old=box._mo;
     if(ms)A.push(box.animate([{height:h0+'px'},{height:h1+'px'}],{duration:ms,easing:'cubic-bezier(.3,.7,.2,1)'}));
     const fin=box.animate([{opacity:0},{opacity:1}],{duration:220,delay:ms?60:0,easing:'ease-out',fill:'backwards'});A.push(fin);out.cancel();
     tm=setTimeout(()=>{if(box._mo===me)me.end()},300)},110)}
+// opening and closing, the same way everywhere: the height and the opacity move together, and a second click turns it around midway
+const EASE='cubic-bezier(.4,0,.2,1)',MOVE=300,I_SLID='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h8.2M17 7.5h3.5M3.5 16.5H7M12.3 16.5h8.2"/><circle cx="14.4" cy="7.5" r="2.6"/><circle cx="9.6" cy="16.5" r="2.6"/></svg>';
+const still=el=>REDUCED()||!el.animate||!el.offsetParent;
+// folds: .open is set at once when opening and at the end when closing, so the content is there while it moves
+function fold(d,on){if((d._to??d.open)===on)return;const h0=d.getBoundingClientRect().height;if(d._fold)d._fold();if(still(d)){d.open=on;return}
+  const A=[];let tm=0;const end=d._fold=()=>{clearTimeout(tm);A.forEach(a=>a.cancel());d.classList.remove('folding');d.style.overflow=d.style.height='';d._fold=null;d._to=undefined};
+  const run=()=>{if(d._fold!==end)return;d.style.height='';if(!on)d.classList.add('foldm');const h1=d.getBoundingClientRect().height,o={duration:MOVE,easing:EASE,fill:'both'};d.classList.remove('foldm');d.classList.toggle('folding',!on);
+    A.push(d.animate([{height:h0+'px'},{height:h1+'px'}],o),...[...d.children].filter(x=>x.tagName!=='SUMMARY').map(x=>x.animate(on?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],o)));tm=setTimeout(()=>{end();if(!on)d.open=false},MOVE)};
+  d._to=on;d.style.overflow='clip';if(!on||d.open)return run();
+  // some folds are filled when they open, so the new height is known only after that
+  d.style.height=h0+'px';d.addEventListener('toggle',run,{once:true});d.open=true}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('summary'),d=s&&s.parentNode;if(!d||d.tagName!=='DETAILS'||e.defaultPrevented||e.target.closest('a,button,input,select,textarea,label'))return;if(still(d)&&!d._fold)return;e.preventDefault();fold(d,!(d._to??d.open))});
+// shows or puts away one element; done runs once it's away or in place
+function reveal(el,on,done){const shut=el.classList.contains('hidden');if((el._on??!shut)===on){if(done&&el._on==null)done();return}
+  const K=['paddingTop','paddingBottom','marginTop','marginBottom','borderTopWidth','borderBottomWidth'],now=()=>{const c=getComputedStyle(el),o={height:el.getBoundingClientRect().height+'px',opacity:c.opacity};K.forEach(k=>o[k]=c[k]);return o},nil={height:'0px',opacity:0};K.forEach(k=>nil[k]='0px');
+  const from=shut?nil:now();if(el._rv)el._rv();el.classList.remove('hidden');const put=()=>{el.classList.toggle('hidden',!on);if(done)done()};if(still(el))return put();
+  const a=el.animate([from,on?now():nil],{duration:MOVE,easing:EASE,fill:'both'});el.style.overflow='clip';el._on=on;
+  const tm=setTimeout(()=>{el._rv();put()},MOVE);el._rv=()=>{clearTimeout(tm);a.cancel();el.style.overflow='';el._rv=null;el._on=undefined}}
+// a deleted row closes first, then the change is made
+function goneThen(el,fn){if(!el)return fn();if(el.inert)return;el.inert=true;reveal(el,false,()=>{el.inert=false;fn()})}
+// moves a box from the height it had to the one it has now
+function settle(box,h0,fade){if(box._gr)box._gr();if(still(box))return;const h1=box.getBoundingClientRect().height,A=[],o={duration:MOVE,easing:EASE};if(fade)A.push(box.animate([{opacity:0},{opacity:1}],o));
+  if(Math.abs(h1-h0)>1){box.style.overflow='clip';A.push(box.animate([{height:h0+'px'},{height:h1+'px'}],o))}const tm=setTimeout(()=>box._gr&&box._gr(),MOVE);box._gr=()=>{clearTimeout(tm);A.forEach(a=>a.cancel());box.style.overflow='';box._gr=null}}
+function grow(box,change){const h=box.getBoundingClientRect().height;change();settle(box,h)}
+// the next or previous month or day comes in from its side
+function slideIn(el,dir){if(!still(el))el.animate([{opacity:0,transform:`translateX(${dir*12}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})}
 const segOn=b=>b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
 function replay(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function alertMsg(id,t,bad){const el=$(id);el.textContent=t;el.className='msg '+(bad?'err':'ok');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 
 /* ---------- parsing ---------- */
-const tidy=(t,max=3e6,line=1000)=>String(t).slice(0,max).split(/[\r\n]+/).map(s=>s.slice(0,line*2).trim().slice(0,line)).filter(Boolean).join('\n');
+// the > in front of every line of a quoted message
+const QUOTE=/^(?:>\s*)+/;
+const tidy=(t,max=3e6,line=1000)=>String(t).slice(0,max).split(/[\r\n]+/).map(s=>s.slice(0,line*2).trim().replace(QUOTE,'').slice(0,line)).filter(Boolean).join('\n');
 const isLink=v=>v.length<5000&&/^\S*https?:\/\/\S+$/.test(v);
 function parseText(t){
   t=tidy(t);
@@ -601,9 +635,9 @@ function roundRow(r,di,ri,prefix){
 }
 const roundCols='<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>';
 const roundHead=roundCols+`<tr><th class="n">#</th><th>Question</th><th>Answer</th><th class="n">Pts</th><th>Category</th><th>PL</th></tr>`;
-$('btnParse').onclick=()=>{showGains([]);
-  pasteLen=$('paste').value.length;
-  syncStore();const raw=$('paste').value,{days,problems}=parseText(raw),found={},bds=boardsIn(raw,days.some(d=>d.rounds.length)),bd=bds.at(-1)||null,twice=[];
+// your own dives in a pasted text, from your results page and from the leaderboards in it, and which of them differ from what's saved
+function ownIn(raw){
+  const {days,problems}=parseText(raw),found={},bds=boardsIn(raw,days.some(d=>d.rounds.length)),twice=[];
   // the same day more than once in one paste: the fullest copy counts, then the last one
   for(let i=0;i<days.length;i++){const k=days.findIndex((d,j)=>j>i&&d.day===days[i].day);if(k<0)continue;const a=days[i],b=days[k],A=fullDay(a),B=fullDay(b),same=A&&B?a.rounds.every((r,x)=>r.p===b.rounds[x].p&&low(r.a)===low(b.rounds[x].a)):A!==B||a.total===b.total;if(!same)twice.push(a.day);days[k]=mergeDay(a,b);days.splice(i--,1);
     if(fullDay(days[k-1]))for(let x=problems.length-1;x>=0;x--)if(/: found \d of 7/.test(problems[x])&&problems[x].startsWith(`Day #${a.day}:`))problems.splice(x,1)}
@@ -612,6 +646,10 @@ $('btnParse').onclick=()=>{showGains([]);
   problems.forEach(p=>{const m=p.match(/^Day #(\d+): found (\d) of 7/);if(m)found[m[1]]=+m[2]});
   const clash=clashes(days,n=>found[n]??null),cutN=new Set(clash.filter(c=>c.why==='cut').map(c=>c.day));
   for(let i=problems.length-1;i>=0;i--){const m=problems[i].match(/^Day #(\d+): found/);if(m&&cutN.has(+m[1]))problems.splice(i,1)}
+  return {days,problems,found,bds,clash}}
+$('btnParse').onclick=()=>{showGains([]);
+  pasteLen=$('paste').value.length;
+  syncStore();const raw=$('paste').value,{days,problems,found,bds,clash}=ownIn(raw),bd=bds.at(-1)||null;
   pending=days;
   sampleMode=$('paste').value===SAMPLE_TXT;$('pasteHelp').innerHTML='';
   if(bd&&!days.length){$('btnClear').click();openSummary(raw);if(problems.length&&bd.page)$('fsHelp').insertAdjacentHTML('afterbegin',`<div class="diag warnbox" role="alert"><b>Your own results couldn’t be read</b><ul>${problems.map(x=>`<li>${esc(x)}.</li>`).join('')}</ul><div class="muted">The leaderboard is fine. Copy your results page again, all of it, and paste it here or in Add day.</div></div>`);return}
@@ -631,10 +669,11 @@ $('btnParse').onclick=()=>{showGains([]);
   alertMsg('parseMsg',m,problems.length+clash.length>0);
   if(days.some(d=>!d.rounds.length))$('pasteHelp').innerHTML=pasteDiag($('paste').value);
   if(tourStep==='copy'||tourStep==='paste')setTour('check');
-  if(bd)$('pasteHelp').innerHTML+=bds.map(r=>issueHtml(boardIssues(r))).join('');
+  if(bd)$('pasteHelp').innerHTML+=issueHtml(bds.flatMap(r=>boardIssues(r).map(s=>bds.length>1&&r.day!=null?`${duDay(r.day)}: ${s}`:s)));
   const lbTxt=bds.length>1?'the leaderboards':'the leaderboard',saveTxt=n=>n?`Save ${n} day${n>1?'s':''}${bd?' and '+lbTxt:''}`:bd?'Save '+lbTxt:'Keep what’s saved';
   $('preview').innerHTML=`<div class="row savebar"><button class="b" id="btnSave">${saveTxt(days.length)}</button><button class="o" id="btnDiscard">Discard</button></div>${clashHtml(clash,'this paste')}`+days.map((d,di)=>`<div style="margin-top:16px"><div class="row"><b>Day #${d.day}</b><span class="muted">${fmtDate(d.day)} · ${d.total} points${d.pct!=null?` · better than ${d.pct}%`:''}</span></div>
     <div class="tscroll">${d.rounds.length?`<table class="pv" style="margin-top:6px">${roundHead}${d.rounds.map((r,ri)=>roundRow(r,di,ri,'p')).join('')}</table>`:'<p class="muted" style="margin:6px 0 0">Score only: the answers were incomplete.</p>'}</div></div>`).join('');
+  settle($('preview'),0,true);
   const willSave=()=>pending.filter(d=>pickOf(clash)(d.day)!=='old');
   clashWire($('preview'),clash,()=>{const n=willSave().length;$('btnSave').textContent=saveTxt(n)});
   $('btnDiscard').onclick=()=>$('btnClear').click();
@@ -644,7 +683,7 @@ $('btnParse').onclick=()=>{showGains([]);
     const list=willSave(),n=list.length;if(!n&&bd){$('btnClear').click();openSummary(raw);return}if(!n){$('btnClear').click();alertMsg('parseMsg','Nothing changed. The saved copy stays.',false);return}
     const wasB=lsGet(BD_KEY),wasD=lsGet(DU_KEY),picked=pickOf(clash),first=!store.days.length,pre=badgeEval(sorted());
     commit(`Saved ${n} day${n>1?'s':''}${bd&&!DEMO?' and '+lbTxt:''}.`,()=>{for(const d of list){d.rounds.forEach(r=>delete r.plq);const old=store.days.find(x=>x.day===d.day);store.days=store.days.filter(x=>x.day!==d.day);store.days.push(mergeDay(old,d,picked(d.day)))}},bd&&(()=>{bdPut(wasB);duPut(wasD);$('fsClear').click();renderFriends()}));
-    const toSum=bd&&!DEMO;if(toSum){frTab='sum';$('fsPaste').value=raw;frRead()}
+    const toSum=bd&&!DEMO;if(toSum){frTab='sum';$('fsPaste').value=raw;frRead(true)}
     if(IS_SITE)askPersist();alertMsg('parseMsg',`Saved ${n} day${n>1?'s':''}${toSum?' and '+lbTxt:''}.`,false);
     pending=[];$('preview').innerHTML='';$('paste').value='';pasteLen=0;prefillQuick();
     showGains(badgeGains(pre,badgeEval(sorted())));
@@ -659,7 +698,7 @@ $('paste').addEventListener('paste',()=>setTimeout(()=>{if($('paste').value.trim
 let pasteLen=0;$('paste').addEventListener('input',e=>{const v=$('paste').value,grew=v.length-pasteLen;pasteLen=v.length;
   if(e.inputType==='insertFromPaste')return;
   if(grew>=40&&(/KRILLION/i.test(v)&&/(Day|Dive)\s*#\d+/i.test(v)||/friends leaderboard/i.test(v)))setTimeout(()=>$('btnParse').click(),0)});
-$('btnClear').onclick=()=>{showGains([]);$('paste').value='';pasteLen=0;$('preview').innerHTML='';$('parseMsg').textContent='';$('pasteHelp').innerHTML='';pending=[];sampleMode=false};
+$('btnClear').onclick=()=>{showGains([]);$('paste').value='';pasteLen=0;grow($('preview'),()=>{$('preview').innerHTML=''});$('parseMsg').textContent='';$('pasteHelp').innerHTML='';pending=[];sampleMode=false};
 document.addEventListener('change',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.k)return;
   if(t.dataset.k!=='p')syncStore();
@@ -714,7 +753,7 @@ function renderHist(){subOn('hist',histMode);
   // unfiltered: each day's table is built only when it is opened, so long histories stay quick
   $('histList').innerHTML=days.length?shown.map(d=>`<details data-day="${d.day}"${filt?' open':''}><summary><b class="hday">#${d.day}</b><span class="muted hdt">${fmtDate(d.day)}</span><b style="color:${TC[bearing(d.total).t]}">${d.total}</b>${d.pct!=null?`<span class="muted hpc">better than ${d.pct}%</span>`:''}${d.rounds&&d.rounds.length?'':'<span class="pill">score only</span>'}${d.note?'<span class="pill">note</span>':''}${(d.rounds||[]).some(r=>r.chk)?'<span class="pill">category check</span>':''}</summary>
     ${filt?`${noteHtml(d)}${(d.rounds||[]).some(match)?`<div class="tscroll"><table class="pv" style="margin:8px 0">${roundHead}${d.rounds.map((r,ri)=>match(r)?roundRow(r,d.day,ri,'h'):'').join('')}</table></div>`:''}${histBtns(d)}`:''}</details>`).join('')+(shown.length<days.length?`<button class="o" id="histMore" style="margin-top:10px">Show ${Math.min(HIST_STEP,days.length-shown.length)} more of ${days.length-shown.length} days</button>`:''):'<p class="muted">Nothing found.</p>';
-  if($('histMore'))$('histMore').onclick=()=>{histMax+=HIST_STEP;renderHist()};
+  if($('histMore'))$('histMore').onclick=()=>{histMax+=HIST_STEP;grow($('histList'),renderHist)};
 }
 $('histList').addEventListener('toggle',e=>{const det=e.target;if(!det.open||det.dataset.filled||det.querySelector('[data-open]'))return;
   const d=store.days.find(x=>x.day===+det.dataset.day);if(!d)return;det.dataset.filled='1';det.insertAdjacentHTML('beforeend',noteHtml(d)+dayRows(d)+histBtns(d))},true);
@@ -728,12 +767,12 @@ $('btnRotate').onclick=()=>{funNext=true;renderDash()};
 function setHistMode(m){histMode=m;subOn('hist',m);$('histCalWrap').classList.toggle('hidden',m!=='cal');$('histListWrap').classList.toggle('hidden',m==='cal');
   $('histSeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.hm===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});renderHist()}
 $('histSeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.hm!==histMode){const m=b.dataset.hm;if(m==='cal')calYM=null;histMode=m;segOn(b);morph($('histBody'),()=>setHistMode(histMode))}};
-$('calPrev').onclick=()=>{calYM--;renderCal(sorted())};$('calNext').onclick=()=>{calYM++;renderCal(sorted())};
+const calGo=k=>{calYM+=k;grow($('calGrid'),()=>renderCal(sorted()));slideIn($('calGrid'),k)};$('calPrev').onclick=()=>calGo(-1);$('calNext').onclick=()=>calGo(1);
 $('calGrid').onclick=e=>{const c=e.target.closest('[data-open]');if(c)openDay(+c.dataset.open)};
 $('calGrid').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.open){e.preventDefault();openDay(+e.target.dataset.open)}};
 $('histList').onclick=e=>{
   const o=e.target.closest('[data-open]');if(o){openDay(+o.dataset.open);return}
-  const b=e.target.closest('[data-del]');if(b&&armDel(b))deleteDay(+b.dataset.del);
+  const b=e.target.closest('[data-del]');if(b&&armDel(b))goneThen(DEMO?null:b.closest('details'),()=>deleteDay(+b.dataset.del));
 };
 
 /* ---------- edit, delete, undo ---------- */
@@ -930,7 +969,7 @@ function openSecret(id){const s=SECRETS.find(y=>y.id===id),day=BDG.sec[id];
   bdgShareFn=day?()=>openBadgeShare({n:s.n,c:null,l:0,txt:s.d,day}):null;
   $('bdgShare').classList.toggle('hidden',!day);showModal('bdgModal')}
 $('bdgBody').addEventListener('click',e=>{const mv=e.target.closest('#bhOld,#bhNew');if(mv){bhI=Math.max(0,Math.min(bhL.length-1,bhI+(mv.id==='bhNew'?1:-1)));bhNav();morph($('bhBody'),()=>{$('bhBody').innerHTML=bhBody()});return}const t=e.target.closest('[data-day]');if(!t)return;hideModal('bdgModal');openDay(+t.dataset.day)});
-$('bdgClose').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('click',e=>{if(e.target.id==='bdgModal')hideModal('bdgModal')});
+$('bdgClose').onclick=$('bdgX').onclick=()=>hideModal('bdgModal');$('bdgModal').addEventListener('click',e=>{if(e.target.id==='bdgModal')hideModal('bdgModal')});
 $('bdgShare').onclick=()=>{const f=bdgShareFn;hideModal('bdgModal');if(f)f()};
 // levels and secrets that a save added, for the line under Save
 function badgeGains(pre,post){const out=[];post.list.forEach((x,i)=>{const p=pre.list[i].lvl;if(x.lvl>p)out.push({k:'b:'+x.b.id,n:x.b.n,l:x.lvl,c:CRE[x.lvl-1],txt:`is now ${CRE[x.lvl-1]} (level ${x.lvl}) · ${x.b.f(x.b.L[x.lvl-1])}`})});
@@ -977,31 +1016,32 @@ function goalState(g,days){const now=todayNum()??days.at(-1)?.day??g.s;
     return {title:`A ${g.v}+ dive`,when:`since ${fmtShort(g.s)}`,cur:hit?`#${hit.day} ✓`:ds.length?`best ${b}`:'–',pct:hit?100:Math.min(100,b/g.v*100),ok:!!hit,note:hit?`Done with ${hit.total} on dive #${hit.day}.`:ds.length?`${g.v-b} points to go on your best since then.`:'Counts dives from the day you set it.'}}
   let run=0,best=0,hitDay=null;ds.forEach(d=>{run=d.total>=251?run+1:0;if(run>best)best=run;if(!hitDay&&run>=g.v)hitDay=d.day});
   return {title:`${g.v} Rare-or-deeper dives in a row`,when:`since ${fmtShort(g.s)}`,cur:hitDay?`#${hitDay} ✓`:`run ${run}`,pct:hitDay?100:Math.min(100,run/g.v*100),ok:!!hitDay,note:hitDay?`Done on dive #${hitDay}.`:`Logged dives scoring 251+; your current run is ${run}${best>run?`, best since then ${best}`:''}.`}}
-function renderGoals(days){const G=goalsGet();
+let gfOn=false;
+function renderGoals(days,go){const G=goalsGet();
   $('goals').innerHTML=G.length?G.map((g,i)=>{const s=goalState(g,days);return `<div class="goal"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span><b>${esc(s.title)}</b> ${esc(s.when)}</span><span style="white-space:nowrap;font-weight:600;color:${s.ok?'var(--good)':'var(--sub)'}">${esc(s.cur)}${s.ok&&!/✓/.test(s.cur)?' ✓':''}</span></div>
     <div class="bar" style="max-width:none;margin:6px 0 4px;height:8px"><i style="width:${r0(s.pct)}%;${s.ok?'background:var(--good)':''}"></i></div>
     <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span class="muted" style="font-size:12px">${esc(s.note)}</span><button class="lnk" data-gdel="${i}" style="font-size:12px;flex:none">Remove</button></div></div>`}).join('')
     :`<p class="muted" style="margin:0">No goals yet. Add one to track a target of your own. Goals look at averages, rates and single dives, never at how many days you played.</p>`;
-  const form=!$('goalForm').classList.contains('hidden');$('goalAdd').classList.toggle('hidden',G.length>=4||form);$('gGoals').classList.toggle('hidden',!G.length&&!form);$('goalNew').classList.toggle('hidden',G.length>0||form)}
+  const form=gfOn;$('goalAdd').classList.toggle('hidden',G.length>=4||form);if(go)reveal($('gGoals'),!!G.length||form);else if(!$('gGoals')._rv)$('gGoals').classList.toggle('hidden',!G.length&&!form);$('goalNew').classList.toggle('hidden',G.length>0||form)}
 function goalHint(t,days){const tot=days.map(d=>d.total),best=tot.length?Math.max(...tot):0,avg=tot.length?mean(tot):300;
   return {avg:{v:Math.min(700,Math.ceil((avg+20)/10)*10),min:5,max:700,step:5,lab:'Target average',suf:''},rate:{v:25,min:1,max:100,step:1,lab:'Target share of answers at 85+',suf:'%'},
     dive:{v:Math.min(700,Math.ceil((best+5)/10)*10),min:5,max:700,step:5,lab:'Score to reach',suf:''},run:{v:5,min:2,max:60,step:1,lab:'Dives in a row',suf:''}}[t]}
-function openGoalForm(){const days=sorted(),f=$('goalForm');f.classList.remove('hidden');$('goalAdd').classList.add('hidden');$('goalNew').classList.add('hidden');
+function openGoalForm(){const days=sorted(),f=$('goalForm');gfOn=true;$('goalAdd').classList.add('hidden');$('goalNew').classList.add('hidden');
   f.innerHTML=`<div class="gform"><label class="muted" style="font-size:13px">Goal<br><select id="gType">${Object.entries(GOAL_T).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
     <label class="muted" style="font-size:13px"><span id="gLab"></span><br><input type="number" id="gVal" inputmode="numeric" style="width:110px"> <span id="gSuf"></span></label>
     <p class="muted" id="gHelp" style="margin:0;font-size:12px"></p><div class="row"><button class="b" id="gOk">Add goal</button><button class="o" id="gCancel">Cancel</button></div><div id="gMsg" class="msg" style="margin:0"></div></div>`;
   const upd=()=>{const t=$('gType').value,h=goalHint(t,days);$('gLab').textContent=h.lab;$('gSuf').textContent=h.suf;Object.assign($('gVal'),{value:h.v,min:h.min,max:h.max,step:h.step});
     $('gHelp').textContent={avg:`For ${monthName(todayNum()??days.at(-1)?.day??BASE_DAY)}.`,rate:`For ${monthName(todayNum()??days.at(-1)?.day??BASE_DAY)}.`,dive:'Counts dives from today on.',run:'Logged dives scoring 251 or more, from today on.'}[t];$('gMsg').textContent=''};
-  $('gType').onchange=upd;upd();
-  $('gCancel').onclick=()=>{f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
+  $('gType').onchange=upd;upd();reveal(f,true);const shut=()=>{gfOn=false;reveal(f,false,()=>{f.innerHTML=''});grow($('goals'),()=>renderGoals(sorted(),true))};
+  $('gCancel').onclick=shut;
   $('gOk').onclick=()=>{const t=$('gType').value,h=goalHint(t,days),v=Number($('gVal').value);
     if(!Number.isFinite(v)||v<h.min||v>h.max||(h.step>1&&v%h.step)){alertMsg('gMsg',`Pick a whole number from ${h.min} to ${h.max}${h.step>1?` in steps of ${h.step}`:''}.`,true);return}
     if(DEMO){alertMsg('gMsg','These are example stats, so nothing can be changed here.',true);return}
-    const G=goalsGet();G.push({t,v,s:todayNum()??days.at(-1)?.day??BASE_DAY});goalsSet(G);f.classList.add('hidden');f.innerHTML='';renderGoals(sorted())};
+    const G=goalsGet();G.push({t,v,s:todayNum()??days.at(-1)?.day??BASE_DAY});goalsSet(G);shut()};
   setTimeout(()=>$('gType').focus(),30)}
 $('goalAdd').onclick=openGoalForm;
-$('goals').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if(!b||DEMO)return;const i=+b.dataset.gdel,G=goalsGet(),gone=G.splice(i,1);goalsSet(G);renderGoals(sorted());
-  showToast('Goal removed.','goal');undoSnap={fn:()=>{const H=goalsGet();H.splice(i,0,...gone);goalsSet(H);renderGoals(sorted())}}});
+$('goals').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if(!b||DEMO)return;const i=+b.dataset.gdel;goneThen(goalsGet().length>1||gfOn?b.closest('.goal'):$('gGoals'),()=>{const G=goalsGet(),gone=G.splice(i,1);goalsSet(G);renderGoals(sorted(),true);
+  showToast('Goal removed.','goal');undoSnap={fn:()=>{const H=goalsGet();H.splice(i,0,...gone);goalsSet(H);grow($('goals'),()=>renderGoals(sorted(),true))}}})});
 
 /* ---------- depth journey ---------- */
 function renderDepth(days){let m=0;const passedAt=[];days.forEach(d=>{const b=m;m+=d.total*10;LANDMARKS.forEach((l,i)=>{if(l.m>b&&l.m<=m)passedAt[i]=d.day})});
@@ -1122,7 +1162,7 @@ $('latestShare').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.leng
 let dayOpen=null, lastView='dash';
 function openDay(n){const cur=views.find(v=>!$('v-'+v).classList.contains('hidden'));if(cur&&cur!=='day'){lastView=cur;viewY[cur]=scrollY}dayOpen=n;showView('day')}
 $('dayBack').onclick=()=>{if(lastView==='hist'&&histMode==='cal'&&dayOpen!=null)calYM=ymOf(dayOpen);if(['cat','explore','dash'].includes(lastView))backTo(lastView);else showView(lastView||'dash')};
-function stepDay(k){const ds=sorted(),i=ds.findIndex(x=>x.day===dayOpen);if(i<0)return;const j=i+k;if(j>=0&&j<ds.length){dayOpen=ds[j].day;renderDay();window.scrollTo(0,0)}}
+function stepDay(k){const ds=sorted(),i=ds.findIndex(x=>x.day===dayOpen);if(i<0)return;const j=i+k;if(j>=0&&j<ds.length){dayOpen=ds[j].day;grow($('dayView'),renderDay);slideIn($('dayView'),k);window.scrollTo(0,0)}}
 $('dayPrev').onclick=()=>stepDay(-1); $('dayNext').onclick=()=>stepDay(1);
 $('latestOpen').onclick=()=>{const f=sorted().filter(x=>x.rounds&&x.rounds.length===7);if(f.length)openDay(f.at(-1).day)};
 function renderDay(){
@@ -1147,7 +1187,7 @@ function renderDay(){
     ${chips.length?`<p style="margin:0 0 6px">${chips.join(' <span class="muted">·</span> ')}</p>`:''}
     <p class="muted" style="margin:0 0 12px">Total depth of all your dives after this one: ${fk(after)}${passed.length?`. It passed ${passed.map(esc).join(', ')}`:''}</p>
     <div id="noteBox">${d.note?`<div class="note">${esc(d.note)}</div>`:''}<button class="o" id="noteEdit" style="padding:4px 10px;font-size:13px;margin:0 0 12px">${d.note?'Edit note':'Add a note'}</button></div>`;
-  const wire=()=>{$('dayShare').onclick=()=>openShare(d);$('dayEdit').onclick=()=>renderEdit(d);$('dayDel').onclick=e=>{if(armDel(e.currentTarget))deleteDay(d.day)};$('noteEdit').onclick=()=>editNote(d)};
+  const wire=()=>{$('dayShare').onclick=()=>openShare(d);$('dayEdit').onclick=()=>morph($('dayView'),()=>renderEdit(d));$('dayDel').onclick=e=>{if(armDel(e.currentTarget))deleteDay(d.day)};$('noteEdit').onclick=()=>grow($('noteBox'),()=>editNote(d))};
   if(!d.rounds||d.rounds.length!==7){$('dayView').innerHTML=h+'<p class="muted">Only the score was logged for this day, so there are no answers to show.</p>';wire();return}
   const rs=d.rounds, hasPicks=rs.some(r=>r.picks!=null);
   const ca={};CATS.forEach(c=>{const a=R.filter(r=>r.cat===c&&r.day!==d.day);if(a.length>=MINC)ca[c]=mean(a.map(r=>r.p))});
@@ -1164,10 +1204,10 @@ function editNote(d){
   $('noteBox').innerHTML=`<textarea id="noteText" maxlength="${NOTE_MAX}" style="min-height:70px;font:inherit" placeholder="A line of your own, e.g. played on the bus, knew it but timed out…">${esc(d.note||'')}</textarea>
     <div class="row" style="margin:6px 0 12px"><button class="b" id="noteSave">Save note</button><button class="o" id="noteCancel">Cancel</button><span class="muted" id="noteLeft"></span></div>`;
   const ta=$('noteText'),left=()=>{$('noteLeft').textContent=`${NOTE_MAX-ta.value.length} characters left`};left();ta.oninput=left;ta.focus();
-  $('noteCancel').onclick=renderDay;
+  const back=fn=>{const h=$('noteBox').getBoundingClientRect().height;fn();const b=$('noteBox');if(b)settle(b,h)};$('noteCancel').onclick=()=>back(renderDay);
   $('noteSave').onclick=()=>{const v=ta.value.trim().slice(0,NOTE_MAX),had=!!d.note;
-    if(v===(d.note||'')){renderDay();return}
-    commit(v?(had?'Note updated.':'Note saved.'):'Note removed.',()=>{const x=store.days.find(y=>y.day===d.day);if(!x)return;if(v)x.note=v;else delete x.note})}}
+    if(v===(d.note||'')){back(renderDay);return}
+    back(()=>commit(v?(had?'Note updated.':'Note saved.'):'Note removed.',()=>{const x=store.days.find(y=>y.day===d.day);if(!x)return;if(v)x.note=v;else delete x.note}))}}
 // edit a saved day: day number, score or rounds, better-than %
 function renderEdit(d){
   const full=d.rounds&&d.rounds.length===7, P=[0,10,30,60,85,100];
@@ -1186,7 +1226,7 @@ function renderEdit(d){
   $('dayView').innerHTML=h;window.scrollTo(0,0);
   const sel=k=>[...$('dayView').querySelectorAll(`[data-e="${k}"]`)];
   if(full)sel('p').forEach(s=>s.onchange=()=>{$('eSum').textContent=sel('p').reduce((a,x)=>a+ +x.value,0)});
-  $('eCancel').onclick=renderDay;
+  $('eCancel').onclick=()=>morph($('dayView'),renderDay);
   $('eSave').onclick=()=>{
     const n=Number($('eDay').value), pv=$('ePct').value.trim(), pct=pv===''?null:Number(pv);
     if($('eDay').value===''||!Number.isInteger(n)||n<1||n>DAY_MAX)return alertMsg('eMsg',n>DAY_MAX?'That day number is too high.':'Enter a day number of 1 or higher.',true);
@@ -1307,7 +1347,7 @@ function askImport(days,from,fr,ex){const s=[...days].sort((a,b)=>a.day-b.day),h
   if(fr)h+=`<label class="fsr"><input type="checkbox" id="impFr" checked> <span>Also add ${friendsNote(fr)}</span></label>`;
   h+=' You can undo it right after.';
   $('moveTxt').innerHTML=h+clashHtml(clash,from==='link'?'the link':'the backup');clashWire($('moveTxt'),clash);$('moveGo').classList.remove('hidden');$('moveGo').textContent='Add them';$('moveNo').textContent='Cancel';
-  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);hideModal('mgModal');const F=fr&&$('impFr').checked?fr:null;hideModal('moveModal');if(!s.length&&!F)return;mergeIn(s,`Added ${[s.length?n(s.length):'',F?(F.list.length?'friends':'your card name'):''].filter(Boolean).join(' and ')} from the ${from==='link'?'link':'backup'}.`,F,ex,pickOf(clash));showView(s.length?'dash':'friends')};showModal('moveModal')}
+  $('moveGo').onclick=()=>{if(tourStep)endTour();if(DEMO)exitDemo(true);hideModal('mgModal');const F=fr&&$('impFr').checked?fr:null;hideModal('moveModal');if(!s.length&&!F)return;mergeIn(s,`Added ${[s.length?n(s.length):'',...(F?(k=>[k?`${k} leaderboard${k===1?'':'s'}`:'',F.list.length?'friends':k?'':'your card name'])(F.boards.filter(x=>!x.off).length):[])].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')} from the ${from==='link'?'link':'backup'}.`,F,ex,pickOf(clash));showView(s.length?'dash':'friends')};showModal('moveModal')}
 $('btnReset').onclick=e=>{const b=e.target;if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=`${Tap} again to reset`;setTimeout(()=>{b.dataset.armed='';b.textContent='Delete all data'},4000);return}
   const b1=friendsSnap(),b2=extraSnap();commit('All data deleted.',()=>{store={v:DATA_V,days:seed()};if(!store.days.length){friendsClear();goalsSet([])}},()=>{b1();b2()});b.dataset.armed='';b.textContent='Delete all data';alertMsg('dataMsg','All data deleted.',false)};
 
@@ -1435,7 +1475,7 @@ let trTools=false,trZoom=null,trHist=[],trSel=null,trDays=[];
 function trGo(z){if(z)trHist.push(trZoom);else trHist=[];trZoom=z;renderTrend(sorted())}
 function trBack(){trZoom=trHist.pop()||null;if(!trZoom)trHist=[];renderTrend(sorted())}
 function renderTrend(days){
-  const N=days.length,T=$('trendTools'),O=$('trOpt');
+  const N=days.length,T=$('trBox'),O=$('trOpt');
   if(!gate('gTrend',N,GATE.trend,'The score trend')){[T,O,$('trInfo'),$('trOut')].forEach(e=>e.classList.add('hidden'));$('trendSub').textContent='';if(charts.cTrend){charts.cTrend.destroy();delete charts.cTrend}return}
   const tot=days.map(d=>d.total),sub=css('--sub'),grid=css('--line'),acc=css('--acc'),acc2=css('--acc2'),avgC=css('--good');
   let sum=0;const avail={d:1,a7:N>=GATE.avg7,a30:N>=LONG_GATE,avg:N>=GATE.avg7},on=k=>avail[k]&&trOn[k];
@@ -1448,7 +1488,7 @@ function renderTrend(days){
   if(trZoom){lo=days.findIndex(d=>d.day>=trZoom[0]);hi=days.findLastIndex?days.findLastIndex(d=>d.day<=trZoom[1]):days.reduce((a,d,i)=>d.day<=trZoom[1]?i:a,-1);if(lo<0||hi-lo<2){trZoom=null;trHist=[];lo=0;hi=N-1}}
   const vis=trDays=days.slice(lo,hi+1);
   $('trendSub').textContent=show.length===1?(show[0]==='d'?'':`: ${L[show[0]].label}`):show[0]==='d'&&show.length===2?` and ${L[show[1]].label}`:'';
-  O.classList.toggle('hidden',N<GATE.avg7);T.classList.toggle('hidden',N<GATE.avg7||!trTools);O.setAttribute('aria-expanded',trTools);$('trInfo').classList.toggle('hidden',!!trZoom||!trTools);$('trOut').classList.toggle('hidden',!trZoom);
+  O.classList.toggle('hidden',N<GATE.avg7);if(!T._rv)T.classList.toggle('hidden',N<GATE.avg7||!trTools);O.setAttribute('aria-expanded',trTools);$('trInfo').classList.toggle('hidden',!!trZoom);$('trOut').classList.toggle('hidden',!trZoom);
   $('trLines').innerHTML=Object.keys(L).filter(k=>avail[k]).map(k=>`<button class="tg${show.includes(k)?' on':''}" data-l="${k}" aria-pressed="${show.includes(k)}"><i style="background:${L[k].borderColor}"></i>${L[k].label}</button>`).join('');
   const Z=[[30,'Last 30'],[90,'Last 90']].filter(([n])=>N>n),cur=!trZoom?'all':hi===N-1&&Z.some(([n])=>n===vis.length)?String(vis.length):'';
   $('trZoom').innerHTML=(Z.length?[['all','All'],...Z.map(([n,t])=>[String(n),t]).reverse()].map(([v,t])=>`<button data-z="${v}" class="${v===cur?'on':''}" aria-pressed="${v===cur}">${t}</button>`).join(''):'');$('trZoom').classList.toggle('hidden',!Z.length);
@@ -1463,7 +1503,7 @@ function renderTrend(days){
 $('trLines').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,live=[...$('trLines').children].filter(x=>x.classList.contains('on'));
   if(b.classList.contains('on')&&live.length===1)return; // one line always stays
   trOn[k]=b.classList.contains('on')?0:1;if(!DEMO)lsSet(TR_KEY,JSON.stringify(trOn));renderTrend(sorted());$('trLines').querySelector(`[data-l="${k}"]`).focus()};
-$('trOpt').onclick=()=>{trTools=!trTools;renderTrend(sorted())};
+$('trOpt').onclick=()=>{trTools=!trTools;$('trOpt').setAttribute('aria-expanded',trTools);reveal($('trBox'),trTools)};
 $('gTrend').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const ds=sorted(),z=b.dataset.z;if(z==='out')trBack();else trGo(z==='all'?null:[ds.at(-(+z)).day,ds.at(-1).day])});
 if(!TOUCH)$('cTrend').addEventListener('dblclick',()=>{if(trZoom)trGo(null)});
 {const cv=$('cTrend'),X=e=>e.clientX-cv.getBoundingClientRect().left;cv.style.touchAction='pan-y';let pid=null;
@@ -1504,7 +1544,7 @@ function exQuestions(days,full){const f=exF,q=f.q.trim().toLowerCase(),R=allRoun
   $('xView').classList.toggle('hidden',!missed.length);$('xView').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===exView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('xView').lastChild.textContent=`Got away (${missed.length})`;
   $('xAll').classList.toggle('hidden',away);$('xAway').classList.toggle('hidden',!away);if(away)return exAway(R,missed);
   $('xSearch').value!==f.q&&($('xSearch').value=f.q);$('xTier').value=f.tier;$('xCat').value=f.cat;$('xFmt').value=f.fmt;$('xPl').checked=f.pl;$('xSort').value=f.sort;$('xReset').classList.toggle('hidden',!active);
-  $('xF').classList.toggle('shut',!exFilt);$('xMore').textContent=(exFilt?'Hide filters':'Filters')+(nf?` (${nf})`:'');$('xMore').setAttribute('aria-expanded',exFilt);
+  $('xF').classList.toggle('shut',!exFilt);$('xMore').innerHTML=I_SLID+(exFilt?'Hide filters':'Filters')+(nf?` (${nf})`:'');$('xMore').setAttribute('aria-expanded',exFilt);
   const hit=R.filter(r=>(!q||(r.q+' '+r.a).toLowerCase().includes(q))&&(f.tier===''||r.p===+f.tier)&&(!f.cat||r.cat===f.cat)&&(!f.fmt||fmtsOf(r.q).includes(f.fmt))&&(!f.pl||r.pl)),avg=a=>mean(a.map(r=>r.p));
   let G=CATS.map(c=>[c,hit.filter(r=>r.cat===c)]).filter(x=>x[1].length);if(f.sort!=='new')G.sort((a,b)=>(avg(b[1])-avg(a[1]))*(f.sort==='hi'?1:-1));
   exGroups={};G.forEach(([c,a])=>exGroups[c]=exSorted(a));exAll=active&&hit.length<=40;
@@ -1523,20 +1563,20 @@ $('awayKind').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=
 $('awaySort').onchange=()=>{awSort=$('awaySort').value;awShut=null;morph($('xList'),renderExplore)};
 $('xMore').onclick=()=>{exFilt=!exFilt;morph($('xBody'),renderExplore)};
 // a long question is cut after two lines until it's clicked
-document.addEventListener('click',e=>{const q=e.target.closest('.qq');if(q&&(q.classList.contains('full')||q.scrollHeight>q.clientHeight+2))q.classList.toggle('full')});
+document.addEventListener('click',e=>{const q=e.target.closest('.qq');if(q&&(q.classList.contains('full')||q.scrollHeight>q.clientHeight+2))grow(q,()=>q.classList.toggle('full'))});
 $('xList').addEventListener('toggle',e=>{const d=e.target,c=d.dataset&&d.dataset.c;if(!c)return;if(exView==='away'){if(awShut)awShut[d.open?'delete':'add'](c);return}if(!exGroups[c])return;const b=d.querySelector('.xb');if(d.open){exOpen.add(c);if(!b.innerHTML)b.innerHTML=exRows(c)}else exOpen.delete(c)},true);
 const exChange=()=>{exF={q:$('xSearch').value,tier:$('xTier').value,cat:$('xCat').value,fmt:$('xFmt').value,pl:$('xPl').checked,sort:$('xSort').value};exMax={};renderExplore()};
 ['xTier','xCat','xFmt','xPl','xSort'].forEach(id=>$(id).onchange=exChange);
 let exT=null;$('xSearch').oninput=()=>{clearTimeout(exT);exT=setTimeout(exChange,150)};
 $('xReset').onclick=()=>{clearTimeout(exT);exF={q:'',tier:'',cat:'',fmt:'',pl:false,sort:exF.sort};exOpen.clear();exMax={};renderExplore()};
 $('v-explore').addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)return openDay(+d.dataset.day);const c=e.target.closest('[data-cat]');if(c)return openCat(c.dataset.cat);
-  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_FIRST)+EX_STEP;m.closest('.xb').innerHTML=exRows(k.slice(0,k.lastIndexOf('|')))}});
+  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;exMax[k]=(exMax[k]||EX_FIRST)+EX_STEP;const x=m.closest('.xb');grow(x,()=>{x.innerHTML=exRows(k.slice(0,k.lastIndexOf('|')))})}});
 
 // periods, shared by Compare periods and the stat builder: the last 7, 30 or 90 dives, all time, or two dates
 const PERS=[['7','Last 7'],['30','Last 30'],['90','Last 90'],['all','All time'],['custom','From–to']],perOk=(v,N)=>!(+v>=N);
 function perDraw(id,cur,N){const had=$(id).contains(document.activeElement);$(id).innerHTML=PERS.map(([v,t])=>`<button class="tg${v===cur?' on':''}" data-p="${v}" aria-pressed="${v===cur}"${perOk(v,N)?'':` disabled title="Opens after more than ${v} dives"`}>${t}</button>`).join('');if(had)$(id).querySelector('.on').focus({preventScroll:true})}
 // the dives of a period; o holds the two dates, k and c name the date boxes, def is the range they start on
-function perPick(v,o,days,k,c,def){const cust=v==='custom',F=$(k+'From'+c),L=$(k+'To'+c);$(k+'Dates'+c).classList.toggle('hidden',!cust);
+function perPick(v,o,days,k,c,def){const cust=v==='custom',F=$(k+'From'+c),L=$(k+'To'+c);reveal($(k+'Dates'+c),cust);
   if(!cust)return {list:v==='all'?days:days.slice(-v),msg:''};
   if(!o.from)o.from=isoOf(def[0].day);if(!o.to)o.to=isoOf(def.at(-1).day);
   [[F,o.from],[L,o.to]].forEach(([e,x])=>{e.min=isoOf(days[0].day);e.max=isoOf(days.at(-1).day);if(e.value!==x)e.value=x});
@@ -1666,17 +1706,31 @@ $('catTable').addEventListener('click',e=>{const c=e.target.closest('[data-cat]'
 
 /* ---------- nav ---------- */
 // the friends leaderboards in a pasted text, oldest day first; own = the text also has your results page
-// one entry per leaderboard in the text: split at each page's date line, and copies of the same day joined
-function readBoards(t){t=String(t);const at=[...t.matchAll(/\d{4}-\d\d-\d\d\s*[·•|-]\s*Resets/gi)].map(m=>m.index);if(at.length<2)return [parseFriends(t)];
-  const cut=at.slice(1).map((e,k)=>{const s=t.slice(at[k]+10,e),h=Math.max(s.search(/BETTER WITH COMPANY(?![\s\S]*BETTER WITH COMPANY)/i),-1),f=h>=0?h:s.search(/(?:^|\n)\s*Friends\s*\n(?![\s\S]*\n\s*Friends\s*\n)/);return at[k]+10+(f>=0?f:s.length)}),m=new Map();
-  [0,...cut].map((s,k)=>parseFriends(t.slice(s,cut[k]))).forEach(r=>{const o=m.get(r.day);m.set(r.day,o?joinCopies(o,r):r)});
-  const R=[...m.values()].filter(r=>r.players.length).sort((a,b)=>(a.day??0)-(b.day??0));return R.length?R:[parseFriends(t)]}
+// one entry per leaderboard in the text, with copies of the same day joined. A new one starts at a page title or date line that comes after players,
+// after the end of a page, or where a player shows up a second time (then from where the places started again). One without a date is only joined to a day it matches; otherwise it isn't used, and the others say so in skip
+function boardParts(t){const L=t.split('\n'),cut=[0];let hi=0,date=false,head=-1,foot=-1,drop=-1,seen=new Map();
+  const next=i=>{for(let j=i+1;j<L.length&&j<i+6;j++){const s=L[j].trim();if(s)return s}return ''},start=(i,d)=>{if(i>cut.at(-1))cut.push(i);hi=0;date=d;head=foot=drop=-1;seen=new Map([...seen].filter(([,at])=>at>=i))};
+  L.forEach((l,i)=>{const s=l.trim();if(!s)return;
+    if(/\d{4}-\d\d-\d\d\s*[·•|-]\s*Resets/i.test(s)){if(hi||date)start(head>=0?head:foot>=0?foot:i,true);else date=true;return}
+    if(/BETTER WITH COMPANY/i.test(s)||/^Friends$/i.test(s)&&/^@\S+$/.test(next(i))){if((hi||date)&&head<0)head=i;return}
+    if(hi&&head<0&&/^Your friends\b|Manage\s*@/i.test(s)){foot=i+1;return}
+    const m=s.match(/^(?:\d{1,3}[.)]\s*)?#?(\d{1,3})\s*(@\S+)?/);if(!m)return;const n=m[2]||(/^#?\d{1,3}$/.test(s)?next(i):'');if(!/^@\S/.test(n))return;
+    const r=+m[1],k=low(n);if(hi&&(head>=0||foot>=0||seen.has(k)))start(head>=0?head:foot>=0?foot:drop>=0?drop:i,false);else if(r<hi&&drop<0)drop=i;hi=Math.max(hi,r);seen.set(k,i)});
+  return cut.map((c,k)=>L.slice(c,cut[k+1]).join('\n'))}
+const sameBoard=(a,b)=>{const B=new Map(b.players.map(p=>[low(p.name),p])),c=a.players.filter(p=>B.has(low(p.name)));return c.length>0&&c.every(p=>{const q=B.get(low(p.name));return p.score===q.score&&(!p.rounds||!q.rounds||p.rounds.every((r,i)=>r.p===q.rounds[i].p&&low(r.a)===low(q.rounds[i].a)))})};
+function readBoards(t){t=String(t).replace(/\r\n?/g,'\n').replace(/^[ \t]*(?:>[ \t]*)+/gm,'');const parts=boardParts(t);if(parts.length<2)return [parseFriends(t)];
+  const m=new Map(),un=[];parts.map(parseFriends).filter(r=>r.players.length).forEach(r=>{if(r.day==null){un.push(r);return}const o=m.get(r.day);m.set(r.day,o?joinCopies(o,r):r)});
+  const R=[...m.values()].sort((a,b)=>a.day-b.day),left=[];
+  un.forEach(r=>{let i=R.findIndex(x=>sameBoard(r,x));if(i>=0){const d=R[i].day;R[i]={...joinCopies(r,R[i]),day:d}}else if((i=left.findIndex(x=>sameBoard(r,x)))>=0)left[i]=joinCopies(left[i],r);else left.push(r)});
+  if(!R.length&&left.length)R.push(left.pop());if(!R.length)return [parseFriends(t)];
+  if(left.length)R[R.length-1]={...R.at(-1),skip:left.map(r=>r.players[0])};return R}
 // two copies of one day: everyone on either; the later copy decides, but keeps answers only the earlier one has
 function joinCopies(a,b){const ok=r=>!r.miss&&!r.noEnd&&!r.lost.length&&!r.warn.length;if(!a.players.length)return b;if(!b.players.length)return a;
   const old=new Map(a.players.map(p=>[low(p.name),p])),P=b.players.map(p=>{const o=old.get(low(p.name));old.delete(low(p.name));return !p.rounds&&o&&o.rounds&&o.score===p.score?o:p}).concat([...old.values()]).sort((x,y)=>y.score-x.score),fine=n=>P.some(p=>p.rounds&&n.startsWith(p.name+'’s '));
   const g=[a,b].find(ok),has=n=>P.some(p=>low(p.name)===low(n));return {...b,you:b.you||a.you,questions:b.questions.length===7?b.questions:a.questions,players:P,warn:[...new Set([...a.warn,...b.warn])].filter(w=>!fine(w)),lost:g?[]:[...new Set([...a.lost,...b.lost])].filter(n=>!has(n)),miss:g?0:Math.min(a.miss,b.miss),noEnd:!g&&a.noEnd&&b.noEnd}}
 // what looks cut off or doesn't match what's saved for that day, in words; [] when all is well
 function boardIssues(r,day=r.day){const S=[],d=day==null?null:duDay(day),cur=day==null?null:bdOn().find(x=>x.day===day),names=a=>{const n=a.map(x=>duName(x));return n.length>3?`${n.slice(0,3).join(', ')} and ${n.length-3} more`:n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]};
+  (r.skip||[]).forEach(p=>S.push(`A leaderboard without its date wasn’t used (${duName(p.name)} has ${p.score} on it). Paste it on its own, and Trackrill asks which day it’s from.`));
   if(!r.page)return S;
   if(r.lost.length)S.push(`${names(r.lost)}: no full score in this copy, so not added.`);
   if(r.miss)S.push(`${r.miss} player${r.miss>1?'s are':' is'} missing from this copy.`);else if(r.noEnd)S.push('The end of the page isn’t in this copy, so players at the bottom may be missing.');
@@ -1695,7 +1749,7 @@ function boardsIn(t,own){return readBoards(t).filter(r=>r.players.length&&(r.pag
 function boardOwn(r){const nm=low(r.you||meGet().lb||''),p=r.day!=null&&nm?r.players.find(p=>p.rounds&&low(p.name)===nm):null,old=store.days.find(d=>d.day===r.day);if(!p||old&&fullDay(old))return null;
   return parseText(`KRILLION\nDive #${r.day} complete\ntap a round for every answer\n`+p.rounds.map((x,i)=>`${i+1}\n${x.q}\n${x.p?x.a:`"${x.a}"`}\n${x.p}`).join('\n')).days.find(d=>d.rounds.length)||null}
 function openAdd(t){showView('add');$('paste').value=t;$('btnParse').click()}
-function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$('fsPaste').value=t;frRead()}
+function openSummary(t){if(DEMO)exitDemo(true);frTab='sum';showView('friends');$('fsPaste').value=t;frRead(true)}
 // page slide: the page you leave moves out one way while the new one comes in from the other, by the tabs' order;
 // pages without a tab sit just after the tab they open from; a new tap finishes any slide still running; off with reduced motion
 let viewOut=null;
@@ -1731,11 +1785,15 @@ function subGo(b){const p=b.closest('.subs').dataset.for,m=b.dataset.sub,[box,go
   if(b.classList.contains('on')&&!(p==='friends'&&frTab==='cards'))return scrollTo(0,0);
   subOn(p,m);scrollTo(0,0);morph($(box()),()=>go(m))}
 $('nav').onclick=$('navSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sub)return subGo(b);
+  // the page that's already open: Settings closes, the others go to their top, without coming in again
+  if(b.dataset.v===curView()&&!DEMO){if(b.dataset.v==='data')return closeSet();renderAll();scrollTo({top:0,behavior:REDUCED()?'auto':'smooth'});return}
   // the example dives can be explored too; any other tab, or My stats pressed on My stats itself, closes the example
   if(DEMO&&!(b.dataset.v==='explore'||(b.dataset.v==='dash'&&curView()!=='dash')))exitDemo(true);
-  navOn(b.dataset.v);
   showView(b.dataset.v);};
-function showView(v){if(v==='data'){renderBackupInfo();}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
+let setFrom=null; // the page, its place in the menu and how far down it was
+function closeSet(){const f=setFrom||{v:'dash',nav:'dash',y:0},v=f.v==='day'&&!store.days.some(d=>d.day===dayOpen)?'hist':f.v;navCur=f.nav;viewY[v]=v===f.v?f.y:0;backTo(v);const b=[$('navSet'),document.querySelector('#nav [data-v=data]')].find(x=>x&&x.offsetParent);if(b)b.focus({preventScroll:true})}
+$('setClose').onclick=()=>closeSet();
+function showView(v){if(v==='data'){renderBackupInfo();const c=curView();if(c&&c!=='data')setFrom={v:c,nav:navCur,y:scrollY}}views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));replay($('v-'+v),'viewin');
   navOn(v);
   if(v==='dash')renderDash(); if(v==='hist')renderHist(); if(v==='day')renderDay(); if(v==='explore')renderExplore(); if(v==='cat')renderCat(); if(v==='friends')renderFriends(); if(v==='badges'){renderBadgePage();} window.scrollTo(0,0)}
 function renderHdr(){const d=sorted(),N=d.length;$('hdr').textContent=DEMO?'Example · made-up dives':N?`${N} day${N>1?'s':''} · #${d[0].day}–#${d.at(-1).day}`:''}
@@ -1828,7 +1886,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}}, lsSet
 function showModal(id){const el=$(id);el.classList.remove('hidden','closing');const b=el.querySelector('.b:not(.hidden)')||el.querySelector('button');if(b)setTimeout(()=>b.focus(),30)}
 function hideModal(id){fadeHide($(id),'closing')}
 ['wnModal','instModal','moveModal','mgModal','frcModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)hideModal(id)}));
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['wnModal','instModal','moveModal','mgModal','frcModal','shareModal'].forEach(id=>{if(!$(id).classList.contains('hidden'))hideModal(id)})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('seeModal').classList.contains('hidden'))seeClose();['wnModal','instModal','moveModal','mgModal','frcModal','shareModal','bdgModal'].forEach(id=>{if(!$(id).classList.contains('hidden'))hideModal(id)})});
 
 // "Next unlock" line under the top figures
 function renderNextUnlock(N,F){const el=$('nextUnlock');const UNLOCKS=[['the score trend',0,GATE.trend],['your strengths by category',1,GATE.cat],['personal records',0,5],['the last-7-dives figure',0,GATE.avg7+1],['question types',1,GATE.sw],['the last-14-dives figure',0,GATE.prev]];
@@ -2074,27 +2132,50 @@ function summaryText(P,Q,day,remarks,all=P){const d=dateOf(day),date=`${d.toLoca
     ...(remarks.length?['',remHead(P,all),...remarks.map(x=>'- '+x)]:[])].join('\n')}
 
 let fs=null; // the summary on screen; gone when the page closes
-// the paste box shrinks into nothing: it's hidden at once, and a lifeless copy of it plays the movement
-function fsShrink(txt){const box=$('fsIn'),h=box.offsetParent&&!REDUCED()&&!viewOut&&box.animate?box.getBoundingClientRect().height:0,ta=$('fsPaste').offsetHeight;box.classList.add('hidden');if(!h)return 0;
-  const g=box.cloneNode(true),a=g.querySelector('textarea');g.classList.remove('hidden');g.classList.add('fsghost');[g,...g.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));g.inert=true;g.setAttribute('aria-hidden','true');a.value=txt.slice(0,2000);a.style.height=ta+'px';box.after(g);
-  g.animate([{height:h+'px',opacity:1,transform:'none'},{opacity:.7,offset:.45},{height:0,opacity:0,transform:'scale(.82)'}],{duration:FS_MS,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});setTimeout(()=>g.remove(),FS_MS);
-  $('fsOut').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:FS_MS,delay:90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});return FS_MS}
+// after a paste the box stays, smaller and empty, ready for another day; Done puts it away and “Paste another day” brings it back
+let fsSmall=false,fsShut=false;
+function fsBoxDraw(){const m=fsSmall,v=$('fsPaste').value.trim()!=='',T=(id,on)=>$(id).classList.toggle('hidden',!on);$('fsIn').classList.toggle('small',m);T('fsMore1',m);T('fsIntro',!m);T('fsRead',!m||v);T('fsClear',!m||v);T('fsDone',m);$('fsPaste').placeholder=m?'Paste another leaderboard here':'Paste the whole leaderboard page here';if(m)$('fsPaste').style.height=''}
+function fsBoxSet(shut){fsShut=shut;const b=$('fsIn');if(b._rv)b._rv();b.classList.toggle('hidden',shut)}
+function fsReady(txt){const ta=$('fsPaste'),was=fsSmall,go=()=>{if(ta.value.startsWith(txt))ta.value=ta.value.slice(txt.length).trimStart();fsBoxDraw()};fsSmall=true;was?go():morph($('fsIn'),go);if(TOUCH)ta.blur()}
 const FS_MS=440;
-function frRead(){const t=$('fsPaste').value,out=$('fsOut');fs=null;$('fsIn').classList.remove('hidden');out.classList.add('hidden');$('fsHelp').innerHTML='';fsCalSet(false);
+// saves your own dives from a paste in Friends, and says so in words for the page. A saved dive only gets what it lacks;
+// one that differs from the paste, or isn't complete in it, is left for you to decide in Add day
+function fsOwn(t,many){syncStore();const {days,problems,clash}=ownIn(t),C=new Set(clash.map(c=>c.day)),odd=new Set(problems.map(p=>+(p.match(/^Day #(\d+)/)||[])[1])),all=a=>andList(a.map(d=>duDay(d.day))),list=[],P=[];
+  days.sort((a,b)=>a.day-b.day);clash.sort((a,b)=>a.day-b.day);
+  for(const d of days.filter(d=>!C.has(d.day)&&!odd.has(d.day)&&fullDay(d))){const o=store.days.find(x=>x.day===d.day),q=d.rounds.filter(r=>r.plq).length;d.rounds.forEach(r=>delete r.plq);
+    const n=!fullDay(o)?mergeDay(o,d):{...o,...(o.pct==null&&d.pct!=null?{pct:d.pct}:{}),...(!o.note&&d.note?{note:d.note}:{}),rounds:o.rounds.map((r,i)=>r.picks==null&&d.rounds[i].picks!=null?{...r,picks:d.rounds[i].picks}:r)};
+    if(JSON.stringify(n)!==JSON.stringify(o))list.push({n,q,add:!fullDay(o)})}
+  if(list.length){const A=list.filter(x=>x.add).map(x=>x.n),up=list.filter(x=>!x.add).map(x=>x.n),wasB=lsGet(BD_KEY),wasD=lsGet(DU_KEY),first=!store.days.length,pre=badgeEval(sorted()),s=A.length>1?'s':'',chk=A.reduce((a,d)=>a+d.rounds.filter(r=>r.chk).length,0),pl=list.reduce((a,x)=>a+(x.add?x.q:0),0);
+    commit(`Saved ${A.length?A.length>1?`${A.length} of your dives`:'your dive':'what your dive was missing'} and the leaderboard${many?'s':''}.`,()=>{for(const {n} of list){store.days=store.days.filter(x=>x.day!==n.day);store.days.push(n)}},()=>{bdPut(wasB);duPut(wasD);$('fsClear').click();renderFriends()});
+    if(IS_SITE)askPersist();prefillQuick();showGains(badgeGains(pre,badgeEval(sorted())));afterFirstSave(first);
+    const last=Math.max(...(A.length?A:up).map(d=>d.day)),go=` <button class="lnk" data-ownday="${last}">${A.length>1?'Open the latest':'Open it'}</button>`;
+    if(A.length)P.push(`<b>Your own dive${s} of ${A.length>4?`${A.length} days`:all(A)} ${s?'are':'is'} saved too</b>${s?'.':`, with ${A[0].total} points.`}${chk?` ${chk} ${chk>1?'categories are':'category is'} a guess and worth a check.`:''}${pl?` ${pl} answer${pl>1?'s look':' looks'} Polish and can be marked there.`:''}${go}`);
+    if(up.length)P.push(`Your saved dive${up.length>1?'s':''} of ${all(up)} got the details ${up.length>1?'they were':'it was'} missing.${A.length?'':go}`)}
+  const cut=days.filter(d=>!fullDay(d)&&!(C.has(d.day)&&clash.find(c=>c.day===d.day).why!=='cut')),diff=clash.filter(c=>c.why!=='cut'),look=x=>` <button class="lnk" id="fsOwnDive">${x}</button>`;
+  const twice=days.filter(d=>fullDay(d)&&!C.has(d.day)&&odd.has(d.day));
+  if(diff.length)P.push(`<b>Your own results for ${all(diff)} don’t match what’s saved</b>, so the saved copy stays for now.${look('Compare and choose')}`);
+  else if(cut.length)P.push(`<b>Your own results for ${all(cut)} aren’t complete in this paste</b>, so ${cut.every(d=>C.has(d.day))?'the saved copy stays':'they aren’t saved'}.${look('See them in Add day')}`);
+  else if(twice.length)P.push(`<b>Your own results for ${all(twice)} need a look</b>, so they aren’t saved yet: ${esc(problems.join('; '))}.${look('See them in Add day')}`);
+  else if(!days.length&&problems.length)P.push(`<b>Your own results couldn’t be read:</b> ${esc(problems.join('; '))}.${look('See them in Add day')}`);
+  return P.map(x=>`<p class="fsown" role="status">${x}</p>`).join('')}
+function frRead(handled){const t=$('fsPaste').value,out=$('fsOut');fs=null;fsBoxSet(false);out.classList.add('hidden');$('fsHelp').innerHTML='';fsCalSet(false);
   if(!t.trim()){alertMsg('fsMsg','Paste the friends leaderboard first.',true);fsLatest();return}
   const boards=readBoards(t),r=boards.at(-1),more=boards.slice(0,-1);
   if(r.players.length<1||r.players.length===1&&!r.players[0].rounds&&!r.page){if(parseText(t).days.length){$('fsClear').click();openAdd(t);return}
+    const why=/^\s*\{[\s\S]*"days"\s*:/.test(t)?'That’s a Trackrill backup, not a leaderboard. You can restore it in Settings.':/Round\s*1\b.*\d\s*points?.*Round\s*2\b/i.test(t)?'The line breaks in that text are gone, so questions and answers can’t be told apart. Copy the leaderboard straight from krillion.io and paste it here.':'';
+    if(why){alertMsg('fsMsg',why,true);fsLatest();return}
     alertMsg('fsMsg','No players found in that text.',true);
-    $('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;return}
+    $('fsHelp').innerHTML=`<div class="diag"><b>What Trackrill looks for</b><ul><li>Each player’s name with their score, for example “ola470”</li><li>Under it, 7 answers with their points, adding up to that score</li></ul><div class="muted">Open every player’s answers on the leaderboard if they’re folded, then copy the whole page.</div></div>`;fsLatest();return}
+  const own=DEMO||handled===true||t===SAMPLE_TXT?'':fsOwn(t,more.length>0);
   // several days in one paste: the older ones are saved first, the newest is the one on screen
-  const load=(r,day)=>{fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,dated:r.day,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);const S=boardIssues(r,fs.day);frQuestions();frPick();frFill();duStart();renderHidden();renderMe();return S};const S=more.flatMap(x=>load(x,x.day??todayNum()??BASE_DAY)).concat(load(r,r.day??todayNum()??BASE_DAY));
+  const load=(r,day)=>{fs={...r,all:r.players,own:[],day,typed:r.questions.length===7,dated:r.day,duMe:null,duRiv:null,duPrev:null};duMeFind(r.day!=null);const S=boardIssues(r,fs.day).map(s=>more.length?`${duDay(fs.day)}: ${s}`:s);frQuestions();frPick();frFill();duStart();renderHidden();renderMe();return S};const S=more.flatMap(x=>load(x,x.day??todayNum()??BASE_DAY)).concat(load(r,r.day??todayNum()??BASE_DAY));
   $('fsHelp').innerHTML=issueHtml([...new Set(S)]);const added=fs.bdNew||0;const hid=fs.all.length-fs.players.length;
   if(!r.players.some(p=>p.rounds)&&r.page)r.warn.push('No answers in it, only scores');
   alertMsg('fsMsg',`Found ${r.players.length} player${r.players.length>1?'s':''}${hid?`, ${hid} of them hidden`:''}${added?`, ${added} new since you last pasted this day`:''}.${more.length?` Also saved: ${more.map(x=>duDay(x.day)).join(', ')}.`:''}${r.page&&r.day==null?'':''}${!S.length&&r.warn.length?' Check: '+r.warn.join('. ')+'.':''}`,S.length+r.warn.length>0);
-  if(!DEMO&&(boards.some(boardOwn)||parseText(t).days.some(d=>!store.days.some(x=>x.day===d.day)))){$('fsHelp').innerHTML+='<p style="margin:8px 0 0">Your own dive is in there too, and it isn’t in your log yet. <button class="lnk" id="fsOwnDive">Add it</button></p>';$('fsOwnDive').onclick=()=>openAdd(t)}
-  out.classList.remove('hidden');let ms=0;if(!S.length){ms=fsShrink(t);$('fsPaste').value=''}duSavedLine();
+  if(own){$('fsHelp').insertAdjacentHTML('afterbegin',own);if($('fsOwnDive'))$('fsOwnDive').onclick=()=>openAdd(t);const o=$('fsHelp').querySelector('[data-ownday]');if(o)o.onclick=()=>openDay(+o.dataset.ownday)}
+  out.classList.remove('hidden');if(S.length){fsSmall=false;fsBoxDraw()}else{fsReady(t);if(!still(out))out.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:FS_MS,delay:90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}duSavedLine();
   // moves the page only if the result isn't already in the upper part of the screen
-  setTimeout(()=>{const e=S.length?$('fsMsg'):$('meAsk').classList.contains('hidden')?out:$('meAsk');if(!e.offsetParent)return;const y=e.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)e.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})},ms)}
+  setTimeout(()=>{const e=S.length?$('fsMsg'):$('meAsk').classList.contains('hidden')?$('fsIn'):$('meAsk');if(!e.offsetParent)return;const y=e.getBoundingClientRect().top,z=S.length?y:out.getBoundingClientRect().top;if(y<0||z>innerHeight*.6)e.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})},REDUCED()?0:FS_MS)}
 // puts a saved leaderboard on screen. Only looking: nothing is saved or moved
 function fsView(day){const b=bdOn().find(x=>x.day===day);if(!b)return false;const lb=low(meGet().lb||''),own=store.days.find(d=>d.day===day),by=n=>n&&b.p.find(q=>low(q.n)===low(n)),mine=b.me===null?null:by(lb)||by(b.me)||null;
   const all=b.p.map(q=>{const p=q.r&&bdPts(q.r),a=q.a||(q===mine&&own&&own.rounds&&own.rounds.length===7&&bdCode(own.rounds)===q.r?own.rounds.map(r=>r.a):null);return {name:q.n,score:q.s,rounds:p&&a?p.map((v,i)=>({p:v,a:a[i]})):null,...(p&&!a?{pts:p}:{})}}).sort((x,y)=>y.score-x.score);
@@ -2103,7 +2184,7 @@ function fsView(day){const b=bdOn().find(x=>x.day===day);if(!b)return false;cons
 const fsLatest=()=>{const b=bdOn().at(-1);if(b)fsView(b.day)};
 function fsGoDay(day,shut){$('fsMsg').textContent='';$('fsHelp').innerHTML='';morph($('fsOut'),()=>{if(shut)fsCalSet(false);fsYM=null;fsView(day)})}
 // from History or Rankings: that day, question by question
-function fsOpenDay(day){fsBy='q';lsSet(BY_KEY,'q');fs=null;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';$('fsIn').classList.add('hidden');fsView(day);frTab='sum';segOn($('frSeg').querySelector('[data-f=sum]'));morph($('frBody'),renderFriends);$('v-friends').scrollIntoView({block:'start'})}
+function fsOpenDay(day){fsBy='q';lsSet(BY_KEY,'q');fs=null;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';fsSmall=true;fsBoxDraw();fsBoxSet(true);fsView(day);frTab='sum';segOn($('frSeg').querySelector('[data-f=sum]'));morph($('frBody'),renderFriends);$('v-friends').scrollIntoView({block:'start'})}
 // questions missing from the paste come from your own dive for that day
 function frQuestions(){if(!fs||fs.typed)return;const d=store.days.find(x=>x.day===fs.day);fs.questions=d&&d.rounds&&d.rounds.length===7?d.rounds.map(r=>r.q):[]}
 function frPick(){fs.players=fs.all.filter(p=>p===fs.duMe?!fs.noMe:!nameHidden(p.name));fs.remarks=friendRemarks(fs.players,fs.questions,fs.all)}
@@ -2137,11 +2218,13 @@ function frLine(txt,on){const t=$('fsText'),L=t.value.replace(/\s+$/,'').split('
   t.value=L.join('\n');frSize()}
 $('fsRead').onclick=frRead;$('fsEdit').addEventListener('toggle',frSize);
 $('fsPaste').addEventListener('paste',()=>setTimeout(()=>{if($('fsPaste').value.trim())frRead()},0));
-$('fsClear').onclick=()=>{fs=null;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';$('fsOut').classList.add('hidden');$('fsIn').classList.remove('hidden');fsLatest()};
-$('fsAgain').onclick=()=>{morph($('fr-sum'),()=>$('fsClear').click());setTimeout(()=>$('fsPaste').focus({preventScroll:true}),REDUCED()?0:420);$('v-friends').scrollIntoView({block:'nearest'})};
+$('fsPaste').addEventListener('input',()=>{if(fsSmall)fsBoxDraw()});
+$('fsClear').onclick=()=>grow($('fr-sum'),()=>{fs=null;fsSmall=false;$('fsPaste').value='';$('fsMsg').textContent='';$('fsHelp').innerHTML='';$('fsOut').classList.add('hidden');fsBoxSet(false);fsBoxDraw();fsLatest()});
+$('fsDone').onclick=()=>{fsShut=true;reveal($('fsIn'),false);if(fs)duSavedLine(true);$('fsAgain').focus({preventScroll:true})};
+$('fsAgain').onclick=()=>{fsShut=false;fsSmall=true;fsBoxDraw();reveal($('fsIn'),true);duSavedLine(true);$('fsPaste').focus({preventScroll:true});setTimeout(()=>{if($('fsIn').getBoundingClientRect().top<0)$('fsIn').scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})},REDUCED()?0:MOVE)};
 $('fsGo').onclick=e=>{const b=e.target.closest('[data-go]');if(!b||!fs)return;const go=b.dataset.go;
-  if(go==='rival'){$('fsRival').open=true;$('fsRival').scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'});$('fsRival').querySelector('summary').focus({preventScroll:true});return}
-  if(go==='days')bdOpen.add(String(fs.day));frTab=go;segOn($('frSeg').querySelector(`[data-f=${go}]`));morph($('frBody'),renderFriends);$('v-friends').scrollIntoView({block:'start'})};
+  if(go==='rival'){fold($('fsRival'),true);$('fsRival').scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'});$('fsRival').querySelector('summary').focus({preventScroll:true});return}
+  if(go==='days')dayMark(fs.day);frTab=go;segOn($('frSeg').querySelector(`[data-f=${go}]`));morph($('frBody'),renderFriends);$('v-friends').scrollIntoView({block:'start'})};
 $('fsRem').onchange=e=>{const c=e.target,x=fs&&fs.remarks[+c.dataset.r];if(x){x.on=c.checked;frLine(x.t,x.on);frCount()}};
 // leaving a player out here hides them everywhere; edits made by hand are replaced, with Undo
 $('fsWho').onchange=e=>{const p=fs&&fs.all[+e.target.dataset.p];if(!p)return;const on=e.target.checked,i=e.target.dataset.p,txt=$('fsText').value,edited=txt.trim()!==frText().trim(),was=lsGet(HID_KEY),wasDu=lsGet(DU_KEY),keep=fs,self=p===fs.duMe||isSelf(p.name),st={noMe:fs.noMe,players:fs.players,remarks:fs.remarks,duRiv:fs.duRiv,duPrev:fs.duPrev};
@@ -2161,7 +2244,7 @@ function fsCalDraw(){if(!fs||!fsCalOn())return;const B=new Map(bdOn().map(b=>[b.
   $('fsCal').innerHTML=`<div class="fsch"><button class="o" data-ym="${M.filter(x=>x<fsYM).at(-1)??''}" aria-label="Previous month with saved days"${M[0]<fsYM?'':' disabled'}>‹</button><b aria-live="polite">${MONTHS[m]} ${y}</b><button class="o" data-ym="${M.find(x=>x>fsYM)??''}" aria-label="Next month with saved days"${M.at(-1)>fsYM?'':' disabled'}>›</button></div>
     <div class="fscg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<i>${w}</i>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:dim},(_,k)=>{const b=B.get(first+k);return b?`<button data-d="${first+k}"${first+k===fs.day?' class="on" aria-current="date"':''} aria-label="${duDay(first+k)}, ${b.p.length} player${b.p.length===1?'':'s'}" title="${b.p.length} player${b.p.length===1?'':'s'}">${k+1}</button>`:`<span>${k+1}</span>`}).join('')}</div>`}
 $('fsDay').onclick=()=>{const on=!fsCalOn();$('fsDay').setAttribute('aria-expanded',on);morph($('fsCalBox'),()=>fsCalSet(on))};
-$('fsCal').onclick=e=>{const g=e.target.closest('[data-ym]');if(g){if(g.dataset.ym==='')return;const side=g===$('fsCal').querySelector('[data-ym]')?0:1;fsYM=+g.dataset.ym;fsCalDraw();const n=$('fsCal').querySelectorAll('[data-ym]');(n[side].disabled?n[1-side]:n[side]).focus({preventScroll:true});return}
+$('fsCal').onclick=e=>{const g=e.target.closest('[data-ym]');if(g){if(g.dataset.ym==='')return;const side=g===$('fsCal').querySelector('[data-ym]')?0:1;{const k=+g.dataset.ym<fsYM?-1:1;fsYM=+g.dataset.ym;grow($('fsCal'),fsCalDraw);slideIn($('fsCal').querySelector('.fscg'),k)}const n=$('fsCal').querySelectorAll('[data-ym]');(n[side].disabled?n[1-side]:n[side]).focus({preventScroll:true});return}
   const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;if(d===fs.day)morph($('fsCalBox'),()=>fsCalSet(false));else fsGoDay(d,true);$('fsDay').focus({preventScroll:true})};
 $('fsCal').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();morph($('fsCalBox'),()=>fsCalSet(false));$('fsDay').focus({preventScroll:true})}};
 $('fsPrev').onclick=()=>{const d=fs&&bdOn().map(b=>b.day).filter(d=>d<fs.day).at(-1);if(d!=null)fsGoDay(d)};
@@ -2312,9 +2395,9 @@ function duRender(){if(!fs)return;const A=duMine(),B=fs.duRiv,C=duCands();$('duS
   const cell=(x,w,k,o)=>`<td>${w===k?`<b>${esc(x.a)}</b>`:esc(x.a)} <span class="muted" style="white-space:nowrap">${x.p}${o?' <span class="pill dutag">shared</span>':''}</span></td>`;
   $('duBody').innerHTML=`<p class="dusc">${b(1,'You '+f.s[0])}<span class="muted"> – </span>${b(2,f.s[1]+' '+nm)}</p>${f.r?`<ul style="margin:6px 0 10px;padding-left:20px">${out.map(x=>`<li>${x}</li>`).join('')}</ul><table class="dut"><tr><th></th><th>You</th><th>${nm}</th></tr>${f.r.map((x,i)=>`<tr><td class="muted">R${i+1}</td>${cell(x.a,x.w,1,x.da)}${cell(x.b,x.w,2,x.db)}</tr>`).join('')}</table><p class="muted" style="margin:8px 0 0;font-size:13px">${f.r.some(x=>x.da||x.db)?'“Shared” means someone else on the leaderboard gave that answer too. ':''}Liveliest match is the player you traded the most rounds with.</p>`:'<p class="muted" style="margin:0">There are no answers to compare for this one, only the scores.</p>'}`;
   duSavedLine()}
-function duSavedLine(){const ask=fs.duAsk||fs.bdAsk,d=duDay(fs.day),on=bdOn().some(x=>x.day===fs.day);
+function duSavedLine(go){const ask=fs.duAsk||fs.bdAsk,d=duDay(fs.day),on=bdOn().some(x=>x.day===fs.day);
   $('duSaved').innerHTML=fs.duNo?'This leaderboard isn’t saved. <button class="lnk" id="duRep">Save it</button>':ask?`${fs.duAsk?`You already have a result for ${d} (you ${fs.duAsk.s[0]}, ${esc(duName(fs.duAsk.n))} ${fs.duAsk.s[1]}).`:`You already have a leaderboard for ${d} with different scores.`} ${fs.dated==null?'Check the day below, or':'You can'} <button class="lnk" id="duRep">replace it</button>.`:on?`<b>Saved for ${d}.</b> <button class="lnk" id="duNo">Don’t save</button>`:'';
-  if(fs.view&&!ask)$('duSaved').innerHTML='';$('fsNext').classList.toggle('hidden',!!fs.view&&!ask&&!$('fsIn').classList.contains('hidden'));$('fsAgain').classList.toggle('hidden',!$('fsIn').classList.contains('hidden'));
+  if(fs.view&&!ask)$('duSaved').innerHTML='';{const n=$('fsNext'),on=!fs.view||!!ask||fsShut;if(go)reveal(n,on);else if(!n._rv)n.classList.toggle('hidden',!on);if(on)$('fsAgain').classList.toggle('hidden',!fsShut)}
   const nd=bdOn().length,show=on&&!fs.duNo&&!ask&&!fs.view,g=k=>$('fsGo').querySelector(`[data-go=${k}]`);$('fsGo').classList.toggle('hidden',!show);g('rank').textContent=`Rankings (${ldDays(nd)})`;g('rival').textContent='Rival';
   $('fsFew').textContent=show&&nd<LD_MIN?`Rankings start at ${ldDays(LD_MIN)} per player.`:'';
   const q=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};q('duRep',()=>{fs.duNo=false;bdSave(true);duSave(true);duRender()});q('duNo',()=>{fs.duNo=true;if(!fs.duPrev&&duOn().some(x=>x.day===fs.day))fs.duPrev={day:fs.day,rec:null};duBack(true);bdBack(true);duRender()})}
@@ -2323,16 +2406,16 @@ $('duSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!fs)return;lsSe
 $('duRiv').onchange=()=>{fs.duRiv=fs.all[+$('duRiv').value];fs.duHand=true;duSave();morph($('duOut'),duRender)};
 $('duMe').onchange=()=>{const v=$('duMe').value;fs.duMe=v===''?null:fs.all[+v];fs.meSet=true;const same=$('fsText').value.trim()===frText().trim();if(fs.duMe)meSave({...meGet(),lb:fs.duMe.name});bdSave();duBack();if(same){frPick();frFill()}else fs.players=fs.all.filter(p=>p===fs.duMe||fs.players.includes(p));fs.duRiv=duPick(duMode());duSave();renderHidden();renderMe();morph($('duOut'),duRender)};
 // your leaderboard name: asked once in Friends, learned from a paste that says so, changed at the bottom of Friends
-let meEdit=false;
-function renderMe(){const l=meGet().lb,ask=(!l||meEdit)&&frTab!=='cards';$('meAsk').classList.toggle('hidden',!ask);$('meNo').classList.toggle('hidden',!l);$('meIs').classList.toggle('hidden',!l||ask||frTab==='cards');$('meIsN').textContent=l||'';
+let meEdit=false,meGo=false;
+function renderMe(){const go=meGo,sh=(e,on)=>{if(go)reveal(e,on);else if(!e._rv)e.classList.toggle('hidden',!on)};meGo=false;const l=meGet().lb,ask=(!l||meEdit)&&frTab!=='cards';sh($('meAsk'),ask);$('meNo').classList.toggle('hidden',!l);sh($('meIs'),!!l&&!ask&&frTab!=='cards');$('meIsN').textContent=l||'';
   if(ask)$('meNames').innerHTML=[...new Set(bdOn().flatMap(b=>b.p.map(p=>p.n)))].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}"></option>`).join('')}
 function meName(v){v=cleanLb(v);if(!v){alertMsg('meMsg','Type your name first.',true);$('meName').focus();return}
-  const B=bdOn(),hit=B.flatMap(b=>b.p).find(p=>low(p.n)===low(v)),m=meGet();if(hit)v=hit.n;meSave({...m,lb:v,name:m.name||cleanName(v)});meEdit=false;
+  const B=bdOn(),hit=B.flatMap(b=>b.p).find(p=>low(p.n)===low(v)),m=meGet();if(hit)v=hit.n;meSave({...m,lb:v,name:m.name||cleanName(v)});meEdit=false;meGo=true;
   if(fs){const p=fs.all.find(p=>low(p.name)===low(v));if(p&&p!==fs.duMe){$('duMe').value=fs.all.indexOf(p);$('duMe').onchange()}}
-  renderFriends();alertMsg('meMsg',B.length&&!hit?`Saved, but ${v} isn’t on any leaderboard you’ve pasted. Check the spelling if you expected it there.`:`Saved. You’re ${v}.`,false)}
+  meGo=true;renderFriends();alertMsg('meMsg',B.length&&!hit?`Saved, but ${v} isn’t on any leaderboard you’ve pasted. Check the spelling if you expected it there.`:`Saved. You’re ${v}.`,false)}
 $('meOk').onclick=()=>meName($('meName').value);$('meName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();meName($('meName').value)}};
-$('meChg').onclick=()=>{meEdit=true;$('meName').value=meGet().lb;$('meMsg').textContent='';renderMe();$('meName').focus();$('meAsk').scrollIntoView({block:'nearest'})};
-$('meNo').onclick=()=>{meEdit=false;$('meMsg').textContent='';renderMe()};
+$('meChg').onclick=()=>{meEdit=true;$('meName').value=meGet().lb;$('meMsg').textContent='';meGo=true;renderMe();$('meName').focus({preventScroll:true});setTimeout(()=>$('meAsk').scrollIntoView({block:'nearest',behavior:REDUCED()?'auto':'smooth'}),REDUCED()?0:MOVE)};
+$('meNo').onclick=()=>{meEdit=false;$('meMsg').textContent='';meGo=true;renderMe()};
 
 /* pasted leaderboards: every player's score and points per round, with answers, one entry a day */
 // {day, me: your name on it ('' not known, null not on it), p:[{n: name, s: score, r: 7 digits, one per round, places in BD_P, a: 7 answers}], q: 7 questions, at}; r, a and q can be missing; {day,at,off} marks a deleted one
@@ -2406,20 +2489,41 @@ const keepOpen=(set,key)=>e=>{const d=e.target;if(d.dataset&&d.dataset[key]!==un
 $('rivList').addEventListener('toggle',keepOpen(ldOpen,'riv'),true);
 $('rivList').onclick=e=>{const s=e.target.closest('[data-bsee]');if(s)return fsOpenDay(+s.dataset.bsee);const a=e.target.closest('[data-rall]');if(a){const d=a.closest('.rivd'),k=a.dataset.rall;ldAll.add(k);morph(d,()=>{const x=bdPeople(bdDays()).find(y=>y.k===k);if(x)d.innerHTML=h2hHtml(x)});return}
   const i=e.target.closest('[data-rme]');if(i)return meName(i.dataset.rme);
-  const h=e.target.closest('[data-rhide]');if(!h)return;const was=lsGet(HID_KEY),c=duFriend(h.dataset.rhide);hide([h.dataset.rhide,...(c?[c.name]:[])],c&&c.id);renderFriends();showToast(`${duName(h.dataset.rhide)} is hidden.`,'x');undoSnap={fn:()=>{hidPut(was);renderFriends()}}};
+  const h=e.target.closest('[data-rhide]');if(!h)return;const was=lsGet(HID_KEY),c=duFriend(h.dataset.rhide);goneThen(h.closest('.ldr'),()=>{hide([h.dataset.rhide,...(c?[c.name]:[])],c&&c.id);renderFriends();showToast(`${duName(h.dataset.rhide)} is hidden.`,'x');undoSnap={fn:()=>{hidPut(was);grow($('frBody'),renderFriends)}}})};
 $('ldGo').onclick=()=>{frTab='sum';segOn($('frSeg').querySelector('[data-f=sum]'));morph($('frBody'),renderFriends);setTimeout(()=>$('fsPaste').focus(),REDUCED()?0:420)};
 
 /* past days */
-function renderPastDays(){const H=friendsGet(),hid=hidOn(),days=bdDays().reverse(),gone=n=>{const c=duFriend(n);return nameHidden(n)||c&&cardHidden(c,hid)};$('dayNone').classList.toggle('hidden',days.length>0);$('oneNames').innerHTML=bdPeople(days).map(x=>`<option value="${esc(x.n)}"></option>`).join('');
-  $('dayList').innerHTML=days.slice(0,bdShow).map(b=>{const P=[...b.all].sort((x,y)=>y.s-x.s),S=P.filter(q=>q===b.mine||!gone(q.n)),pos=b.mine&&!b.part?placeOf(P.map(q=>({score:q.s})),{score:b.mine.s}):0,k=String(b.day),own=(DEMO?realStore:store).days.some(d=>d.day===b.day);
-    return `<details class="ldr" data-bd="${k}"${bdOpen.has(k)?' open':''}><summary class="frr"><span class="frn">${duDay(b.day)} <span class="muted">${b.part?'':`${P.length} player${P.length===1?'':'s'}`}${pos?` · you ${ordinal(pos)}`:''}</span></span><span class="frv">${b.mine?b.mine.s:'–'}</span></summary><div class="rivd">
-      <table>${S.map(q=>`<tr${q===b.mine?' class="dme"':''}><td class="muted" style="width:28px">${b.part?'':placeOf(P.map(o=>({score:o.s})),{score:q.s})}</td><td>${q===b.mine?`<b>${q.n==='You'?'You':`${esc(q.n)} (you)`}</b>`:esc(duName(q.n))}</td><td class="n">${q===b.mine?`<b>${q.s}</b>`:q.s}</td></tr>`).join('')}</table>
+let dayView='list',dcYM=null,dcDay=null;
+function dayFacts(b){const P=[...b.all].sort((x,y)=>y.s-x.s);return {P,pos:b.mine&&!b.part?placeOf(P.map(q=>({score:q.s})),{score:b.mine.s}):0}}
+// everyone's scores for one day, the same under a row of the list and under the calendar
+function dayInner(b){const hid=hidOn(),gone=n=>{const c=duFriend(n);return nameHidden(n)||c&&cardHidden(c,hid)},{P}=dayFacts(b),S=P.filter(q=>q===b.mine||!gone(q.n)),k=String(b.day),own=(DEMO?realStore:store).days.some(d=>d.day===b.day);
+  return `<table>${S.map(q=>`<tr${q===b.mine?' class="dme"':''}><td class="muted" style="width:28px">${b.part?'':placeOf(P.map(o=>({score:o.s})),{score:q.s})}</td><td>${q===b.mine?`<b>${q.n==='You'?'You':`${esc(q.n)} (you)`}</b>`:esc(duName(q.n))}</td><td class="n">${q===b.mine?`<b>${q.s}</b>`:q.s}</td></tr>`).join('')}</table>
       ${b.du&&!gone(b.du.n)?`<p class="muted" style="margin:6px 0">Rival of the day: ${esc(duName(b.du.n))}${b.du.w?`, rounds ${b.du.w.join('–')}`:''} (you first).</p>`:''}${b.part?'<p class="muted" style="margin:6px 0">Saved before 1.8.1, which kept only your rival. Paste that day’s leaderboard again to add everyone.</p>':''}
-      <div class="row" style="gap:14px;margin:8px 0 4px">${b.part?'':`<button class="lnk" data-bsee="${k}">Compare answers</button>`}${own?`<button class="lnk" data-bgo="${k}">Open your dive</button>`:''}<button class="lnk" data-rdel="${k}" aria-label="Delete the leaderboard of ${duDay(b.day)}">Delete this day</button></div></div></details>`}).join('')+(days.length>bdShow?`<button class="o" id="dayMore" style="margin-top:10px">Show more</button>`:'')}
+      <div class="row" style="gap:14px;margin:8px 0 4px">${b.part?'':`<button class="lnk" data-bsee="${k}">Compare answers</button>`}${own?`<button class="lnk" data-bgo="${k}">Open your dive</button>`:''}<button class="lnk" data-rdel="${k}" aria-label="Delete the leaderboard of ${duDay(b.day)}">Delete this day</button></div>`}
+function renderPastDays(){const days=bdDays().reverse(),cal=dayView==='cal';$('dayNone').classList.toggle('hidden',days.length>0);$('dayTop').classList.toggle('hidden',!days.length);$('dayN').textContent=`${ldDays(days.length)} saved`;$('oneNames').innerHTML=bdPeople(days).map(x=>`<option value="${esc(x.n)}"></option>`).join('');
+  $('daySeg').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===dayView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('dayList').classList.toggle('hidden',cal);$('dayCal').classList.toggle('hidden',!cal||!days.length);if(cal)return dayCalDraw(days);
+  $('dayList').innerHTML=days.slice(0,bdShow).map(b=>{const {P,pos}=dayFacts(b),k=String(b.day);
+    return `<details class="ldr" data-bd="${k}"${bdOpen.has(k)?' open':''}><summary class="frr"><span class="frn">${duDay(b.day)} <span class="muted">${b.part?'':`${P.length} player${P.length===1?'':'s'}`}${pos?` · you ${ordinal(pos)}`:''}</span></span><span class="frv">${b.mine?b.mine.s:'–'}</span></summary><div class="rivd">${dayInner(b)}</div></details>`}).join('')+(days.length>bdShow?`<button class="o" id="dayMore" style="margin-top:10px">Show more</button>`:'')}
+// a month of saved leaderboards: your score and place; only days with one can be picked, and the arrows skip months without any
+function dayCalDraw(days=bdDays()){const B=new Map(days.map(b=>[b.day,b])),M=[...new Set([...B.keys()].map(ymOf))].sort((a,b)=>a-b);if(!M.length)return;if(dcDay!=null&&!B.has(dcDay))dcDay=null;
+  if(!M.includes(dcYM))dcYM=dcDay!=null?ymOf(dcDay):M.at(-1);const y=Math.floor(dcYM/12),m=dcYM%12,first=BASE_DAY+Math.round((Date.UTC(y,m,1)-BASE_DATE)/864e5),dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+  $('dcTitle').textContent=`${MONTHS[m]} ${y}`;$('dcPrev').disabled=M[0]>=dcYM;$('dcNext').disabled=M.at(-1)<=dcYM;$('dcHint').textContent=`Your score and place. ${Tap} a day to see everyone’s.`;
+  $('dcGrid').innerHTML=`<div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="h">${w}</div>`).join('')}${'<div class="c blank"></div>'.repeat(lead)}${Array.from({length:dim},(_,i)=>{const b=B.get(first+i);if(!b)return `<div class="c off"><div>${i+1}</div></div>`;const {P,pos}=dayFacts(b);
+    return `<button class="c has" data-dc="${b.day}" aria-expanded="${b.day===dcDay}" aria-controls="dcBody" aria-label="${duDay(b.day)}${b.mine?`, you scored ${b.mine.s}${pos?` and came ${ordinal(pos)} of ${P.length}`:''}`:`, ${P.length} player${P.length===1?'':'s'}`}"><div>${i+1}</div><b>${b.mine?b.mine.s:'–'}</b><div class="muted">${pos?`${ordinal(pos)}<span class="dcw"> of ${P.length}</span>`:''}</div></button>`}).join('')}</div>`;
+  if(!$('dcBody')._rv){$('dcBody').classList.toggle('hidden',dcDay==null);if(dcDay!=null)dcFill()}}
+function dcFill(){const b=bdDays().find(x=>x.day===dcDay);if(b)$('dcBody').innerHTML=`<h3 class="bkh">${duDay(b.day)}</h3>${dayInner(b)}`}
+function dcPick(d){const was=dcDay;dcDay=was===d?null:d;$('dcGrid').querySelectorAll('[data-dc]').forEach(b=>b.setAttribute('aria-expanded',+b.dataset.dc===dcDay));
+  if(dcDay==null)reveal($('dcBody'),false);else if(was==null){dcFill();reveal($('dcBody'),true)}else morph($('dcBody'),dcFill)}
+function dcGo(k){const M=[...new Set(bdDays().map(b=>ymOf(b.day)))].sort((a,b)=>a-b),to=k<0?M.filter(x=>x<dcYM).at(-1):M.find(x=>x>dcYM);if(to==null)return;dcYM=to;if(dcDay!=null){dcDay=null;reveal($('dcBody'),false)}grow($('dcGrid'),()=>dayCalDraw());slideIn($('dcGrid'),k)}
+$('dcPrev').onclick=()=>dcGo(-1);$('dcNext').onclick=()=>dcGo(1);
+$('dcGrid').onclick=e=>{const b=e.target.closest('[data-dc]');if(b)dcPick(+b.dataset.dc)};
+$('daySeg').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==dayView){dayView=b.dataset.v;segOn(b);morph($('dayBox'),renderPastDays)}};
+// the day to have open the next time History is drawn, in the list and in the calendar
+function dayMark(d){bdOpen.add(String(d));dcDay=d;dcYM=ymOf(d)}
 $('dayList').addEventListener('toggle',keepOpen(bdOpen,'bd'),true);
-$('dayList').onclick=e=>{if(e.target.closest('#dayMore')){bdShow+=50;renderPastDays();return}const s=e.target.closest('[data-bsee]');if(s)return fsOpenDay(+s.dataset.bsee);const g=e.target.closest('[data-bgo]');if(g){openDay(+g.dataset.bgo);return}
-  const d=e.target.closest('[data-rdel]');if(!d)return;const n=+d.dataset.rdel,was=lsGet(BD_KEY),wasDu=lsGet(DU_KEY);if(bdOn().some(x=>x.day===n))bdSet(n,{day:n,at:Date.now(),off:true});if(duOn().some(x=>x.day===n))duSet(n,null);renderFriends();
-  showToast(`Leaderboard of ${duDay(n)} deleted. Your own dive stays.`,'x');undoSnap={fn:()=>{bdPut(was);duPut(wasDu);renderFriends()}}};
+$('dayBox').onclick=e=>{if(e.target.closest('#dayMore')){bdShow+=50;grow($('dayList'),renderPastDays);return}const s=e.target.closest('[data-bsee]');if(s)return fsOpenDay(+s.dataset.bsee);const g=e.target.closest('[data-bgo]');if(g){openDay(+g.dataset.bgo);return}
+  const d=e.target.closest('[data-rdel]');if(!d)return;goneThen(d.closest('.ldr')||$('dcBody'),()=>{const n=+d.dataset.rdel,was=lsGet(BD_KEY),wasDu=lsGet(DU_KEY);if(bdOn().some(x=>x.day===n))bdSet(n,{day:n,at:Date.now(),off:true});if(duOn().some(x=>x.day===n))duSet(n,null);renderFriends();
+  showToast(`Leaderboard of ${duDay(n)} deleted. Your own dive stays.`,'x');undoSnap={fn:()=>{bdPut(was);duPut(wasDu);grow($('frBody'),renderFriends)}}})};
 
 /* one friend's result for one day, for two people comparing an old dive. It joins the same days as the leaderboards */
 let oneAsk='';
@@ -2436,7 +2540,7 @@ $('oneAdd').onclick=()=>{const txt=$('oneText').value.trim(),{d,n:found}=txt?one
   const cur=bdOn().find(x=>x.day===day),same=q=>low(q.n)===low(typed)||c&&(low(q.n)===low(c.name)||c.alias&&low(q.n)===low(c.alias)),old=cur&&cur.p.find(same),name=old?old.n:c?c.name:typed,key=day+' '+low(name)+' '+score;
   if(old&&old.s!==score&&oneAsk!==key){oneAsk=key;return oneMsg(`You already have ${old.s} for ${duName(name)} on ${duDay(day)}. ${Tap} Add result again to replace it.`,true)}
   const was=lsGet(BD_KEY),q={n:name,s:score,...(rounds?{r:bdCode(rounds),a:rounds.map(r=>String(r.a||''))}:{})},qs=cur&&cur.q||rounds&&rounds.map(r=>String(r.q||''));oneAsk='';if(!bdSet(day,{day,me:cur?cur.me:'',p:bdUnion(cur?cur.p:[],[q]),...(qs?{q:qs}:{}),at:Date.now()}))return oneMsg('Could not save in this browser.',true);
-  $('oneText').value=$('oneScore').value='';bdOpen.add(String(day));renderPastDays();const nm=duName(name);oneMsg(own?`Added. ${duDay(day)}: you ${own.total}, ${nm} ${score}.`:`Added. Log your own dive for ${duDay(day)} to compare.`);
+  $('oneText').value=$('oneScore').value='';dayMark(day);grow($('dayBox'),renderPastDays);const nm=duName(name);oneMsg(own?`Added. ${duDay(day)}: you ${own.total}, ${nm} ${score}.`:`Added. Log your own dive for ${duDay(day)} to compare.`);
   if(rounds&&full(own))$('oneOut').innerHTML=`<table class="dut"><tr><th></th><th>You</th><th>${esc(nm)}</th></tr>${own.rounds.map((a,i)=>{const b=rounds[i],x=(r,w)=>`<td>${w?`<b>${esc(r.a)}</b>`:esc(r.a)} <span class="muted" style="white-space:nowrap">${r.p}</span></td>`;return `<tr><td class="muted">R${i+1}</td>${x(a,a.p>b.p)}${x(b,b.p>a.p)}</tr>`}).join('')}</table>`;
   showToast('Result added.','x');undoSnap={fn:()=>{bdPut(was);$('oneOut').innerHTML=$('oneInfo').textContent='';renderFriends()}}};
 
@@ -2466,7 +2570,7 @@ function renderFriends(){if(!frTab)frTab=bdOn().length||duOn().length?'rank':'su
   $('frHint').textContent=`${Tap} a friend to compare, see your history or change their name. Cards change only when a friend sends a new link.`}
 function openFriendCard(id){const f=friendsGet().find(x=>x.id===id);if(!f)return;frOpen=id;const me=myCard(),has=me.n>0;
   const rows=FR_STATS.map(([k,n,get,fmt,min,low])=>{const cell=c=>{const v=get(c);return v==null?'–':fmt(v)},a=get(me),b=get(f),win=has&&a!=null&&b!=null&&k!=='m'&&fmt(a)!==fmt(b)?((low?a<b:a>b)?1:2):0;return b==null&&(a==null||!has)?'':`<tr><td>${esc(k==='miss'?'Misses':n)}</td>${has?`<td class="n">${win===1?`<b>${cell(me)}</b>`:cell(me)}</td>`:''}<td class="n">${win===2?`<b>${cell(f)}</b>`:cell(f)}</td></tr>`}).join('');
-  const nm=frName(f);$('frcTitle').textContent=nm;$('frcEdit').classList.add('hidden');$('frcMsg').textContent='';
+  const nm=frName(f);$('frcTitle').textContent=nm;reveal($('frcEdit'),false);$('frcMsg').textContent='';
   $('frcBody').innerHTML=`<p class="muted" style="margin:0 0 8px">Card from ${cardDate(f.at)}.${nm!==f.name?` The name on it is ${esc(f.name)}.`:''}</p><table><tr><th></th>${has?'<th class="n">You</th>':''}<th class="n">${esc(nm)}</th></tr><tr><td>Dives</td>${has?`<td class="n">${me.n}</td>`:''}<td class="n">${f.n}</td></tr>${rows}</table><p class="muted" style="margin:8px 0 0">Categories show average points per answer, from ${FR_CAT_MIN} answers up.</p>`;
   $('frcStat').value=frStat;showModal('frcModal');renderPast();setTimeout(()=>{if($('frcEdit').contains(document.activeElement))return;$('frcClose').focus({preventScroll:true});$('frcModal').scrollTop=0;$('frcModal').querySelector('.modal-box').scrollTop=0},60)}
 // how you and a friend compared each time they sent a card
@@ -2491,7 +2595,7 @@ function renderPast(){const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;c
       scales:{x:{ticks:{color:css('--sub'),maxTicksLimit:4,maxRotation:0},grid:{display:false}},y:{reverse:!!low,ticks:{color:css('--sub'),maxTicksLimit:5,callback:v=>fmt(v)},grid:{color:css('--line')}}}}})}}
 $('frcStat').innerHTML=opts(FR_STATS.map(s=>[s[0],s[0]==='miss'?'Misses':s[1]]));$('frcStat').onchange=()=>morph($('frcOut'),renderPast);
 // your own name for a friend; it stays when they send a newer card
-$('frcRen').onclick=()=>{const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;$('frcEdit').classList.remove('hidden');$('frcName').value=frName(f);$('frcName').placeholder=f.name;$('frcName').focus();$('frcName').select()};
+$('frcRen').onclick=()=>{const f=friendsGet().find(x=>x.id===frOpen);if(!f)return;reveal($('frcEdit'),true);$('frcName').value=frName(f);$('frcName').placeholder=f.name;$('frcName').focus();$('frcName').select()};
 function saveAlias(){const all=friendsGet(),f=all.find(x=>x.id===frOpen);if(!f)return;const v=cleanName($('frcName').value);
   if(v&&v!==f.name)f.alias=v;else delete f.alias;f.aliasAt=Date.now();const ok=friendsSet(all),st=$('frcStat').value;renderFriends();openFriendCard(f.id);$('frcStat').value=st;renderPast();
   alertMsg('frcMsg',ok?(f.alias?`Shown as ${f.alias} from now on, also after newer cards.`:'Using the name on their card.'):'Could not save the name in this browser.',!ok)}
@@ -2657,7 +2761,7 @@ async function checkMoveLink(){const h=location.hash;if(!h.startsWith('#move='))
   await openMove(h.slice(6))}
 async function openMove(code){let ok;try{ok=await unpackMove(code)}catch(e){$('moveTitle').textContent='Nothing added';$('moveTxt').innerHTML=e.message==='old'?'This browser is too old to open move links. On the first device, use <b>Download backup file</b> and then <b>Import backup</b> here.':e.message==='cut'?`Only ${e.pct}% of the link arrived, so nothing was added. The chat app shortened it when it was opened. Send a backup file instead: on the other device, go to <b>Settings</b> and choose <b>Send backup</b>${IS_ANDROID?'':' or <b>Download backup file</b>'}.`:'This link is damaged, so nothing was added. Send a backup file instead: on the other device, go to <b>Settings</b> and choose <b>Send backup</b> or <b>Download backup file</b>.';$('moveGo').classList.add('hidden');$('moveNo').textContent='OK';showModal('moveModal');return}
   askImport(ok,'link')}
-$('moveNo').onclick=()=>hideModal('moveModal');
+$('moveNo').onclick=$('moveX').onclick=()=>hideModal('moveModal');
 if(IS_SITE)$('moveSec').classList.remove('hidden');
 // "Move your dives here" guide, matched to this device
 function moveGuide(){const ff=/Firefox|FxiOS/i.test(UA),samsung=/SamsungBrowser/i.test(UA),inst=STANDALONE();
@@ -2689,7 +2793,7 @@ function setFold(c,on){const go=!REDUCED()&&!!c.animate&&isPhone();if(c._fa)c._f
   if(!go)return;
   // folding: the content stays while the card closes over it, and is put away at the end
   const h1=c.offsetHeight;if(!on)c.classList.remove('fold');
-  const o={duration:260,easing:'cubic-bezier(.3,.7,.2,1)'},inner=[...c.children].filter(x=>!x.classList.contains('fhead')),A=[c.animate([{height:h0+'px'},{height:h1+'px'}],o),...inner.map(x=>x.animate(on?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'both'}))];
+  const o={duration:MOVE,easing:EASE},inner=[...c.children].filter(x=>!x.classList.contains('fhead')),A=[c.animate([{height:h0+'px'},{height:h1+'px'}],o),...inner.map(x=>x.animate(on?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'both'}))];
   c.style.overflow='clip';c._shut=!on;
   c._fa=()=>{c._fa=null;c._shut=false;A.forEach(a=>a.cancel());c.style.overflow='';c.classList.toggle('fold',!isOpen(c.id))};A[0].onfinish=()=>{if(c._fa)c._fa()}}
 foldCards().forEach(c=>{let h=c.firstElementChild;if(h.tagName==='H2'){const w=document.createElement('div');h.before(w);w.append(h);h=w}
