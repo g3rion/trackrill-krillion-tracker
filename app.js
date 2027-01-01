@@ -59,8 +59,11 @@ const DATA_V=2;
 function migrate(d){if((+d.v||1)<2){const P=RULES.find(x=>x[0]==='People & society');if(P)d.days.forEach(x=>(x.rounds||[]).forEach(r=>{if(r.cat==='Everyday & general'&&P[1].test(r.q))r.cat='People & society'}))}d.v=DATA_V;return d}
 const guessCat=q=>guessCatInfo(q).cat;
 const TOUCH=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(_){return false}})(),tap=TOUCH?'tap':'click',Tap=TOUCH?'Tap':'Click';
-const APP_VERSION='1.8.7';
+const APP_VERSION='1.8.8';
 const CHANGELOG=[
+['1.8.8','2 Jan 2027',[
+ ['New','Sea background',['A living sea|behind every page, and '+tap+'ing the animals makes them react','Your score sets the depth:|coral reef, kelp forest, shipwreck, deep sea or trench. You start at the surface until today’s dive is saved','Your answers swim along|as creatures in the colours of their tiers. '+Tap+' one to see the answer and its points','Day, night and seasons|change the light and the animals, with extras for Halloween, Christmas and New Year','Look around the sea,|the button at the end of each page, hides the page so you can explore']],
+ ['New','Settings',['Sea background:|moving, still or off','Detail|adjusts to how smoothly the app runs, or you pick low, medium or high']]]],
 ['1.8.7','29 Dec 2026',[
  ['New','Friends',['History|has a list and a calendar, and the calendar shows your score and place for each day']],
  ['Changed','Friends',['The paste box|stays after a paste, smaller, so you can paste another day right away. “Done, close the box” puts it away','Your own dive|is saved straight away when it’s in a paste in Friends, and Undo takes back both']],

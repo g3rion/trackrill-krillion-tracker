@@ -67,6 +67,7 @@ Paste the friends leaderboard to get rankings, your record against each player, 
 - **Install it:** Chrome, Edge and Samsung Internet show an **Install app** button. Firefox for Android: menu, then **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. After your first save, Trackrill shows the steps for your browser.
 - **Works offline** after the first visit.
 - **Light and dark themes** (in Settings), and a layout that works on phones.
+- **A living sea** behind every page, as deep as your score today, with animals you can tap. It changes with the time of day and the season. In Settings you can set its detail, hold it still or turn it off.
 - **Shortcuts:** long-press the app icon for "Add today's dive" or "Calendar" (Chrome on Android).
 - Updates arrive automatically. When a new version is ready, a **Reload now** prompt appears, and big updates open a short "What's new" note.
 
